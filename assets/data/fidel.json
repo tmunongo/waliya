@@ -1,15 +1,1090 @@
 [
   {
+    "base": "ሀ",
+    "orderIndex": 1,
+    "variations": [
+      {
+        "fidel": "ሀ",
+        "sound": "hä"
+      },
+      {
+        "fidel": "ሁ",
+        "sound": "hu"
+      },
+      {
+        "fidel": "ሂ",
+        "sound": "hi"
+      },
+      {
+        "fidel": "ሃ",
+        "sound": "ha"
+      },
+      {
+        "fidel": "ሄ",
+        "sound": "hē"
+      },
+      {
+        "fidel": "ህ",
+        "sound": "hə"
+      },
+      {
+        "fidel": "ሆ",
+        "sound": "ho"
+      }
+    ]
+  },
+  {
+    "base": "ለ",
+    "orderIndex": 2,
+    "variations": [
+      {
+        "fidel": "ለ",
+        "sound": "lä"
+      },
+      {
+        "fidel": "ሉ",
+        "sound": "lu"
+      },
+      {
+        "fidel": "ሊ",
+        "sound": "li"
+      },
+      {
+        "fidel": "ላ",
+        "sound": "la"
+      },
+      {
+        "fidel": "ሌ",
+        "sound": "lē"
+      },
+      {
+        "fidel": "ል",
+        "sound": "lə"
+      },
+      {
+        "fidel": "ሎ",
+        "sound": "lo"
+      }
+    ]
+  },
+  {
+    "base": "መ",
+    "orderIndex": 3,
+    "variations": [
+      {
+        "fidel": "መ",
+        "sound": "mä"
+      },
+      {
+        "fidel": "ሙ",
+        "sound": "mu"
+      },
+      {
+        "fidel": "ሚ",
+        "sound": "mi"
+      },
+      {
+        "fidel": "ማ",
+        "sound": "ma"
+      },
+      {
+        "fidel": "ሜ",
+        "sound": "mē"
+      },
+      {
+        "fidel": "ም",
+        "sound": "mə"
+      },
+      {
+        "fidel": "ሞ",
+        "sound": "mo"
+      }
+    ]
+  },
+  {
+    "base": "ሠ",
+    "orderIndex": 4,
+    "variations": [
+      {
+        "fidel": "ሠ",
+        "sound": "sä"
+      },
+      {
+        "fidel": "ሡ",
+        "sound": "su"
+      },
+      {
+        "fidel": "ሢ",
+        "sound": "si"
+      },
+      {
+        "fidel": "ሣ",
+        "sound": "sa"
+      },
+      {
+        "fidel": "ሤ",
+        "sound": "sē"
+      },
+      {
+        "fidel": "ሥ",
+        "sound": "sə"
+      },
+      {
+        "fidel": "ሦ",
+        "sound": "so"
+      }
+    ]
+  },
+  {
+    "base": "ረ",
+    "orderIndex": 5,
+    "variations": [
+      {
+        "fidel": "ረ",
+        "sound": "rä"
+      },
+      {
+        "fidel": "ሩ",
+        "sound": "ru"
+      },
+      {
+        "fidel": "ሪ",
+        "sound": "ri"
+      },
+      {
+        "fidel": "ራ",
+        "sound": "ra"
+      },
+      {
+        "fidel": "ሬ",
+        "sound": "rē"
+      },
+      {
+        "fidel": "ር",
+        "sound": "rə"
+      },
+      {
+        "fidel": "ሮ",
+        "sound": "ro"
+      }
+    ]
+  },
+  {
+    "base": "ሰ",
+    "orderIndex": 6,
+    "variations": [
+      {
+        "fidel": "ሰ",
+        "sound": "sä"
+      },
+      {
+        "fidel": "ሱ",
+        "sound": "su"
+      },
+      {
+        "fidel": "ሲ",
+        "sound": "si"
+      },
+      {
+        "fidel": "ሳ",
+        "sound": "sa"
+      },
+      {
+        "fidel": "ሴ",
+        "sound": "sē"
+      },
+      {
+        "fidel": "ስ",
+        "sound": "sə"
+      },
+      {
+        "fidel": "ሶ",
+        "sound": "so"
+      }
+    ]
+  },
+  {
+    "base": "ሸ",
+    "orderIndex": 7,
+    "variations": [
+      {
+        "fidel": "ሸ",
+        "sound": "shä"
+      },
+      {
+        "fidel": "ሹ",
+        "sound": "shu"
+      },
+      {
+        "fidel": "ሺ",
+        "sound": "shi"
+      },
+      {
+        "fidel": "ሻ",
+        "sound": "sha"
+      },
+      {
+        "fidel": "ሼ",
+        "sound": "shē"
+      },
+      {
+        "fidel": "ሽ",
+        "sound": "shə"
+      },
+      {
+        "fidel": "ሾ",
+        "sound": "sho"
+      }
+    ]
+  },
+  {
     "base": "ቀ",
+    "orderIndex": 8,
+    "variations": [
+      {
+        "fidel": "ቀ",
+        "sound": "qä"
+      },
+      {
+        "fidel": "ቁ",
+        "sound": "qu"
+      },
+      {
+        "fidel": "ቂ",
+        "sound": "qi"
+      },
+      {
+        "fidel": "ቃ",
+        "sound": "qa"
+      },
+      {
+        "fidel": "ቄ",
+        "sound": "qē"
+      },
+      {
+        "fidel": "ቅ",
+        "sound": "qə"
+      },
+      {
+        "fidel": "ቆ",
+        "sound": "qo"
+      }
+    ]
+  },
+  {
+    "base": "በ",
     "orderIndex": 9,
     "variations": [
-      { "fidel": "ቀ", "sound": "qä" },
-      { "fidel": "ቁ", "sound": "qu" },
-      { "fidel": "ቂ", "sound": "qi" },
-      { "fidel": "ቃ", "sound": "qa" },
-      { "fidel": "ቀ", "sound": "qē" },
-      { "fidel": "ቅ", "sound": "qə" },
-      { "fidel": "ቆ", "sound": "qo" }
+      {
+        "fidel": "በ",
+        "sound": "bä"
+      },
+      {
+        "fidel": "ቡ",
+        "sound": "bu"
+      },
+      {
+        "fidel": "ቢ",
+        "sound": "bi"
+      },
+      {
+        "fidel": "ባ",
+        "sound": "ba"
+      },
+      {
+        "fidel": "ቤ",
+        "sound": "bē"
+      },
+      {
+        "fidel": "ብ",
+        "sound": "bə"
+      },
+      {
+        "fidel": "ቦ",
+        "sound": "bo"
+      }
+    ]
+  },
+  {
+    "base": "ተ",
+    "orderIndex": 10,
+    "variations": [
+      {
+        "fidel": "ተ",
+        "sound": "tä"
+      },
+      {
+        "fidel": "ቱ",
+        "sound": "tu"
+      },
+      {
+        "fidel": "ቲ",
+        "sound": "ti"
+      },
+      {
+        "fidel": "ታ",
+        "sound": "ta"
+      },
+      {
+        "fidel": "ቴ",
+        "sound": "tē"
+      },
+      {
+        "fidel": "ት",
+        "sound": "tə"
+      },
+      {
+        "fidel": "ቶ",
+        "sound": "to"
+      }
+    ]
+  },
+  {
+    "base": "ቸ",
+    "orderIndex": 11,
+    "variations": [
+      {
+        "fidel": "ቸ",
+        "sound": "chä"
+      },
+      {
+        "fidel": "ቹ",
+        "sound": "chu"
+      },
+      {
+        "fidel": "ቺ",
+        "sound": "chi"
+      },
+      {
+        "fidel": "ቻ",
+        "sound": "cha"
+      },
+      {
+        "fidel": "ቼ",
+        "sound": "chē"
+      },
+      {
+        "fidel": "ች",
+        "sound": "chə"
+      },
+      {
+        "fidel": "ቾ",
+        "sound": "cho"
+      }
+    ]
+  },
+  {
+    "base": "ኀ",
+    "orderIndex": 12,
+    "variations": [
+      {
+        "fidel": "ኀ",
+        "sound": "hä"
+      },
+      {
+        "fidel": "ኁ",
+        "sound": "hu"
+      },
+      {
+        "fidel": "ኂ",
+        "sound": "hi"
+      },
+      {
+        "fidel": "ኃ",
+        "sound": "ha"
+      },
+      {
+        "fidel": "ኄ",
+        "sound": "hē"
+      },
+      {
+        "fidel": "ኅ",
+        "sound": "hə"
+      },
+      {
+        "fidel": "ኆ",
+        "sound": "ho"
+      }
+    ]
+  },
+  {
+    "base": "ነ",
+    "orderIndex": 13,
+    "variations": [
+      {
+        "fidel": "ነ",
+        "sound": "nä"
+      },
+      {
+        "fidel": "ኑ",
+        "sound": "nu"
+      },
+      {
+        "fidel": "ኒ",
+        "sound": "ni"
+      },
+      {
+        "fidel": "ና",
+        "sound": "na"
+      },
+      {
+        "fidel": "ኔ",
+        "sound": "nē"
+      },
+      {
+        "fidel": "ን",
+        "sound": "nə"
+      },
+      {
+        "fidel": "ኖ",
+        "sound": "no"
+      }
+    ]
+  },
+  {
+    "base": "ኘ",
+    "orderIndex": 14,
+    "variations": [
+      {
+        "fidel": "ኘ",
+        "sound": "nyä"
+      },
+      {
+        "fidel": "ኙ",
+        "sound": "nyu"
+      },
+      {
+        "fidel": "ኚ",
+        "sound": "nyi"
+      },
+      {
+        "fidel": "ኛ",
+        "sound": "nya"
+      },
+      {
+        "fidel": "ኜ",
+        "sound": "nyē"
+      },
+      {
+        "fidel": "ኝ",
+        "sound": "nyə"
+      },
+      {
+        "fidel": "ኞ",
+        "sound": "nyo"
+      }
+    ]
+  },
+  {
+    "base": "አ",
+    "orderIndex": 15,
+    "variations": [
+      {
+        "fidel": "አ",
+        "sound": "ä"
+      },
+      {
+        "fidel": "ኡ",
+        "sound": "u"
+      },
+      {
+        "fidel": "ኢ",
+        "sound": "i"
+      },
+      {
+        "fidel": "ኣ",
+        "sound": "a"
+      },
+      {
+        "fidel": "ኤ",
+        "sound": "ē"
+      },
+      {
+        "fidel": "እ",
+        "sound": "ə"
+      },
+      {
+        "fidel": "ኦ",
+        "sound": "o"
+      }
+    ]
+  },
+  {
+    "base": "ከ",
+    "orderIndex": 16,
+    "variations": [
+      {
+        "fidel": "ከ",
+        "sound": "kä"
+      },
+      {
+        "fidel": "ኩ",
+        "sound": "ku"
+      },
+      {
+        "fidel": "ኪ",
+        "sound": "ki"
+      },
+      {
+        "fidel": "ካ",
+        "sound": "ka"
+      },
+      {
+        "fidel": "ኬ",
+        "sound": "kē"
+      },
+      {
+        "fidel": "ክ",
+        "sound": "kə"
+      },
+      {
+        "fidel": "ኮ",
+        "sound": "ko"
+      }
+    ]
+  },
+  {
+    "base": "ኸ",
+    "orderIndex": 17,
+    "variations": [
+      {
+        "fidel": "ኸ",
+        "sound": "hä"
+      },
+      {
+        "fidel": "ኹ",
+        "sound": "hu"
+      },
+      {
+        "fidel": "ኺ",
+        "sound": "hi"
+      },
+      {
+        "fidel": "ኻ",
+        "sound": "ha"
+      },
+      {
+        "fidel": "ኼ",
+        "sound": "hē"
+      },
+      {
+        "fidel": "ኽ",
+        "sound": "hə"
+      },
+      {
+        "fidel": "ኾ",
+        "sound": "ho"
+      }
+    ]
+  },
+  {
+    "base": "ወ",
+    "orderIndex": 18,
+    "variations": [
+      {
+        "fidel": "ወ",
+        "sound": "wä"
+      },
+      {
+        "fidel": "ዉ",
+        "sound": "wu"
+      },
+      {
+        "fidel": "ዊ",
+        "sound": "wi"
+      },
+      {
+        "fidel": "ዋ",
+        "sound": "wa"
+      },
+      {
+        "fidel": "ዌ",
+        "sound": "wē"
+      },
+      {
+        "fidel": "ው",
+        "sound": "wə"
+      },
+      {
+        "fidel": "ዎ",
+        "sound": "wo"
+      }
+    ]
+  },
+  {
+    "base": "ዐ",
+    "orderIndex": 19,
+    "variations": [
+      {
+        "fidel": "ዐ",
+        "sound": "ä"
+      },
+      {
+        "fidel": "ዑ",
+        "sound": "u"
+      },
+      {
+        "fidel": "ዒ",
+        "sound": "i"
+      },
+      {
+        "fidel": "ዓ",
+        "sound": "a"
+      },
+      {
+        "fidel": "ዔ",
+        "sound": "ē"
+      },
+      {
+        "fidel": "ዕ",
+        "sound": "ə"
+      },
+      {
+        "fidel": "ዖ",
+        "sound": "o"
+      }
+    ]
+  },
+  {
+    "base": "ዘ",
+    "orderIndex": 20,
+    "variations": [
+      {
+        "fidel": "ዘ",
+        "sound": "zä"
+      },
+      {
+        "fidel": "ዙ",
+        "sound": "zu"
+      },
+      {
+        "fidel": "ዚ",
+        "sound": "zi"
+      },
+      {
+        "fidel": "ዛ",
+        "sound": "za"
+      },
+      {
+        "fidel": "ዜ",
+        "sound": "zē"
+      },
+      {
+        "fidel": "ዝ",
+        "sound": "zə"
+      },
+      {
+        "fidel": "ዞ",
+        "sound": "zo"
+      }
+    ]
+  },
+  {
+    "base": "ዠ",
+    "orderIndex": 21,
+    "variations": [
+      {
+        "fidel": "ዠ",
+        "sound": "zhä"
+      },
+      {
+        "fidel": "ዡ",
+        "sound": "zhu"
+      },
+      {
+        "fidel": "ዢ",
+        "sound": "zhi"
+      },
+      {
+        "fidel": "ዣ",
+        "sound": "zha"
+      },
+      {
+        "fidel": "ዤ",
+        "sound": "zhē"
+      },
+      {
+        "fidel": "ዥ",
+        "sound": "zhə"
+      },
+      {
+        "fidel": "ዦ",
+        "sound": "zho"
+      }
+    ]
+  },
+  {
+    "base": "የ",
+    "orderIndex": 22,
+    "variations": [
+      {
+        "fidel": "የ",
+        "sound": "yä"
+      },
+      {
+        "fidel": "ዩ",
+        "sound": "yu"
+      },
+      {
+        "fidel": "ዪ",
+        "sound": "yi"
+      },
+      {
+        "fidel": "ያ",
+        "sound": "ya"
+      },
+      {
+        "fidel": "ዬ",
+        "sound": "yē"
+      },
+      {
+        "fidel": "ይ",
+        "sound": "yə"
+      },
+      {
+        "fidel": "ዮ",
+        "sound": "yo"
+      }
+    ]
+  },
+  {
+    "base": "ደ",
+    "orderIndex": 23,
+    "variations": [
+      {
+        "fidel": "ደ",
+        "sound": "dä"
+      },
+      {
+        "fidel": "ዱ",
+        "sound": "du"
+      },
+      {
+        "fidel": "ዲ",
+        "sound": "di"
+      },
+      {
+        "fidel": "ዳ",
+        "sound": "da"
+      },
+      {
+        "fidel": "ዴ",
+        "sound": "dē"
+      },
+      {
+        "fidel": "ድ",
+        "sound": "də"
+      },
+      {
+        "fidel": "ዶ",
+        "sound": "do"
+      }
+    ]
+  },
+  {
+    "base": "ጀ",
+    "orderIndex": 24,
+    "variations": [
+      {
+        "fidel": "ጀ",
+        "sound": "jä"
+      },
+      {
+        "fidel": "ጁ",
+        "sound": "ju"
+      },
+      {
+        "fidel": "ጂ",
+        "sound": "ji"
+      },
+      {
+        "fidel": "ጃ",
+        "sound": "ja"
+      },
+      {
+        "fidel": "ጄ",
+        "sound": "jē"
+      },
+      {
+        "fidel": "ጅ",
+        "sound": "jə"
+      },
+      {
+        "fidel": "ጆ",
+        "sound": "jo"
+      }
+    ]
+  },
+  {
+    "base": "ገ",
+    "orderIndex": 25,
+    "variations": [
+      {
+        "fidel": "ገ",
+        "sound": "gä"
+      },
+      {
+        "fidel": "ጉ",
+        "sound": "gu"
+      },
+      {
+        "fidel": "ጊ",
+        "sound": "gi"
+      },
+      {
+        "fidel": "ጋ",
+        "sound": "ga"
+      },
+      {
+        "fidel": "ጌ",
+        "sound": "gē"
+      },
+      {
+        "fidel": "ግ",
+        "sound": "gə"
+      },
+      {
+        "fidel": "ጎ",
+        "sound": "go"
+      }
+    ]
+  },
+  {
+    "base": "ጠ",
+    "orderIndex": 26,
+    "variations": [
+      {
+        "fidel": "ጠ",
+        "sound": "t'ä"
+      },
+      {
+        "fidel": "ጡ",
+        "sound": "t'u"
+      },
+      {
+        "fidel": "ጢ",
+        "sound": "t'i"
+      },
+      {
+        "fidel": "ጣ",
+        "sound": "t'a"
+      },
+      {
+        "fidel": "ጤ",
+        "sound": "t'ē"
+      },
+      {
+        "fidel": "ጥ",
+        "sound": "t'ə"
+      },
+      {
+        "fidel": "ጦ",
+        "sound": "t'o"
+      }
+    ]
+  },
+  {
+    "base": "ጨ",
+    "orderIndex": 27,
+    "variations": [
+      {
+        "fidel": "ጨ",
+        "sound": "ch'ä"
+      },
+      {
+        "fidel": "ጩ",
+        "sound": "ch'u"
+      },
+      {
+        "fidel": "ጪ",
+        "sound": "ch'i"
+      },
+      {
+        "fidel": "ጫ",
+        "sound": "ch'a"
+      },
+      {
+        "fidel": "ጬ",
+        "sound": "ch'ē"
+      },
+      {
+        "fidel": "ጭ",
+        "sound": "ch'ə"
+      },
+      {
+        "fidel": "ጮ",
+        "sound": "ch'o"
+      }
+    ]
+  },
+  {
+    "base": "ጰ",
+    "orderIndex": 28,
+    "variations": [
+      {
+        "fidel": "ጰ",
+        "sound": "p'ä"
+      },
+      {
+        "fidel": "ጱ",
+        "sound": "p'u"
+      },
+      {
+        "fidel": "ጲ",
+        "sound": "p'i"
+      },
+      {
+        "fidel": "ጳ",
+        "sound": "p'a"
+      },
+      {
+        "fidel": "ጴ",
+        "sound": "p'ē"
+      },
+      {
+        "fidel": "ጵ",
+        "sound": "p'ə"
+      },
+      {
+        "fidel": "ጶ",
+        "sound": "p'o"
+      }
+    ]
+  },
+  {
+    "base": "ጸ",
+    "orderIndex": 29,
+    "variations": [
+      {
+        "fidel": "ጸ",
+        "sound": "ts'ä"
+      },
+      {
+        "fidel": "ጹ",
+        "sound": "ts'u"
+      },
+      {
+        "fidel": "ጺ",
+        "sound": "ts'i"
+      },
+      {
+        "fidel": "ጻ",
+        "sound": "ts'a"
+      },
+      {
+        "fidel": "ጼ",
+        "sound": "ts'ē"
+      },
+      {
+        "fidel": "ጽ",
+        "sound": "ts'ə"
+      },
+      {
+        "fidel": "ጾ",
+        "sound": "ts'o"
+      }
+    ]
+  },
+  {
+    "base": "ፀ",
+    "orderIndex": 30,
+    "variations": [
+      {
+        "fidel": "ፀ",
+        "sound": "ts'ä"
+      },
+      {
+        "fidel": "ፁ",
+        "sound": "ts'u"
+      },
+      {
+        "fidel": "ፂ",
+        "sound": "ts'i"
+      },
+      {
+        "fidel": "ፃ",
+        "sound": "ts'a"
+      },
+      {
+        "fidel": "ፄ",
+        "sound": "ts'ē"
+      },
+      {
+        "fidel": "ፅ",
+        "sound": "ts'ə"
+      },
+      {
+        "fidel": "ፆ",
+        "sound": "ts'o"
+      }
+    ]
+  },
+  {
+    "base": "ፈ",
+    "orderIndex": 31,
+    "variations": [
+      {
+        "fidel": "ፈ",
+        "sound": "fä"
+      },
+      {
+        "fidel": "ፉ",
+        "sound": "fu"
+      },
+      {
+        "fidel": "ፊ",
+        "sound": "fi"
+      },
+      {
+        "fidel": "ፋ",
+        "sound": "fa"
+      },
+      {
+        "fidel": "ፌ",
+        "sound": "fē"
+      },
+      {
+        "fidel": "ፍ",
+        "sound": "fə"
+      },
+      {
+        "fidel": "ፎ",
+        "sound": "fo"
+      }
+    ]
+  },
+  {
+    "base": "ፐ",
+    "orderIndex": 32,
+    "variations": [
+      {
+        "fidel": "ፐ",
+        "sound": "pä"
+      },
+      {
+        "fidel": "ፑ",
+        "sound": "pu"
+      },
+      {
+        "fidel": "ፒ",
+        "sound": "pi"
+      },
+      {
+        "fidel": "ፓ",
+        "sound": "pa"
+      },
+      {
+        "fidel": "ፔ",
+        "sound": "pē"
+      },
+      {
+        "fidel": "ፕ",
+        "sound": "pə"
+      },
+      {
+        "fidel": "ፖ",
+        "sound": "po"
+      }
     ]
   }
 ]

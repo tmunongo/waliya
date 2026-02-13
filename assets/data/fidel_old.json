@@ -1,0 +1,15 @@
+[
+  {
+    "base": "ቀ",
+    "orderIndex": 9,
+    "variations": [
+      { "fidel": "ቀ", "sound": "qä" },
+      { "fidel": "ቁ", "sound": "qu" },
+      { "fidel": "ቂ", "sound": "qi" },
+      { "fidel": "ቃ", "sound": "qa" },
+      { "fidel": "ቀ", "sound": "qē" },
+      { "fidel": "ቅ", "sound": "qə" },
+      { "fidel": "ቆ", "sound": "qo" }
+    ]
+  }
+]

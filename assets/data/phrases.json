@@ -7,5 +7,1634 @@
     "category": "essential",
     "orderIndex": 1,
     "conjugations": null
+  },
+  {
+    "amharic": "ወደ ግራ ታጠፍ",
+    "romanization": "wode gira tatef",
+    "english": "Turn left",
+    "difficultyLevel": 2,
+    "category": "directions",
+    "orderIndex": 15,
+    "conjugations": null
+  },
+  {
+    "amharic": "ወደ ቀኝ ታጠፍ",
+    "romanization": "wode qegn tatef",
+    "english": "Turn right",
+    "difficultyLevel": 2,
+    "category": "directions",
+    "orderIndex": 16,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቀጥታ ሂድ",
+    "romanization": "qet'it'a hid",
+    "english": "Go straight",
+    "difficultyLevel": 2,
+    "category": "directions",
+    "orderIndex": 17,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሩቅ ነው?",
+    "romanization": "ruq new?",
+    "english": "Is it far?",
+    "difficultyLevel": 1,
+    "category": "directions",
+    "orderIndex": 18,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቅርብ ነው",
+    "romanization": "qirb new",
+    "english": "It is near",
+    "difficultyLevel": 1,
+    "category": "directions",
+    "orderIndex": 19,
+    "conjugations": null
+  },
+  {
+    "amharic": "እዚህ አቁም",
+    "romanization": "izih aqum",
+    "english": "Stop here",
+    "difficultyLevel": 2,
+    "category": "directions",
+    "orderIndex": 20,
+    "conjugations": null
+  },
+  {
+    "amharic": "ታክሲ የት ይገኛል?",
+    "romanization": "taxi yet yigegnal?",
+    "english": "Where can I find a taxi?",
+    "difficultyLevel": 2,
+    "category": "travel",
+    "orderIndex": 21,
+    "conjugations": null
+  },
+  {
+    "amharic": "ራሴን ያመኛል",
+    "romanization": "rasien yamegnall",
+    "english": "My head hurts / I have a headache",
+    "difficultyLevel": 2,
+    "category": "health",
+    "orderIndex": 22,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሆዴን ያመኛል",
+    "romanization": "hodien yamegnall",
+    "english": "My stomach hurts",
+    "difficultyLevel": 2,
+    "category": "health",
+    "orderIndex": 23,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሀኪም እፈልጋለሁ",
+    "romanization": "hakim ifelligallehu",
+    "english": "I need a doctor",
+    "difficultyLevel": 2,
+    "category": "health",
+    "orderIndex": 24,
+    "conjugations": null
+  },
+  {
+    "amharic": "እርዳኝ!",
+    "romanization": "irdagn!",
+    "english": "Help me!",
+    "difficultyLevel": 1,
+    "category": "emergency",
+    "orderIndex": 25,
+    "conjugations": null
+  },
+  {
+    "amharic": "ውሻው ትልቅ ነው",
+    "romanization": "wushaw tiliq new",
+    "english": "The dog is big",
+    "difficultyLevel": 2,
+    "category": "animals",
+    "orderIndex": 26,
+    "conjugations": null
+  },
+  {
+    "amharic": "ድመቷ ትንሽ ናት",
+    "romanization": "dimmetwa tinnish nat",
+    "english": "The cat is small",
+    "difficultyLevel": 2,
+    "category": "animals",
+    "orderIndex": 27,
+    "conjugations": null
+  },
+  {
+    "amharic": "በጣም ደክሞኛል",
+    "romanization": "betam dekmognall",
+    "english": "I am very tired",
+    "difficultyLevel": 2,
+    "category": "feelings",
+    "orderIndex": 28,
+    "conjugations": null
+  },
+  {
+    "amharic": "ርቦኛል",
+    "romanization": "ribognall",
+    "english": "I am hungry",
+    "difficultyLevel": 2,
+    "category": "feelings",
+    "orderIndex": 29,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጠምቶኛል",
+    "romanization": "t'emtognall",
+    "english": "I am thirsty",
+    "difficultyLevel": 2,
+    "category": "feelings",
+    "orderIndex": 30,
+    "conjugations": null
+  },
+  {
+    "amharic": "አየሩ እንዴት ነው?",
+    "romanization": "ayeru indiet new?",
+    "english": "How is the weather?",
+    "difficultyLevel": 2,
+    "category": "weather",
+    "orderIndex": 31,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዛሬ ይበርዳል",
+    "romanization": "zare yiberdal",
+    "english": "It is cold today",
+    "difficultyLevel": 2,
+    "category": "weather",
+    "orderIndex": 32,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዛሬ ይሞቃል",
+    "romanization": "zare yimoqal",
+    "english": "It is hot today",
+    "difficultyLevel": 2,
+    "category": "weather",
+    "orderIndex": 33,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዝናብ እየዘነበ ነው",
+    "romanization": "zinab iyezenibe new",
+    "english": "It is raining",
+    "difficultyLevel": 3,
+    "category": "weather",
+    "orderIndex": 34,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጃንጥላ ይዘሃል?",
+    "romanization": "jant'ila yizehal?",
+    "english": "Do you have an umbrella? (to male)",
+    "difficultyLevel": 3,
+    "category": "weather",
+    "orderIndex": 35,
+    "conjugations": null
+  },
+  {
+    "amharic": "ስራህ ምንድን ነው?",
+    "romanization": "sirah mindin new?",
+    "english": "What is your job? (to male)",
+    "difficultyLevel": 2,
+    "category": "occupations",
+    "orderIndex": 36,
+    "conjugations": null
+  },
+  {
+    "amharic": "እኔ ተማሪ ነኝ",
+    "romanization": "inie temari negn",
+    "english": "I am a student",
+    "difficultyLevel": 1,
+    "category": "occupations",
+    "orderIndex": 37,
+    "conjugations": null
+  },
+  {
+    "amharic": "የት ነው የምትሰራው?",
+    "romanization": "yet new yemittiseraw?",
+    "english": "Where do you work? (to male)",
+    "difficultyLevel": 3,
+    "category": "occupations",
+    "orderIndex": 38,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቢሮ ውስጥ እሰራለሁ",
+    "romanization": "biro wist iseralehu",
+    "english": "I work in an office",
+    "difficultyLevel": 2,
+    "category": "occupations",
+    "orderIndex": 39,
+    "conjugations": null
+  },
+  {
+    "amharic": "ይህ ሸሚዝ ያምራል",
+    "romanization": "yih shemiz yamiral",
+    "english": "This shirt is beautiful",
+    "difficultyLevel": 2,
+    "category": "clothing",
+    "orderIndex": 40,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጫማዬ የት አለ?",
+    "romanization": "ch'amaye yet alle?",
+    "english": "Where are my shoes?",
+    "difficultyLevel": 2,
+    "category": "clothing",
+    "orderIndex": 41,
+    "conjugations": null
+  },
+  {
+    "amharic": "ልብስ መቀየር እፈልጋለሁ",
+    "romanization": "libs meqeyer ifelligallehu",
+    "english": "I want to change clothes",
+    "difficultyLevel": 3,
+    "category": "clothing",
+    "orderIndex": 42,
+    "conjugations": null
+  },
+  {
+    "amharic": "ነጭ ቀሚስ እወዳለሁ",
+    "romanization": "nech' qemis iwedallehu",
+    "english": "I like white dresses",
+    "difficultyLevel": 2,
+    "category": "clothing",
+    "orderIndex": 43,
+    "conjugations": null
+  },
+  {
+    "amharic": "ምሳ መብላት እፈልጋለሁ",
+    "romanization": "misa meblat ifelligallehu",
+    "english": "I want to eat lunch",
+    "difficultyLevel": 2,
+    "category": "daily_life",
+    "orderIndex": 66,
+    "conjugations": null
+  },
+  {
+    "amharic": "ውሃ መጠጣት እፈልጋለሁ",
+    "romanization": "wiha met'et'at ifelligallehu",
+    "english": "I want to drink water",
+    "difficultyLevel": 2,
+    "category": "daily_life",
+    "orderIndex": 67,
+    "conjugations": null
+  },
+  {
+    "amharic": "መተኛት እፈልጋለሁ",
+    "romanization": "metenyat ifelligallehu",
+    "english": "I want to sleep",
+    "difficultyLevel": 2,
+    "category": "daily_life",
+    "orderIndex": 68,
+    "conjugations": null
+  },
+  {
+    "amharic": "ወደ ቤት መሄድ እፈልጋለሁ",
+    "romanization": "wode bet mehed ifelligallehu",
+    "english": "I want to go home",
+    "difficultyLevel": 3,
+    "category": "daily_life",
+    "orderIndex": 69,
+    "conjugations": null
+  },
+  {
+    "amharic": "እባክህ እዚህ ና",
+    "romanization": "ibakih izih na",
+    "english": "Please come here (to male)",
+    "difficultyLevel": 2,
+    "category": "daily_life",
+    "orderIndex": 70,
+    "conjugations": null
+  },
+  {
+    "amharic": "በሩን ዝጋ",
+    "romanization": "berun ziga",
+    "english": "Close the door",
+    "difficultyLevel": 2,
+    "category": "household",
+    "orderIndex": 71,
+    "conjugations": null
+  },
+  {
+    "amharic": "መስኮቱን ክፈት",
+    "romanization": "meskotun kifet",
+    "english": "Open the window",
+    "difficultyLevel": 2,
+    "category": "household",
+    "orderIndex": 72,
+    "conjugations": null
+  },
+  {
+    "amharic": "መብራት የለም",
+    "romanization": "mebrat yelem",
+    "english": "There is no light / The power is out",
+    "difficultyLevel": 2,
+    "category": "household",
+    "orderIndex": 73,
+    "conjugations": null
+  },
+  {
+    "amharic": "ማንኪያው ጠረጴዛው ላይ ነው",
+    "romanization": "mankiyaw t'erep'ezaw lay new",
+    "english": "The spoon is on the table",
+    "difficultyLevel": 3,
+    "category": "kitchen",
+    "orderIndex": 74,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቴሌቪዥን ማየት እወዳለሁ",
+    "romanization": "television mayet iwedallehu",
+    "english": "I like watching TV",
+    "difficultyLevel": 2,
+    "category": "daily_life",
+    "orderIndex": 75,
+    "conjugations": null
+  },
+  {
+    "amharic": "መጽሐፍ እያነበብኩ ነው",
+    "romanization": "mets'ihaf iyanebebkū new",
+    "english": "I am reading a book",
+    "difficultyLevel": 3,
+    "category": "daily_life",
+    "orderIndex": 76,
+    "conjugations": null
+  },
+  {
+    "amharic": "ስራ እየሰራሁ ነው",
+    "romanization": "sira iyeserahu new",
+    "english": "I am working",
+    "difficultyLevel": 3,
+    "category": "daily_life",
+    "orderIndex": 77,
+    "conjugations": null
+  },
+  {
+    "amharic": "ደስ ብሎኛል",
+    "romanization": "des bilognall",
+    "english": "I am happy",
+    "difficultyLevel": 1,
+    "category": "feelings",
+    "orderIndex": 96,
+    "conjugations": null
+  },
+  {
+    "amharic": "አዝኛለሁ",
+    "romanization": "aznyallehu",
+    "english": "I am sad",
+    "difficultyLevel": 2,
+    "category": "feelings",
+    "orderIndex": 97,
+    "conjugations": null
+  },
+  {
+    "amharic": "እወድሃለሁ",
+    "romanization": "iwedihalehu",
+    "english": "I love you (to male)",
+    "difficultyLevel": 2,
+    "category": "feelings",
+    "orderIndex": 98,
+    "conjugations": null
+  },
+  {
+    "amharic": "እወድሻለሁ",
+    "romanization": "iwedishalehu",
+    "english": "I love you (to female)",
+    "difficultyLevel": 2,
+    "category": "feelings",
+    "orderIndex": 99,
+    "conjugations": null
+  },
+  {
+    "amharic": "አመሰግናለሁ፣ እኔም",
+    "romanization": "ameseginallehu, iniem",
+    "english": "Thank you, me too",
+    "difficultyLevel": 1,
+    "category": "social",
+    "orderIndex": 100,
+    "conjugations": null
+  },
+  {
+    "amharic": "ስንት ሰዓት ነው?",
+    "romanization": "sint se'at new?",
+    "english": "What time is it?",
+    "difficultyLevel": 1,
+    "category": "time",
+    "orderIndex": 101,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዛሬ ምን ቀን ነው?",
+    "romanization": "zare min qen new?",
+    "english": "What day is today?",
+    "difficultyLevel": 2,
+    "category": "time",
+    "orderIndex": 102,
+    "conjugations": null
+  },
+  {
+    "amharic": "መልካም ልደት",
+    "romanization": "melkam lidet",
+    "english": "Happy Birthday",
+    "difficultyLevel": 2,
+    "category": "social",
+    "orderIndex": 103,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንኳን አደረሳችሁ",
+    "romanization": "inkwan aderesachihu",
+    "english": "Happy Holiday (generic greeting)",
+    "difficultyLevel": 3,
+    "category": "social",
+    "orderIndex": 104,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንግሊዝኛ ትችላለህ?",
+    "romanization": "ingilizignya tichilaleh?",
+    "english": "Do you speak English? (to male)",
+    "difficultyLevel": 2,
+    "category": "communication",
+    "orderIndex": 105,
+    "conjugations": null
+  },
+  {
+    "amharic": "አማርኛ እየተማርኩ ነው",
+    "romanization": "amarignya iyitemarku new",
+    "english": "I am learning Amharic",
+    "difficultyLevel": 3,
+    "category": "communication",
+    "orderIndex": 106,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጥያቄ አለኝ",
+    "romanization": "t'iyaqie alegn",
+    "english": "I have a question",
+    "difficultyLevel": 2,
+    "category": "education",
+    "orderIndex": 107,
+    "conjugations": null
+  },
+  {
+    "amharic": "መልሱ ምንድን ነው?",
+    "romanization": "melsu mindin new?",
+    "english": "What is the answer?",
+    "difficultyLevel": 2,
+    "category": "education",
+    "orderIndex": 108,
+    "conjugations": null
+  },
+  {
+    "amharic": "ተራራው በጣም ከፍ ያለ ነው",
+    "romanization": "teraraw betam kef yale new",
+    "english": "The mountain is very high",
+    "difficultyLevel": 3,
+    "category": "nature",
+    "orderIndex": 109,
+    "conjugations": null
+  },
+  {
+    "amharic": "ወንዙ ጥልቅ ነው",
+    "romanization": "wenzu t'iliq new",
+    "english": "The river is deep",
+    "difficultyLevel": 3,
+    "category": "nature",
+    "orderIndex": 110,
+    "conjugations": null
+  },
+  {
+    "amharic": "በጣም ቆንጆ ነሽ",
+    "romanization": "betam qonjo nesh",
+    "english": "You are very beautiful (to female)",
+    "difficultyLevel": 1,
+    "category": "social",
+    "orderIndex": 111,
+    "conjugations": null
+  },
+  {
+    "amharic": "ምግብ እፈልጋለሁ",
+    "romanization": "migib ifelligallehu",
+    "english": "I want food",
+    "difficultyLevel": 1,
+    "category": "food",
+    "orderIndex": 112,
+    "conjugations": null
+  },
+  {
+    "amharic": "መሄድ አለብኝ",
+    "romanization": "mehed alebbign",
+    "english": "I have to go",
+    "difficultyLevel": 2,
+    "category": "essential",
+    "orderIndex": 113,
+    "conjugations": null
+  },
+  {
+    "amharic": "ናፍቀኸኛል",
+    "romanization": "nafiqehignall",
+    "english": "I miss you (to male)",
+    "difficultyLevel": 3,
+    "category": "feelings",
+    "orderIndex": 114,
+    "conjugations": null
+  },
+  {
+    "amharic": "አይዞህ",
+    "romanization": "ayizoh",
+    "english": "Be strong / Cheer up (to male)",
+    "difficultyLevel": 2,
+    "category": "social",
+    "orderIndex": 115,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንደምን ዋሉ?",
+    "romanization": "indemin walu?",
+    "english": "How was your day? (Formal/Respectful)",
+    "difficultyLevel": 2,
+    "category": "family_etiquette",
+    "orderIndex": 116,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጤና ይስጥልኝ",
+    "romanization": "t'ena yist'illign",
+    "english": "May God give you health (Standard respectful greeting)",
+    "difficultyLevel": 2,
+    "category": "family_etiquette",
+    "orderIndex": 117,
+    "conjugations": null
+  },
+  {
+    "amharic": "ምግቡ በጣም ይጣፍጣል",
+    "romanization": "migbu betam yit'afit'al",
+    "english": "The food is very delicious",
+    "difficultyLevel": 2,
+    "category": "family_etiquette",
+    "orderIndex": 118,
+    "conjugations": null
+  },
+  {
+    "amharic": "ስላስተናገዱኝ አመሰግናለሁ",
+    "romanization": "silastenagedugn ameseginallehu",
+    "english": "Thank you for hosting/receiving me (Formal)",
+    "difficultyLevel": 3,
+    "category": "family_etiquette",
+    "orderIndex": 119,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቡናው በጣም ጥሩ ነው",
+    "romanization": "bunnaw betam t'iru new",
+    "english": "The coffee is very good",
+    "difficultyLevel": 1,
+    "category": "family_etiquette",
+    "orderIndex": 120,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቤተሰብ እንዴት ነው?",
+    "romanization": "beteseb indiet new?",
+    "english": "How is the family?",
+    "difficultyLevel": 2,
+    "category": "family_etiquette",
+    "orderIndex": 121,
+    "conjugations": null
+  },
+  {
+    "amharic": "እግዚአብሔር ይባርክዎ",
+    "romanization": "igziabhier yibarkwo",
+    "english": "May God bless you (Formal)",
+    "difficultyLevel": 3,
+    "category": "family_etiquette",
+    "orderIndex": 122,
+    "conjugations": null
+  },
+  {
+    "amharic": "እርሶን በማግኘቴ ደስ ብሎኛል",
+    "romanization": "irswon bemagignetie des bilognall",
+    "english": "I am happy to meet you (Formal)",
+    "difficultyLevel": 3,
+    "category": "family_etiquette",
+    "orderIndex": 123,
+    "conjugations": null
+  },
+  {
+    "amharic": "ይቅርታ አድርጉልኝ",
+    "romanization": "yiqirta adirgulign",
+    "english": "Please forgive me (Formal/Plural)",
+    "difficultyLevel": 3,
+    "category": "family_etiquette",
+    "orderIndex": 124,
+    "conjugations": null
+  },
+  {
+    "amharic": "ምን ልርዳዎት?",
+    "romanization": "min lirdawot?",
+    "english": "How can I help you? (Formal)",
+    "difficultyLevel": 3,
+    "category": "family_etiquette",
+    "orderIndex": 125,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሁሉ ሰላም?",
+    "romanization": "hulu selam?",
+    "english": "Is everything peace?",
+    "difficultyLevel": 1,
+    "category": "social",
+    "orderIndex": 126,
+    "conjugations": null
+  },
+  {
+    "amharic": "እሺ እማዬ",
+    "romanization": "ishi immaye",
+    "english": "Okay, mother (Respectful term for mother/mother-in-law)",
+    "difficultyLevel": 1,
+    "category": "family_etiquette",
+    "orderIndex": 127,
+    "conjugations": null
+  },
+  {
+    "amharic": "እሺ አባዬ",
+    "romanization": "ishi abbaye",
+    "english": "Okay, father (Respectful term for father/father-in-law)",
+    "difficultyLevel": 1,
+    "category": "family_etiquette",
+    "orderIndex": 128,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንኳን አደረሳችሁ",
+    "romanization": "inkwan aderesachihu",
+    "english": "Happy Holiday (to a group/formal)",
+    "difficultyLevel": 2,
+    "category": "celebrations",
+    "orderIndex": 129,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንኳን አብሮ አደረሰን",
+    "romanization": "inkwan abro aderesen",
+    "english": "Response to 'Happy Holiday' (May He bring us there together)",
+    "difficultyLevel": 3,
+    "category": "celebrations",
+    "orderIndex": 130,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንኳን ለብርሃነ ገና አደረሳችሁ",
+    "romanization": "inkwan lebirhane genna aderesachihu",
+    "english": "Happy Christmas (Literally: May He bring you to the light of Christmas)",
+    "difficultyLevel": 3,
+    "category": "celebrations",
+    "orderIndex": 131,
+    "conjugations": null
+  },
+  {
+    "amharic": "ለቀጣዩ አመት በሰላም ያድርሰን",
+    "romanization": "leqetayu amet beselam yadirsen",
+    "english": "May He bring us to next year in peace",
+    "difficultyLevel": 3,
+    "category": "celebrations",
+    "orderIndex": 132,
+    "conjugations": null
+  },
+  {
+    "amharic": "መልካም አዲስ አመት",
+    "romanization": "melkam addis amet",
+    "english": "Happy New Year",
+    "difficultyLevel": 1,
+    "category": "celebrations",
+    "orderIndex": 133,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንኳን ለፋሲካ በዓል አደረሳችሁ",
+    "romanization": "inkwan lefasika be'al aderesachihu",
+    "english": "Happy Easter (Formal)",
+    "difficultyLevel": 2,
+    "category": "celebrations",
+    "orderIndex": 134,
+    "conjugations": null
+  },
+  {
+    "amharic": "መልካም የጋብቻ በዓል",
+    "romanization": "melkam yegabicha be'al",
+    "english": "Happy Anniversary",
+    "difficultyLevel": 2,
+    "category": "celebrations",
+    "orderIndex": 135,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንኳን ደስ አላችሁ",
+    "romanization": "inkwan des alachihu",
+    "english": "Congratulations (to a group/formal)",
+    "difficultyLevel": 2,
+    "category": "celebrations",
+    "orderIndex": 136,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንኳን ደስ አለህ",
+    "romanization": "inkwan des aleh",
+    "english": "Congratulations (to male)",
+    "difficultyLevel": 2,
+    "category": "celebrations",
+    "orderIndex": 137,
+    "conjugations": null
+  },
+  {
+    "amharic": "መልካም በዓል ይሁንላችሁ",
+    "romanization": "melkam be'al yihunilachihu",
+    "english": "Have a wonderful holiday (to a group)",
+    "difficultyLevel": 3,
+    "category": "celebrations",
+    "orderIndex": 138,
+    "conjugations": null
+  },
+  {
+    "amharic": "እግዚአብሔር ይመስገን",
+    "romanization": "igziabhier yimesgen",
+    "english": "Praise be to God (Very common response)",
+    "difficultyLevel": 2,
+    "category": "essential",
+    "orderIndex": 139,
+    "conjugations": null
+  },
+  {
+    "amharic": "መልካም እሁድ",
+    "romanization": "melkam ihud",
+    "english": "Have a good Sunday",
+    "difficultyLevel": 1,
+    "category": "time",
+    "orderIndex": 140,
+    "conjugations": null
+  },
+  {
+    "amharic": "ምን አዲስ ነገር አለ?",
+    "romanization": "min addis neger alle?",
+    "english": "What's new? / What's up?",
+    "difficultyLevel": 1,
+    "category": "slang",
+    "orderIndex": 166,
+    "conjugations": null
+  },
+  {
+    "amharic": "አራዳ ነህ",
+    "romanization": "arada neh",
+    "english": "You are cool / street-smart (to male)",
+    "difficultyLevel": 2,
+    "category": "slang",
+    "orderIndex": 167,
+    "conjugations": null
+  },
+  {
+    "amharic": "አሪፍ ነው",
+    "romanization": "arif new",
+    "english": "It's cool / great",
+    "difficultyLevel": 1,
+    "category": "slang",
+    "orderIndex": 168,
+    "conjugations": null
+  },
+  {
+    "amharic": "ኧረ ባክህ!",
+    "romanization": "ere bakih!",
+    "english": "No way! / Are you serious? (to male)",
+    "difficultyLevel": 2,
+    "category": "slang",
+    "orderIndex": 169,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቀልዴን ነው",
+    "romanization": "qeldien new",
+    "english": "I'm kidding",
+    "difficultyLevel": 2,
+    "category": "slang",
+    "orderIndex": 170,
+    "conjugations": null
+  },
+  {
+    "amharic": "ገንዘብ በላ",
+    "romanization": "genzeb bela",
+    "english": "He took a bribe (Literal: He ate money)",
+    "difficultyLevel": 3,
+    "category": "idioms",
+    "orderIndex": 171,
+    "conjugations": null
+  },
+  {
+    "amharic": "ልቤ ተቆረጠ",
+    "romanization": "libie t'eqoret'e",
+    "english": "I am heartbroken (Literal: My heart is cut)",
+    "difficultyLevel": 3,
+    "category": "idioms",
+    "orderIndex": 172,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሆዴ ሰፊ ነው",
+    "romanization": "hodie sefi new",
+    "english": "I am patient/forgiving (Literal: My stomach is wide)",
+    "difficultyLevel": 3,
+    "category": "idioms",
+    "orderIndex": 173,
+    "conjugations": null
+  },
+  {
+    "amharic": "ይመችህ",
+    "romanization": "yimechih",
+    "english": "Have a good one / Enjoy (to male)",
+    "difficultyLevel": 2,
+    "category": "slang",
+    "orderIndex": 174,
+    "conjugations": null
+  },
+  {
+    "amharic": "አትጨነቅ",
+    "romanization": "at-ch'eneq",
+    "english": "Don't worry (to male)",
+    "difficultyLevel": 2,
+    "category": "essential",
+    "orderIndex": 175,
+    "conjugations": null
+  },
+  {
+    "amharic": "ችግር የለም",
+    "romanization": "chiggir yelem",
+    "english": "No problem",
+    "difficultyLevel": 1,
+    "category": "essential",
+    "orderIndex": 176,
+    "conjugations": null
+  },
+  {
+    "amharic": "እውነት?",
+    "romanization": "iwnet?",
+    "english": "Really? / Truth?",
+    "difficultyLevel": 1,
+    "category": "communication",
+    "orderIndex": 177,
+    "conjugations": null
+  },
+  {
+    "amharic": "እስቲ",
+    "romanization": "isti",
+    "english": "Let me see / Let me try",
+    "difficultyLevel": 2,
+    "category": "fillers",
+    "orderIndex": 178,
+    "conjugations": null
+  },
+  {
+    "amharic": "ለማንኛውም",
+    "romanization": "lemannignawim",
+    "english": "Anyway...",
+    "difficultyLevel": 3,
+    "category": "fillers",
+    "orderIndex": 179,
+    "conjugations": null
+  },
+  {
+    "amharic": "ማለቴ ነው",
+    "romanization": "maletie new",
+    "english": "I mean...",
+    "difficultyLevel": 2,
+    "category": "fillers",
+    "orderIndex": 180,
+    "conjugations": null
+  },
+  {
+    "amharic": "በቃ",
+    "romanization": "beqa",
+    "english": "That's it / Enough",
+    "difficultyLevel": 1,
+    "category": "fillers",
+    "orderIndex": 181,
+    "conjugations": null
+  },
+  {
+    "amharic": "አይገርምም?",
+    "romanization": "ayigermim?",
+    "english": "Isn't it surprising?",
+    "difficultyLevel": 2,
+    "category": "communication",
+    "orderIndex": 182,
+    "conjugations": null
+  },
+  {
+    "amharic": "እግዚአብሔር ያክብርልኝ",
+    "romanization": "igziabhier yakbirillign",
+    "english": "May God give you honor (Very respectful thank you)",
+    "difficultyLevel": 3,
+    "category": "family_etiquette",
+    "orderIndex": 183,
+    "conjugations": null
+  },
+  {
+    "amharic": "ደህና ሁን",
+    "romanization": "dehna hun",
+    "english": "Stay well / Goodbye (to male)",
+    "difficultyLevel": 1,
+    "category": "greetings",
+    "orderIndex": 184,
+    "conjugations": null
+  },
+  {
+    "amharic": "ደህና ሁኚ",
+    "romanization": "dehna hugni",
+    "english": "Stay well / Goodbye (to female)",
+    "difficultyLevel": 1,
+    "category": "greetings",
+    "orderIndex": 185,
+    "conjugations": null
+  },
+  {
+    "amharic": "መልካም ጉዞ",
+    "romanization": "melkam guzo",
+    "english": "Safe travels / Good trip",
+    "difficultyLevel": 2,
+    "category": "travel",
+    "orderIndex": 186,
+    "conjugations": null
+  },
+  {
+    "amharic": "ናፈቅሽኝ",
+    "romanization": "nafeqshign",
+    "english": "I missed you (to female)",
+    "difficultyLevel": 2,
+    "category": "feelings",
+    "orderIndex": 187,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንተዋወቅ?",
+    "romanization": "initewaweq?",
+    "english": "Shall we be introduced?",
+    "difficultyLevel": 3,
+    "category": "introductions",
+    "orderIndex": 188,
+    "conjugations": null
+  },
+  {
+    "amharic": "በጣም ይቅርታ",
+    "romanization": "betam yiqirta",
+    "english": "So sorry / Very sorry",
+    "difficultyLevel": 1,
+    "category": "essential",
+    "orderIndex": 189,
+    "conjugations": null
+  },
+  {
+    "amharic": "እድለኛ ነህ",
+    "romanization": "idlegna neh",
+    "english": "You are lucky (to male)",
+    "difficultyLevel": 2,
+    "category": "social",
+    "orderIndex": 190,
+    "conjugations": null
+  },
+  {
+    "amharic": "ተስፋ አደርጋለሁ",
+    "romanization": "tesfa aderghalehu",
+    "english": "I hope so",
+    "difficultyLevel": 3,
+    "category": "social",
+    "orderIndex": 191,
+    "conjugations": null
+  },
+  {
+    "amharic": "አምናለሁ",
+    "romanization": "amnalehu",
+    "english": "I believe / I trust",
+    "difficultyLevel": 2,
+    "category": "abstract",
+    "orderIndex": 192,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዝም በል",
+    "romanization": "zim bel",
+    "english": "Be quiet / Shut up (informal to male)",
+    "difficultyLevel": 1,
+    "category": "social",
+    "orderIndex": 193,
+    "conjugations": null
+  },
+  {
+    "amharic": "አስበው!",
+    "romanization": "asbew!",
+    "english": "Imagine that!",
+    "difficultyLevel": 2,
+    "category": "communication",
+    "orderIndex": 194,
+    "conjugations": null
+  },
+  {
+    "amharic": "ብልህ ነህ",
+    "romanization": "bilih neh",
+    "english": "You are smart (to male)",
+    "difficultyLevel": 2,
+    "category": "social",
+    "orderIndex": 195,
+    "conjugations": null
+  },
+  {
+    "amharic": "ትክክል ነህ",
+    "romanization": "tikikkil neh",
+    "english": "You are right (to male)",
+    "difficultyLevel": 2,
+    "category": "communication",
+    "orderIndex": 196,
+    "conjugations": null
+  },
+  {
+    "amharic": "አልተረዳሁም",
+    "romanization": "altereddahum",
+    "english": "I didn't understand",
+    "difficultyLevel": 3,
+    "category": "communication",
+    "orderIndex": 197,
+    "conjugations": null
+  },
+  {
+    "amharic": "ድገመው?",
+    "romanization": "digemew?",
+    "english": "Can you repeat it? (to male)",
+    "difficultyLevel": 2,
+    "category": "communication",
+    "orderIndex": 198,
+    "conjugations": null
+  },
+  {
+    "amharic": "በዝግታ ተናገር",
+    "romanization": "bezigita tenager",
+    "english": "Speak slowly (to male)",
+    "difficultyLevel": 3,
+    "category": "communication",
+    "orderIndex": 199,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቻው!",
+    "romanization": "ciao!",
+    "english": "Bye! (Most common)",
+    "difficultyLevel": 1,
+    "category": "greetings",
+    "orderIndex": 200,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንደምን አደርክ?",
+    "romanization": "indemin aderk?",
+    "english": "Good morning (to male)",
+    "difficultyLevel": 1,
+    "category": "greetings",
+    "orderIndex": 201,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንደምን አደርሽ?",
+    "romanization": "indemin adersh?",
+    "english": "Good morning (to female)",
+    "difficultyLevel": 1,
+    "category": "greetings",
+    "orderIndex": 202,
+    "conjugations": null
+  },
+  {
+    "amharic": "ደህና ነህ?",
+    "romanization": "dehna neh?",
+    "english": "Are you well? / How are you? (to male)",
+    "difficultyLevel": 1,
+    "category": "greetings",
+    "orderIndex": 203,
+    "conjugations": null
+  },
+  {
+    "amharic": "ደህና ነሽ?",
+    "romanization": "dehna nesh?",
+    "english": "Are you well? / How are you? (to female)",
+    "difficultyLevel": 1,
+    "category": "greetings",
+    "orderIndex": 204,
+    "conjugations": null
+  },
+  {
+    "amharic": "ስሜ ... ነው",
+    "romanization": "sime ... new",
+    "english": "My name is ...",
+    "difficultyLevel": 1,
+    "category": "introductions",
+    "orderIndex": 205,
+    "conjugations": null
+  },
+  {
+    "amharic": "ከየት ነህ?",
+    "romanization": "keyet neh?",
+    "english": "Where are you from? (to male)",
+    "difficultyLevel": 2,
+    "category": "introductions",
+    "orderIndex": 206,
+    "conjugations": null
+  },
+  {
+    "amharic": "ከአሜሪካ ነኝ",
+    "romanization": "ke'america negn",
+    "english": "I am from America",
+    "difficultyLevel": 2,
+    "category": "introductions",
+    "orderIndex": 207,
+    "conjugations": null
+  },
+  {
+    "amharic": "ስለተዋወቅን ደስ ብሎኛል",
+    "romanization": "silettewaweqin des bilognall",
+    "english": "Nice to meet you (Informal)",
+    "difficultyLevel": 3,
+    "category": "introductions",
+    "orderIndex": 208,
+    "conjugations": null
+  },
+  {
+    "amharic": "መፀዳጃ ቤት የት ነው?",
+    "romanization": "mets'edaja bet yet new?",
+    "english": "Where is the bathroom?",
+    "difficultyLevel": 2,
+    "category": "travel",
+    "orderIndex": 209,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዋጋው ስንት ነው?",
+    "romanization": "waga'u sint new?",
+    "english": "How much is the price?",
+    "difficultyLevel": 1,
+    "category": "shopping",
+    "orderIndex": 210,
+    "conjugations": null
+  },
+  {
+    "amharic": "በጣም ውድ ነው",
+    "romanization": "betam wid new",
+    "english": "It is very expensive",
+    "difficultyLevel": 2,
+    "category": "shopping",
+    "orderIndex": 211,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቅናሽ አለ?",
+    "romanization": "qinash alle?",
+    "english": "Is there a discount?",
+    "difficultyLevel": 2,
+    "category": "shopping",
+    "orderIndex": 212,
+    "conjugations": null
+  },
+  {
+    "amharic": "እዚህ ጋር አውርደኝ",
+    "romanization": "izih gar awridign",
+    "english": "Drop me off here (to male driver)",
+    "difficultyLevel": 3,
+    "category": "travel",
+    "orderIndex": 213,
+    "conjugations": null
+  },
+  {
+    "amharic": "አውቶብስ ተራ የት ነው?",
+    "romanization": "autobus tera yet new?",
+    "english": "Where is the bus station?",
+    "difficultyLevel": 2,
+    "category": "travel",
+    "orderIndex": 214,
+    "conjugations": null
+  },
+  {
+    "amharic": "መብራት አብራ",
+    "romanization": "mebrat abra",
+    "english": "Turn on the light (to male)",
+    "difficultyLevel": 2,
+    "category": "household",
+    "orderIndex": 215,
+    "conjugations": null
+  },
+  {
+    "amharic": "መብራት አጥፋ",
+    "romanization": "mebrat at'fa",
+    "english": "Turn off the light (to male)",
+    "difficultyLevel": 2,
+    "category": "household",
+    "orderIndex": 216,
+    "conjugations": null
+  },
+  {
+    "amharic": "ብርጭቆ እፈልጋለሁ",
+    "romanization": "birch'iqo ifelligallehu",
+    "english": "I want a glass/cup",
+    "difficultyLevel": 2,
+    "category": "household",
+    "orderIndex": 217,
+    "conjugations": null
+  },
+  {
+    "amharic": "ምጣድ ላይ ነው",
+    "romanization": "mit'ad lay new",
+    "english": "It is on the griddle (Mitad)",
+    "difficultyLevel": 3,
+    "category": "kitchen",
+    "orderIndex": 218,
+    "conjugations": null
+  },
+  {
+    "amharic": "ውሃው ይፍላል",
+    "romanization": "wihaw yiflal",
+    "english": "The water is boiling",
+    "difficultyLevel": 3,
+    "category": "kitchen",
+    "orderIndex": 219,
+    "conjugations": null
+  },
+  {
+    "amharic": "አልጋዬን አነጥፋለሁ",
+    "romanization": "algayien anet'ifalehu",
+    "english": "I am making my bed",
+    "difficultyLevel": 3,
+    "category": "household",
+    "orderIndex": 220,
+    "conjugations": null
+  },
+  {
+    "amharic": "እኔ ጾመኛ ነኝ",
+    "romanization": "inie ts'omegnia negn",
+    "english": "I am fasting (Vegetarian/Vegan context)",
+    "difficultyLevel": 2,
+    "category": "food",
+    "orderIndex": 221,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሂሳብ እባክህ",
+    "romanization": "hisab ibakih",
+    "english": "The bill/check please (to male)",
+    "difficultyLevel": 1,
+    "category": "food",
+    "orderIndex": 222,
+    "conjugations": null
+  },
+  {
+    "amharic": "ታክሲ ይጥራልኝ",
+    "romanization": "taxi yit'iralign",
+    "english": "Call a taxi for me",
+    "difficultyLevel": 3,
+    "category": "travel",
+    "orderIndex": 223,
+    "conjugations": null
+  },
+  {
+    "amharic": "ፖሊስ ጥሩ!",
+    "romanization": "polis t'iru!",
+    "english": "Call the police!",
+    "difficultyLevel": 2,
+    "category": "emergency",
+    "orderIndex": 224,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጠፍቻለሁ",
+    "romanization": "t'efichallehu",
+    "english": "I am lost",
+    "difficultyLevel": 2,
+    "category": "emergency",
+    "orderIndex": 225,
+    "conjugations": null
+  },
+  {
+    "amharic": "መድሃኒት ቤት የት ነው?",
+    "romanization": "medhanit bet yet new?",
+    "english": "Where is the pharmacy?",
+    "difficultyLevel": 2,
+    "category": "health",
+    "orderIndex": 226,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንሂድ!",
+    "romanization": "inihid!",
+    "english": "Let's go!",
+    "difficultyLevel": 1,
+    "category": "essential",
+    "orderIndex": 227,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቆይ",
+    "romanization": "qoy",
+    "english": "Wait",
+    "difficultyLevel": 1,
+    "category": "essential",
+    "orderIndex": 228,
+    "conjugations": null
+  },
+  {
+    "amharic": "እግዚአብሔር ይስጥልኝ",
+    "romanization": "igziabhier yist'illign",
+    "english": "May God give for me (A very common 'Thank you')",
+    "difficultyLevel": 2,
+    "category": "family_etiquette",
+    "orderIndex": 229,
+    "conjugations": null
+  },
+  {
+    "amharic": "መልካም ምሽት",
+    "romanization": "melkam mishit",
+    "english": "Good evening / Have a good evening",
+    "difficultyLevel": 2,
+    "category": "greetings",
+    "orderIndex": 230,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንኳን ደህና መጣህ",
+    "romanization": "inkwan dehna met'ah",
+    "english": "Welcome (to male)",
+    "difficultyLevel": 1,
+    "category": "greetings",
+    "orderIndex": 231,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንኳን ደህና መጣሽ",
+    "romanization": "inkwan dehna met'ash",
+    "english": "Welcome (to female)",
+    "difficultyLevel": 1,
+    "category": "greetings",
+    "orderIndex": 232,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንኳን ደህና ቆየኸኝ",
+    "romanization": "inkwan dehna qoy'ehegn",
+    "english": "Response to Welcome (to male)",
+    "difficultyLevel": 2,
+    "category": "greetings",
+    "orderIndex": 233,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንደምን ዋልክ?",
+    "romanization": "indemin walk?",
+    "english": "Good afternoon (to male)",
+    "difficultyLevel": 2,
+    "category": "greetings",
+    "orderIndex": 234,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንደምን አመሸህ?",
+    "romanization": "indemin amesheh?",
+    "english": "Good evening (to male)",
+    "difficultyLevel": 2,
+    "category": "greetings",
+    "orderIndex": 235,
+    "conjugations": null
+  },
+  {
+    "amharic": "ስምህ ማን ነው?",
+    "romanization": "simih man new?",
+    "english": "What is your name? (to male)",
+    "difficultyLevel": 1,
+    "category": "introductions",
+    "orderIndex": 236,
+    "conjugations": null
+  },
+  {
+    "amharic": "ስምዎ ማነው?",
+    "romanization": "simwo manew?",
+    "english": "What is your name? (Formal/Respectful)",
+    "difficultyLevel": 2,
+    "category": "introductions",
+    "orderIndex": 237,
+    "conjugations": null
+  },
+  {
+    "amharic": "ለስራ ነው የመጣሁት",
+    "romanization": "lesira new yemettahut",
+    "english": "I am here for work",
+    "difficultyLevel": 3,
+    "category": "introductions",
+    "orderIndex": 238,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቱሪስት ነኝ",
+    "romanization": "tourist negn",
+    "english": "I am a tourist",
+    "difficultyLevel": 1,
+    "category": "introductions",
+    "orderIndex": 239,
+    "conjugations": null
+  },
+  {
+    "amharic": "አውሮፕላን ማረፊያ የት ነው?",
+    "romanization": "awroplan marefiya yet new?",
+    "english": "Where is the airport?",
+    "difficultyLevel": 2,
+    "category": "travel",
+    "orderIndex": 240,
+    "conjugations": null
+  },
+  {
+    "amharic": "ፓስፖርት",
+    "romanization": "passport",
+    "english": "Passport",
+    "difficultyLevel": 1,
+    "category": "travel",
+    "orderIndex": 241,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቲኬት",
+    "romanization": "ticket",
+    "english": "Ticket",
+    "difficultyLevel": 1,
+    "category": "travel",
+    "orderIndex": 242,
+    "conjugations": null
+  },
+  {
+    "amharic": "ወደ ኋላ ተመለስ",
+    "romanization": "wode huala temeles",
+    "english": "Go back / Turn around (to male)",
+    "difficultyLevel": 2,
+    "category": "directions",
+    "orderIndex": 243,
+    "conjugations": null
+  },
+  {
+    "amharic": "በጣም ብዙ ነው",
+    "romanization": "betam bzu new",
+    "english": "It is too much / too many",
+    "difficultyLevel": 1,
+    "category": "shopping",
+    "orderIndex": 244,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዝርዝር አለህ?",
+    "romanization": "zirzir alleh?",
+    "english": "Do you have change? (to male)",
+    "difficultyLevel": 2,
+    "category": "shopping",
+    "orderIndex": 245,
+    "conjugations": null
+  },
+  {
+    "amharic": "ይህንን እፈልጋለሁ",
+    "romanization": "yihinnin ifelligallehu",
+    "english": "I want this one",
+    "difficultyLevel": 1,
+    "category": "shopping",
+    "orderIndex": 246,
+    "conjugations": null
+  },
+  {
+    "amharic": "ፌስታል",
+    "romanization": "fiestal",
+    "english": "Plastic bag",
+    "difficultyLevel": 1,
+    "category": "shopping",
+    "orderIndex": 247,
+    "conjugations": null
+  },
+  {
+    "amharic": "ደረሰኝ እባክህ",
+    "romanization": "dereseign ibakih",
+    "english": "Receipt, please (to male)",
+    "difficultyLevel": 2,
+    "category": "shopping",
+    "orderIndex": 248,
+    "conjugations": null
+  },
+  {
+    "amharic": "ወጥ ቤት",
+    "romanization": "wet' bet",
+    "english": "Kitchen",
+    "difficultyLevel": 2,
+    "category": "household",
+    "orderIndex": 249,
+    "conjugations": null
+  },
+  {
+    "amharic": "የሽንት ቤት ወረቀት",
+    "romanization": "yeshint bet wereqet",
+    "english": "Toilet paper",
+    "difficultyLevel": 2,
+    "category": "household",
+    "orderIndex": 250,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሳሙና",
+    "romanization": "samuna",
+    "english": "Soap",
+    "difficultyLevel": 1,
+    "category": "household",
+    "orderIndex": 251,
+    "conjugations": null
+  },
+  {
+    "amharic": "ፎጣ",
+    "romanization": "fot'a",
+    "english": "Towel",
+    "difficultyLevel": 1,
+    "category": "household",
+    "orderIndex": 252,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቁልፍ",
+    "romanization": "qulf",
+    "english": "Key",
+    "difficultyLevel": 1,
+    "category": "household",
+    "orderIndex": 253,
+    "conjugations": null
+  },
+  {
+    "amharic": "እባክሽን",
+    "romanization": "ibakishin",
+    "english": "Please (to female)",
+    "difficultyLevel": 1,
+    "category": "essential",
+    "orderIndex": 254,
+    "conjugations": null
+  },
+  {
+    "amharic": "እባካችሁ",
+    "romanization": "ibakachihu",
+    "english": "Please (to a group)",
+    "difficultyLevel": 1,
+    "category": "essential",
+    "orderIndex": 255,
+    "conjugations": null
+  },
+  {
+    "amharic": "አላውቅም",
+    "romanization": "alawqim",
+    "english": "I don't know",
+    "difficultyLevel": 1,
+    "category": "communication",
+    "orderIndex": 256,
+    "conjugations": null
+  },
+  {
+    "amharic": "አዎ",
+    "romanization": "awo",
+    "english": "Yes",
+    "difficultyLevel": 1,
+    "category": "essential",
+    "orderIndex": 257,
+    "conjugations": null
+  },
+  {
+    "amharic": "አይደለም",
+    "romanization": "aydelem",
+    "english": "No / It is not",
+    "difficultyLevel": 1,
+    "category": "essential",
+    "orderIndex": 258,
+    "conjugations": null
+  },
+  {
+    "amharic": "አሳልፉኝ",
+    "romanization": "asalfugn",
+    "english": "Let me pass (to a group)",
+    "difficultyLevel": 2,
+    "category": "essential",
+    "orderIndex": 259,
+    "conjugations": null
+  },
+  {
+    "amharic": "መልካም እድል",
+    "romanization": "melkam idil",
+    "english": "Good luck",
+    "difficultyLevel": 2,
+    "category": "social",
+    "orderIndex": 260,
+    "conjugations": null
   }
 ]

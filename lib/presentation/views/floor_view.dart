@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../application/providers/providers.dart';
+import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/challenge_card.dart';
 import '../widgets/choice_button.dart';
@@ -15,9 +16,31 @@ class FloorView extends ConsumerStatefulWidget {
   ConsumerState<FloorView> createState() => _FloorViewState();
 }
 
-class _FloorViewState extends ConsumerState<FloorView> {
+class _FloorViewState extends ConsumerState<FloorView>
+    with SingleTickerProviderStateMixin {
   String? _selectedChoiceId;
   bool _isRevealed = false;
+  late AnimationController _progressController;
+  late Animation<double> _progressAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _progressController = AnimationController(
+      duration: const Duration(milliseconds: 400),
+      vsync: this,
+    );
+
+    _progressAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _progressController, curve: Curves.easeOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _progressController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,13 +50,20 @@ class _FloorViewState extends ConsumerState<FloorView> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
+    // Update progress animation
+    final targetProgress =
+        floorRun.currentChallengeIndex / floorRun.challenges.length;
+    _progressController.animateTo(targetProgress);
+
     // Check end conditions
     if (floorRun.hasFailed) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
+        HapticService.error();
         _navigateToResult(false);
       });
     } else if (floorRun.isComplete) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
+        HapticService.success();
         _navigateToResult(true);
       });
     }
@@ -53,12 +83,19 @@ class _FloorViewState extends ConsumerState<FloorView> {
             children: [
               // Header: Floor number and integrity
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  IconButton(
+                    icon: const Icon(Icons.close),
+                    onPressed: _showExitConfirmation,
+                    color: AppTheme.secondary,
+                    tooltip: 'Exit Floor',
+                  ),
+                  const SizedBox(width: 8),
                   Text(
                     'FLOOR ${floorRun.floorNumber}',
                     style: Theme.of(context).textTheme.labelLarge,
                   ),
+                  const Spacer(),
                   IntegrityDisplay(
                     current: floorRun.integrity,
                     max: floorRun.maxIntegrity,
@@ -67,14 +104,22 @@ class _FloorViewState extends ConsumerState<FloorView> {
               ),
               const SizedBox(height: 16),
 
-              // Progress indicator
-              LinearProgressIndicator(
-                value:
-                    floorRun.currentChallengeIndex / floorRun.challenges.length,
-                backgroundColor: AppTheme.surface,
-                valueColor: const AlwaysStoppedAnimation<Color>(
-                  AppTheme.accent,
-                ),
+              // Animated progress indicator
+              AnimatedBuilder(
+                animation: _progressAnimation,
+                builder: (context, child) {
+                  return ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: LinearProgressIndicator(
+                      value: _progressAnimation.value,
+                      backgroundColor: AppTheme.surface,
+                      valueColor: const AlwaysStoppedAnimation<Color>(
+                        AppTheme.accent,
+                      ),
+                      minHeight: 4,
+                    ),
+                  );
+                },
               ),
               const SizedBox(height: 8),
               Text(
@@ -89,15 +134,32 @@ class _FloorViewState extends ConsumerState<FloorView> {
 
               const Spacer(),
 
-              // Choices
-              ...challenge.choices.map((choice) {
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: ChoiceButton(
-                    choice: choice,
-                    isRevealed: _isRevealed,
-                    isSelected: _selectedChoiceId == choice.id,
-                    onTap: () => _handleChoiceTap(choice.id),
+              // Choices with staggered animation
+              ...challenge.choices.asMap().entries.map((entry) {
+                final index = entry.key;
+                final choice = entry.value;
+
+                return TweenAnimationBuilder<double>(
+                  duration: Duration(milliseconds: 200 + (index * 50)),
+                  tween: Tween(begin: 0.0, end: 1.0),
+                  curve: Curves.easeOutCubic,
+                  builder: (context, value, child) {
+                    return Opacity(
+                      opacity: value,
+                      child: Transform.translate(
+                        offset: Offset(0, 20 * (1 - value)),
+                        child: child,
+                      ),
+                    );
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: ChoiceButton(
+                      choice: choice,
+                      isRevealed: _isRevealed,
+                      isSelected: _selectedChoiceId == choice.id,
+                      onTap: () => _handleChoiceTap(choice.id),
+                    ),
                   ),
                 );
               }),
@@ -119,7 +181,7 @@ class _FloorViewState extends ConsumerState<FloorView> {
     });
 
     // Wait for feedback animation, then submit
-    Future.delayed(const Duration(milliseconds: 800), () {
+    Future.delayed(const Duration(milliseconds: 1000), () {
       if (mounted) {
         ref.read(floorRunProvider.notifier).submitChoice(choiceId);
 
@@ -131,11 +193,59 @@ class _FloorViewState extends ConsumerState<FloorView> {
     });
   }
 
+  void _showExitConfirmation() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppTheme.surface,
+        title: Text(
+          'Exit Floor?',
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        content: Text(
+          'Your progress on this floor will be lost.',
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('CANCEL'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop(); // Close dialog
+              ref.read(floorRunProvider.notifier).resetFloor(); // Reset run
+              Navigator.of(context).pop(); // Exit FloorView
+            },
+            child: const Text('EXIT', style: TextStyle(color: AppTheme.error)),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _navigateToResult(bool success) {
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => ResultView(success: success)),
+      PageRouteBuilder(
+        pageBuilder: (context, animation, secondaryAnimation) =>
+            ResultView(success: success),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          const begin = Offset(0.0, 1.0);
+          const end = Offset.zero;
+          const curve = Curves.easeInOutCubic;
+
+          var tween = Tween(
+            begin: begin,
+            end: end,
+          ).chain(CurveTween(curve: curve));
+
+          return SlideTransition(
+            position: animation.drive(tween),
+            child: child,
+          );
+        },
+        transitionDuration: const Duration(milliseconds: 500),
+      ),
     );
   }
 }
-
-// Import for ResultView (we'll create this next)

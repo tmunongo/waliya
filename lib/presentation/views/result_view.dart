@@ -2,16 +2,94 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../application/providers/providers.dart';
+import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
+import 'floor_view.dart';
 import 'tower_view.dart';
 
-class ResultView extends ConsumerWidget {
+class ResultView extends ConsumerStatefulWidget {
   final bool success;
 
   const ResultView({super.key, required this.success});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ResultView> createState() => _ResultViewState();
+}
+
+class _ResultViewState extends ConsumerState<ResultView>
+    with TickerProviderStateMixin {
+  late AnimationController _titleController;
+  late AnimationController _statsController;
+  late AnimationController _buttonsController;
+
+  late Animation<double> _titleFadeAnimation;
+  late Animation<Offset> _titleSlideAnimation;
+  late Animation<double> _statsScaleAnimation;
+  late Animation<double> _buttonsFadeAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Title animation
+    _titleController = AnimationController(
+      duration: const Duration(milliseconds: 600),
+      vsync: this,
+    );
+
+    _titleFadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _titleController,
+        curve: const Interval(0.0, 0.6, curve: Curves.easeOut),
+      ),
+    );
+
+    _titleSlideAnimation =
+        Tween<Offset>(begin: const Offset(0, -0.5), end: Offset.zero).animate(
+          CurvedAnimation(
+            parent: _titleController,
+            curve: const Interval(0.0, 0.6, curve: Curves.easeOutCubic),
+          ),
+        );
+
+    // Stats animation
+    _statsController = AnimationController(
+      duration: const Duration(milliseconds: 800),
+      vsync: this,
+    );
+
+    _statsScaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(
+      CurvedAnimation(parent: _statsController, curve: Curves.easeOutBack),
+    );
+
+    // Buttons animation
+    _buttonsController = AnimationController(
+      duration: const Duration(milliseconds: 400),
+      vsync: this,
+    );
+
+    _buttonsFadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _buttonsController, curve: Curves.easeOut),
+    );
+
+    // Start animations in sequence
+    _titleController.forward().then((_) {
+      _statsController.forward().then((_) {
+        _buttonsController.forward();
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _statsController.dispose();
+    _buttonsController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final floorRun = ref.watch(floorRunProvider);
 
     if (floorRun == null) {
@@ -29,149 +107,232 @@ class ResultView extends ConsumerWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Result title
-              Text(
-                success ? 'FLOOR CLEARED' : 'FLOOR FAILED',
-                style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                  color: success ? AppTheme.success : AppTheme.error,
+              // Animated result title
+              FadeTransition(
+                opacity: _titleFadeAnimation,
+                child: SlideTransition(
+                  position: _titleSlideAnimation,
+                  child: Column(
+                    children: [
+                      Text(
+                        widget.success ? 'FLOOR CLEARED' : 'FLOOR FAILED',
+                        style: Theme.of(context).textTheme.displayMedium
+                            ?.copyWith(
+                              color: widget.success
+                                  ? AppTheme.success
+                                  : AppTheme.error,
+                            ),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        'Floor ${floorRun.floorNumber}',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ],
+                  ),
                 ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 16),
-
-              Text(
-                'Floor ${floorRun.floorNumber}',
-                style: Theme.of(context).textTheme.bodyMedium,
               ),
 
               const SizedBox(height: 48),
 
-              // Stats
-              _StatRow(label: 'CORRECT', value: '$correctCount / $totalCount'),
-              const SizedBox(height: 16),
-              _StatRow(label: 'ACCURACY', value: '$accuracy%'),
-              const SizedBox(height: 16),
-              _StatRow(
-                label: 'PERFECT',
-                value: floorRun.isPerfect ? 'YES' : 'NO',
+              // Animated stats
+              ScaleTransition(
+                scale: _statsScaleAnimation,
+                child: Column(
+                  children: [
+                    _StatRow(
+                      label: 'CORRECT',
+                      value: '$correctCount / $totalCount',
+                      delay: const Duration(milliseconds: 0),
+                    ),
+                    const SizedBox(height: 16),
+                    _StatRow(
+                      label: 'ACCURACY',
+                      value: '$accuracy%',
+                      delay: const Duration(milliseconds: 100),
+                    ),
+                    const SizedBox(height: 16),
+                    _StatRow(
+                      label: 'PERFECT',
+                      value: floorRun.isPerfect ? 'YES' : 'NO',
+                      delay: const Duration(milliseconds: 200),
+                    ),
+                  ],
+                ),
               ),
 
               const Spacer(),
 
-              // Actions
-              // Actions
-              if (success) ...[
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      ref.read(floorRunProvider.notifier).resetFloor();
-                      final nextFloor = floorRun.floorNumber + 1;
-                      ref.read(floorRunProvider.notifier).startFloor(nextFloor);
-                      Navigator.of(context).pushReplacement(
-                        MaterialPageRoute(builder: (_) => const FloorView()),
-                      );
-                    },
-                    child: const Text('NEXT FLOOR'),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton(
-                    onPressed: () {
-                      ref.read(floorRunProvider.notifier).resetFloor();
-                      Navigator.of(context).pushAndRemoveUntil(
-                        MaterialPageRoute(builder: (_) => const TowerView()),
-                        (route) => false,
-                      );
-                    },
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppTheme.primary,
-                      side: const BorderSide(
-                        color: AppTheme.secondary,
-                        width: 2,
+              // Animated buttons
+              FadeTransition(
+                opacity: _buttonsFadeAnimation,
+                child: Column(
+                  children: [
+                    if (widget.success) ...[
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            HapticService.medium();
+                            ref.read(floorRunProvider.notifier).resetFloor();
+                            final nextFloor = floorRun.floorNumber + 1;
+                            ref
+                                .read(floorRunProvider.notifier)
+                                .startFloor(nextFloor);
+                            Navigator.of(
+                              context,
+                            ).pushReplacement(_createRoute(const FloorView()));
+                          },
+                          child: const Text('NEXT FLOOR'),
+                        ),
                       ),
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                    ),
-                    child: const Text('RETURN TO TOWER'),
-                  ),
-                ),
-              ] else ...[
-                // Failure Actions
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      // Retry the same floor
-                      ref.read(floorRunProvider.notifier).resetFloor();
-                      ref
-                          .read(floorRunProvider.notifier)
-                          .startFloor(floorRun.floorNumber);
-                      Navigator.of(context).pushReplacement(
-                        MaterialPageRoute(builder: (_) => const FloorView()),
-                      );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppTheme.primary,
-                      foregroundColor: AppTheme.background,
-                    ),
-                    child: const Text('RETRY FLOOR'),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton(
-                    onPressed: () {
-                      ref.read(floorRunProvider.notifier).resetFloor();
-                      Navigator.of(context).pushAndRemoveUntil(
-                        MaterialPageRoute(builder: (_) => const TowerView()),
-                        (route) => false,
-                      );
-                    },
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppTheme.primary,
-                      side: const BorderSide(
-                        color: AppTheme.secondary,
-                        width: 2,
+                      const SizedBox(height: 12),
+                    ],
+
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton(
+                        onPressed: () {
+                          HapticService.light();
+                          ref.read(floorRunProvider.notifier).resetFloor();
+                          Navigator.of(context).pushAndRemoveUntil(
+                            _createRoute(const TowerView()),
+                            (route) => false,
+                          );
+                        },
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppTheme.primary,
+                          side: const BorderSide(
+                            color: AppTheme.secondary,
+                            width: 2,
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                        ),
+                        child: Text(
+                          widget.success ? 'RETURN TO TOWER' : 'RETRY FLOOR',
+                        ),
                       ),
-                      padding: const EdgeInsets.symmetric(vertical: 16),
                     ),
-                    child: const Text('RETURN TO TOWER'),
-                  ),
+                  ],
                 ),
-              ],
+              ),
             ],
           ),
         ),
       ),
     );
   }
+
+  Route _createRoute(Widget page) {
+    return PageRouteBuilder(
+      pageBuilder: (context, animation, secondaryAnimation) => page,
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        const begin = Offset(0.0, 1.0);
+        const end = Offset.zero;
+        const curve = Curves.easeInOutCubic;
+
+        var tween = Tween(
+          begin: begin,
+          end: end,
+        ).chain(CurveTween(curve: curve));
+
+        var fadeAnimation = Tween<double>(
+          begin: 0.0,
+          end: 1.0,
+        ).animate(CurvedAnimation(parent: animation, curve: Curves.easeIn));
+
+        return FadeTransition(
+          opacity: fadeAnimation,
+          child: SlideTransition(
+            position: animation.drive(tween),
+            child: child,
+          ),
+        );
+      },
+      transitionDuration: const Duration(milliseconds: 400),
+    );
+  }
 }
 
-class _StatRow extends StatelessWidget {
+class _StatRow extends StatefulWidget {
   final String label;
   final String value;
+  final Duration delay;
 
-  const _StatRow({required this.label, required this.value});
+  const _StatRow({
+    required this.label,
+    required this.value,
+    required this.delay,
+  });
+
+  @override
+  State<_StatRow> createState() => _StatRowState();
+}
+
+class _StatRowState extends State<_StatRow>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<int> _counterAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 800),
+      vsync: this,
+    );
+
+    // Parse the value to animate numbers
+    final numericValue =
+        int.tryParse(widget.value.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
+
+    _counterAnimation = IntTween(
+      begin: 0,
+      end: numericValue,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+
+    Future.delayed(widget.delay, () {
+      if (mounted) {
+        _controller.forward();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: Theme.of(context).textTheme.bodyMedium),
-        Text(value, style: Theme.of(context).textTheme.headlineMedium),
+        Text(widget.label, style: Theme.of(context).textTheme.bodyMedium),
+        AnimatedBuilder(
+          animation: _counterAnimation,
+          builder: (context, child) {
+            // Format the value appropriately
+            String displayValue;
+            if (widget.label == 'ACCURACY') {
+              displayValue = '${_counterAnimation.value}%';
+            } else if (widget.label == 'PERFECT') {
+              displayValue = widget.value;
+            } else {
+              // For "CORRECT" keep the original format
+              displayValue = widget.value;
+            }
+
+            return Text(
+              displayValue,
+              style: Theme.of(context).textTheme.headlineMedium,
+            );
+          },
+        ),
       ],
     );
   }
-}
-
-// Forward declaration placeholder
-class FloorView extends StatelessWidget {
-  const FloorView({super.key});
-
-  @override
-  Widget build(BuildContext context) => const Scaffold();
 }

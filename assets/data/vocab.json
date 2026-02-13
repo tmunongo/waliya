@@ -1,11 +1,1892 @@
 [
   {
+    "amharic": "ዜሮ",
+    "romanization": "zero",
+    "english": "Zero",
+    "difficultyLevel": 1,
+    "category": "numbers",
+    "orderIndex": 1,
+    "conjugations": null
+  },
+  {
+    "amharic": "አንድ",
+    "romanization": "and",
+    "english": "One",
+    "difficultyLevel": 1,
+    "category": "numbers",
+    "orderIndex": 2,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሁለት",
+    "romanization": "hulet",
+    "english": "Two",
+    "difficultyLevel": 1,
+    "category": "numbers",
+    "orderIndex": 3,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሶስት",
+    "romanization": "sost",
+    "english": "Three",
+    "difficultyLevel": 1,
+    "category": "numbers",
+    "orderIndex": 4,
+    "conjugations": null
+  },
+  {
+    "amharic": "አራት",
+    "romanization": "arat",
+    "english": "Four",
+    "difficultyLevel": 1,
+    "category": "numbers",
+    "orderIndex": 5,
+    "conjugations": null
+  },
+  {
+    "amharic": "አምስት",
+    "romanization": "ammist",
+    "english": "Five",
+    "difficultyLevel": 1,
+    "category": "numbers",
+    "orderIndex": 6,
+    "conjugations": null
+  },
+  {
+    "amharic": "ስድስት",
+    "romanization": "sidist",
+    "english": "Six",
+    "difficultyLevel": 1,
+    "category": "numbers",
+    "orderIndex": 7,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሰባት",
+    "romanization": "sebat",
+    "english": "Seven",
+    "difficultyLevel": 1,
+    "category": "numbers",
+    "orderIndex": 8,
+    "conjugations": null
+  },
+  {
+    "amharic": "ስምንት",
+    "romanization": "simmint",
+    "english": "Eight",
+    "difficultyLevel": 1,
+    "category": "numbers",
+    "orderIndex": 9,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዘጠኝ",
+    "romanization": "zetegn",
+    "english": "Nine",
+    "difficultyLevel": 1,
+    "category": "numbers",
+    "orderIndex": 10,
+    "conjugations": null
+  },
+  {
+    "amharic": "አስር",
+    "romanization": "asir",
+    "english": "Ten",
+    "difficultyLevel": 1,
+    "category": "numbers",
+    "orderIndex": 11,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቀይ",
+    "romanization": "qey",
+    "english": "Red",
+    "difficultyLevel": 1,
+    "category": "colors",
+    "orderIndex": 12,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሰማያዊ",
+    "romanization": "semayawi",
+    "english": "Blue",
+    "difficultyLevel": 1,
+    "category": "colors",
+    "orderIndex": 13,
+    "conjugations": null
+  },
+  {
+    "amharic": "አረንጓዴ",
+    "romanization": "arengwade",
+    "english": "Green",
+    "difficultyLevel": 1,
+    "category": "colors",
+    "orderIndex": 14,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቢጫ",
+    "romanization": "bicha",
+    "english": "Yellow",
+    "difficultyLevel": 1,
+    "category": "colors",
+    "orderIndex": 15,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጥቁር",
+    "romanization": "t'iqur",
+    "english": "Black",
+    "difficultyLevel": 1,
+    "category": "colors",
+    "orderIndex": 16,
+    "conjugations": null
+  },
+  {
+    "amharic": "ነጭ",
+    "romanization": "nech",
+    "english": "White",
+    "difficultyLevel": 1,
+    "category": "colors",
+    "orderIndex": 17,
+    "conjugations": null
+  },
+  {
+    "amharic": "ወንድም",
+    "romanization": "wendim",
+    "english": "Brother",
+    "difficultyLevel": 1,
+    "category": "family",
+    "orderIndex": 18,
+    "conjugations": null
+  },
+  {
+    "amharic": "እህት",
+    "romanization": "ihit",
+    "english": "Sister",
+    "difficultyLevel": 1,
+    "category": "family",
+    "orderIndex": 19,
+    "conjugations": null
+  },
+  {
+    "amharic": "ልጅ",
+    "romanization": "lij",
+    "english": "Child",
+    "difficultyLevel": 1,
+    "category": "family",
+    "orderIndex": 20,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዛሬ",
+    "romanization": "zare",
+    "english": "Today",
+    "difficultyLevel": 1,
+    "category": "time",
+    "orderIndex": 21,
+    "conjugations": null
+  },
+  {
     "amharic": "ነገ",
     "romanization": "nege",
     "english": "Tomorrow",
     "difficultyLevel": 1,
     "category": "time",
     "orderIndex": 22,
+    "conjugations": null
+  },
+  {
+    "amharic": "ትላንት",
+    "romanization": "tilant",
+    "english": "Yesterday",
+    "difficultyLevel": 1,
+    "category": "time",
+    "orderIndex": 23,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዳቦ",
+    "romanization": "dabbo",
+    "english": "Bread",
+    "difficultyLevel": 1,
+    "category": "food",
+    "orderIndex": 24,
+    "conjugations": null
+  },
+  {
+    "amharic": "ወተት",
+    "romanization": "wotet",
+    "english": "Milk",
+    "difficultyLevel": 1,
+    "category": "food",
+    "orderIndex": 25,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቤት",
+    "romanization": "bet",
+    "english": "House",
+    "difficultyLevel": 1,
+    "category": "objects",
+    "orderIndex": 26,
+    "conjugations": null
+  },
+  {
+    "amharic": "ራስ",
+    "romanization": "ras",
+    "english": "Head",
+    "difficultyLevel": 1,
+    "category": "body_parts",
+    "orderIndex": 27,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዓይን",
+    "romanization": "ayn",
+    "english": "Eye",
+    "difficultyLevel": 1,
+    "category": "body_parts",
+    "orderIndex": 28,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጆሮ",
+    "romanization": "joro",
+    "english": "Ear",
+    "difficultyLevel": 1,
+    "category": "body_parts",
+    "orderIndex": 29,
+    "conjugations": null
+  },
+  {
+    "amharic": "አፍንጫ",
+    "romanization": "afinncha",
+    "english": "Nose",
+    "difficultyLevel": 1,
+    "category": "body_parts",
+    "orderIndex": 30,
+    "conjugations": null
+  },
+  {
+    "amharic": "አፍ",
+    "romanization": "af",
+    "english": "Mouth",
+    "difficultyLevel": 1,
+    "category": "body_parts",
+    "orderIndex": 31,
+    "conjugations": null
+  },
+  {
+    "amharic": "እጅ",
+    "romanization": "ijj",
+    "english": "Hand / Arm",
+    "difficultyLevel": 1,
+    "category": "body_parts",
+    "orderIndex": 32,
+    "conjugations": null
+  },
+  {
+    "amharic": "እግር",
+    "romanization": "iggir",
+    "english": "Foot / Leg",
+    "difficultyLevel": 1,
+    "category": "body_parts",
+    "orderIndex": 33,
+    "conjugations": null
+  },
+  {
+    "amharic": "ልብ",
+    "romanization": "lib",
+    "english": "Heart",
+    "difficultyLevel": 2,
+    "category": "body_parts",
+    "orderIndex": 34,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሆድ",
+    "romanization": "hod",
+    "english": "Stomach",
+    "difficultyLevel": 1,
+    "category": "body_parts",
+    "orderIndex": 35,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጀርባ",
+    "romanization": "jerba",
+    "english": "Back",
+    "difficultyLevel": 2,
+    "category": "body_parts",
+    "orderIndex": 36,
+    "conjugations": null
+  },
+  {
+    "amharic": "ውሻ",
+    "romanization": "wusha",
+    "english": "Dog",
+    "difficultyLevel": 1,
+    "category": "animals",
+    "orderIndex": 37,
+    "conjugations": null
+  },
+  {
+    "amharic": "ድመት",
+    "romanization": "dimmet",
+    "english": "Cat",
+    "difficultyLevel": 1,
+    "category": "animals",
+    "orderIndex": 38,
+    "conjugations": null
+  },
+  {
+    "amharic": "አንበሳ",
+    "romanization": "anbessa",
+    "english": "Lion",
+    "difficultyLevel": 1,
+    "category": "animals",
+    "orderIndex": 39,
+    "conjugations": null
+  },
+  {
+    "amharic": "ፈረስ",
+    "romanization": "feres",
+    "english": "Horse",
+    "difficultyLevel": 1,
+    "category": "animals",
+    "orderIndex": 40,
+    "conjugations": null
+  },
+  {
+    "amharic": "ላም",
+    "romanization": "lam",
+    "english": "Cow",
+    "difficultyLevel": 1,
+    "category": "animals",
+    "orderIndex": 41,
+    "conjugations": null
+  },
+  {
+    "amharic": "በግ",
+    "romanization": "beg",
+    "english": "Sheep",
+    "difficultyLevel": 1,
+    "category": "animals",
+    "orderIndex": 42,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዶሮ",
+    "romanization": "doro",
+    "english": "Chicken",
+    "difficultyLevel": 1,
+    "category": "animals",
+    "orderIndex": 43,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዝሆን",
+    "romanization": "zihon",
+    "english": "Elephant",
+    "difficultyLevel": 2,
+    "category": "animals",
+    "orderIndex": 44,
+    "conjugations": null
+  },
+  {
+    "amharic": "እባብ",
+    "romanization": "ibab",
+    "english": "Snake",
+    "difficultyLevel": 2,
+    "category": "animals",
+    "orderIndex": 45,
+    "conjugations": null
+  },
+  {
+    "amharic": "አሳ",
+    "romanization": "asa",
+    "english": "Fish",
+    "difficultyLevel": 1,
+    "category": "animals",
+    "orderIndex": 46,
+    "conjugations": null
+  },
+  {
+    "amharic": "ግራ",
+    "romanization": "gira",
+    "english": "Left",
+    "difficultyLevel": 1,
+    "category": "directions",
+    "orderIndex": 47,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቀኝ",
+    "romanization": "qegn",
+    "english": "Right",
+    "difficultyLevel": 1,
+    "category": "directions",
+    "orderIndex": 48,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቀጥታ",
+    "romanization": "qet'it'a",
+    "english": "Straight",
+    "difficultyLevel": 2,
+    "category": "directions",
+    "orderIndex": 49,
+    "conjugations": null
+  },
+  {
+    "amharic": "ፊት",
+    "romanization": "fit",
+    "english": "In front",
+    "difficultyLevel": 1,
+    "category": "directions",
+    "orderIndex": 50,
+    "conjugations": null
+  },
+  {
+    "amharic": "በኋላ",
+    "romanization": "behwala",
+    "english": "Behind",
+    "difficultyLevel": 2,
+    "category": "directions",
+    "orderIndex": 51,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቅርብ",
+    "romanization": "qirb",
+    "english": "Near",
+    "difficultyLevel": 1,
+    "category": "directions",
+    "orderIndex": 52,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሩቅ",
+    "romanization": "ruq",
+    "english": "Far",
+    "difficultyLevel": 1,
+    "category": "directions",
+    "orderIndex": 53,
+    "conjugations": null
+  },
+  {
+    "amharic": "ላይ",
+    "romanization": "lay",
+    "english": "Above / On",
+    "difficultyLevel": 1,
+    "category": "directions",
+    "orderIndex": 54,
+    "conjugations": null
+  },
+  {
+    "amharic": "ታች",
+    "romanization": "tach",
+    "english": "Below / Under",
+    "difficultyLevel": 1,
+    "category": "directions",
+    "orderIndex": 55,
+    "conjugations": null
+  },
+  {
+    "amharic": "ፀሐይ",
+    "romanization": "ts'ehay",
+    "english": "Sun",
+    "difficultyLevel": 1,
+    "category": "weather",
+    "orderIndex": 76,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዝናብ",
+    "romanization": "zinab",
+    "english": "Rain",
+    "difficultyLevel": 1,
+    "category": "weather",
+    "orderIndex": 77,
+    "conjugations": null
+  },
+  {
+    "amharic": "ደመና",
+    "romanization": "demmena",
+    "english": "Cloud",
+    "difficultyLevel": 1,
+    "category": "weather",
+    "orderIndex": 78,
+    "conjugations": null
+  },
+  {
+    "amharic": "ንፋስ",
+    "romanization": "nifas",
+    "english": "Wind",
+    "difficultyLevel": 1,
+    "category": "weather",
+    "orderIndex": 79,
+    "conjugations": null
+  },
+  {
+    "amharic": "በረዶ",
+    "romanization": "beredo",
+    "english": "Snow / Ice / Hail",
+    "difficultyLevel": 2,
+    "category": "weather",
+    "orderIndex": 80,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሙቀት",
+    "romanization": "muqet",
+    "english": "Heat / Warmth",
+    "difficultyLevel": 1,
+    "category": "weather",
+    "orderIndex": 81,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቅዝቃዜ",
+    "romanization": "qizqazie",
+    "english": "Coldness",
+    "difficultyLevel": 1,
+    "category": "weather",
+    "orderIndex": 82,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሸሚዝ",
+    "romanization": "shemiz",
+    "english": "Shirt",
+    "difficultyLevel": 1,
+    "category": "clothing",
+    "orderIndex": 83,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሱሪ",
+    "romanization": "surri",
+    "english": "Pants",
+    "difficultyLevel": 1,
+    "category": "clothing",
+    "orderIndex": 84,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቀሚስ",
+    "romanization": "qemis",
+    "english": "Dress",
+    "difficultyLevel": 1,
+    "category": "clothing",
+    "orderIndex": 85,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጫማ",
+    "romanization": "ch'ama",
+    "english": "Shoes",
+    "difficultyLevel": 1,
+    "category": "clothing",
+    "orderIndex": 86,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጃኬት",
+    "romanization": "jakiet",
+    "english": "Jacket",
+    "difficultyLevel": 1,
+    "category": "clothing",
+    "orderIndex": 87,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቆብ",
+    "romanization": "qob",
+    "english": "Hat",
+    "difficultyLevel": 2,
+    "category": "clothing",
+    "orderIndex": 88,
+    "conjugations": null
+  },
+  {
+    "amharic": "ካልሲ",
+    "romanization": "kalsi",
+    "english": "Socks",
+    "difficultyLevel": 2,
+    "category": "clothing",
+    "orderIndex": 89,
+    "conjugations": null
+  },
+  {
+    "amharic": "ነጠላ",
+    "romanization": "net'ela",
+    "english": "Traditional Scarf/Shawl",
+    "difficultyLevel": 2,
+    "category": "clothing",
+    "orderIndex": 90,
+    "conjugations": null
+  },
+  {
+    "amharic": "መምህር",
+    "romanization": "memhir",
+    "english": "Teacher",
+    "difficultyLevel": 1,
+    "category": "occupations",
+    "orderIndex": 91,
+    "conjugations": null
+  },
+  {
+    "amharic": "ተማሪ",
+    "romanization": "temari",
+    "english": "Student",
+    "difficultyLevel": 1,
+    "category": "occupations",
+    "orderIndex": 92,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሐኪም",
+    "romanization": "hakim",
+    "english": "Doctor",
+    "difficultyLevel": 1,
+    "category": "occupations",
+    "orderIndex": 93,
+    "conjugations": null
+  },
+  {
+    "amharic": "ነጋዴ",
+    "romanization": "negadie",
+    "english": "Merchant / Trader",
+    "difficultyLevel": 2,
+    "category": "occupations",
+    "orderIndex": 94,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሹፌር",
+    "romanization": "shufier",
+    "english": "Driver",
+    "difficultyLevel": 1,
+    "category": "occupations",
+    "orderIndex": 95,
+    "conjugations": null
+  },
+  {
+    "amharic": "ገበሬ",
+    "romanization": "gebere",
+    "english": "Farmer",
+    "difficultyLevel": 2,
+    "category": "occupations",
+    "orderIndex": 96,
+    "conjugations": null
+  },
+  {
+    "amharic": "ኢንጅነር",
+    "romanization": "injiner",
+    "english": "Engineer",
+    "difficultyLevel": 1,
+    "category": "occupations",
+    "orderIndex": 97,
+    "conjugations": null
+  },
+  {
+    "amharic": "ፖሊስ",
+    "romanization": "polis",
+    "english": "Police",
+    "difficultyLevel": 1,
+    "category": "occupations",
+    "orderIndex": 98,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጸሐፊ",
+    "romanization": "ts'ahafi",
+    "english": "Writer / Secretary",
+    "difficultyLevel": 2,
+    "category": "occupations",
+    "orderIndex": 99,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሰዓሊ",
+    "romanization": "se'ali",
+    "english": "Artist / Painter",
+    "difficultyLevel": 2,
+    "category": "occupations",
+    "orderIndex": 100,
+    "conjugations": null
+  },
+  {
+    "amharic": "ማንኪያ",
+    "romanization": "mankiya",
+    "english": "Spoon",
+    "difficultyLevel": 1,
+    "category": "kitchen",
+    "orderIndex": 101,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሹካ",
+    "romanization": "shuka",
+    "english": "Fork",
+    "difficultyLevel": 1,
+    "category": "kitchen",
+    "orderIndex": 102,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቢላዋ",
+    "romanization": "billawa",
+    "english": "Knife",
+    "difficultyLevel": 1,
+    "category": "kitchen",
+    "orderIndex": 103,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሳህን",
+    "romanization": "sahin",
+    "english": "Plate",
+    "difficultyLevel": 1,
+    "category": "kitchen",
+    "orderIndex": 104,
+    "conjugations": null
+  },
+  {
+    "amharic": "ብርጭቆ",
+    "romanization": "birch'iqo",
+    "english": "Glass",
+    "difficultyLevel": 1,
+    "category": "kitchen",
+    "orderIndex": 105,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሲኒ",
+    "romanization": "sini",
+    "english": "Traditional Coffee Cup",
+    "difficultyLevel": 2,
+    "category": "kitchen",
+    "orderIndex": 106,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጠረጴዛ",
+    "romanization": "t'erep'eza",
+    "english": "Table",
+    "difficultyLevel": 1,
+    "category": "household",
+    "orderIndex": 107,
+    "conjugations": null
+  },
+  {
+    "amharic": "ወንበር",
+    "romanization": "wenber",
+    "english": "Chair",
+    "difficultyLevel": 1,
+    "category": "household",
+    "orderIndex": 108,
+    "conjugations": null
+  },
+  {
+    "amharic": "አልጋ",
+    "romanization": "alga",
+    "english": "Bed",
+    "difficultyLevel": 1,
+    "category": "household",
+    "orderIndex": 109,
+    "conjugations": null
+  },
+  {
+    "amharic": "በር",
+    "romanization": "ber",
+    "english": "Door",
+    "difficultyLevel": 1,
+    "category": "household",
+    "orderIndex": 110,
+    "conjugations": null
+  },
+  {
+    "amharic": "መስኮት",
+    "romanization": "meskot",
+    "english": "Window",
+    "difficultyLevel": 1,
+    "category": "household",
+    "orderIndex": 111,
+    "conjugations": null
+  },
+  {
+    "amharic": "መብራት",
+    "romanization": "mebrat",
+    "english": "Light / Electricity",
+    "difficultyLevel": 1,
+    "category": "household",
+    "orderIndex": 112,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሳሙና",
+    "romanization": "samuna",
+    "english": "Soap",
+    "difficultyLevel": 1,
+    "category": "household",
+    "orderIndex": 113,
+    "conjugations": null
+  },
+  {
+    "amharic": "ፎጣ",
+    "romanization": "fot'a",
+    "english": "Towel",
+    "difficultyLevel": 1,
+    "category": "household",
+    "orderIndex": 114,
+    "conjugations": null
+  },
+  {
+    "amharic": "መብላት",
+    "romanization": "meblat",
+    "english": "To eat",
+    "difficultyLevel": 2,
+    "category": "verbs",
+    "orderIndex": 115,
+    "conjugations": null
+  },
+  {
+    "amharic": "መጠጣት",
+    "romanization": "met'et'at",
+    "english": "To drink",
+    "difficultyLevel": 2,
+    "category": "verbs",
+    "orderIndex": 116,
+    "conjugations": null
+  },
+  {
+    "amharic": "መተኛት",
+    "romanization": "metenyat",
+    "english": "To sleep",
+    "difficultyLevel": 2,
+    "category": "verbs",
+    "orderIndex": 117,
+    "conjugations": null
+  },
+  {
+    "amharic": "መሄድ",
+    "romanization": "mehed",
+    "english": "To go",
+    "difficultyLevel": 2,
+    "category": "verbs",
+    "orderIndex": 118,
+    "conjugations": null
+  },
+  {
+    "amharic": "መምጣት",
+    "romanization": "memt'at",
+    "english": "To come",
+    "difficultyLevel": 2,
+    "category": "verbs",
+    "orderIndex": 119,
+    "conjugations": null
+  },
+  {
+    "amharic": "ማየት",
+    "romanization": "mayet",
+    "english": "To see / To watch",
+    "difficultyLevel": 2,
+    "category": "verbs",
+    "orderIndex": 120,
+    "conjugations": null
+  },
+  {
+    "amharic": "መስራት",
+    "romanization": "mesrat",
+    "english": "To work / To make",
+    "difficultyLevel": 2,
+    "category": "verbs",
+    "orderIndex": 121,
+    "conjugations": null
+  },
+  {
+    "amharic": "መግዛት",
+    "romanization": "megzat",
+    "english": "To buy",
+    "difficultyLevel": 2,
+    "category": "verbs",
+    "orderIndex": 122,
+    "conjugations": null
+  },
+  {
+    "amharic": "መሸጥ",
+    "romanization": "meshet' ",
+    "english": "To sell",
+    "difficultyLevel": 2,
+    "category": "verbs",
+    "orderIndex": 123,
+    "conjugations": null
+  },
+  {
+    "amharic": "ማንበብ",
+    "romanization": "manbebi",
+    "english": "To read",
+    "difficultyLevel": 2,
+    "category": "verbs",
+    "orderIndex": 124,
+    "conjugations": null
+  },
+  {
+    "amharic": "መጻፍ",
+    "romanization": "mets'af",
+    "english": "To write",
+    "difficultyLevel": 2,
+    "category": "verbs",
+    "orderIndex": 125,
+    "conjugations": null
+  },
+  {
+    "amharic": "ተራራ",
+    "romanization": "terara",
+    "english": "Mountain",
+    "difficultyLevel": 1,
+    "category": "nature",
+    "orderIndex": 151,
+    "conjugations": null
+  },
+  {
+    "amharic": "ወንዝ",
+    "romanization": "wenz",
+    "english": "River",
+    "difficultyLevel": 1,
+    "category": "nature",
+    "orderIndex": 152,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዛፍ",
+    "romanization": "zaf",
+    "english": "Tree",
+    "difficultyLevel": 1,
+    "category": "nature",
+    "orderIndex": 153,
+    "conjugations": null
+  },
+  {
+    "amharic": "ባሕር",
+    "romanization": "bahir",
+    "english": "Sea / Ocean",
+    "difficultyLevel": 2,
+    "category": "nature",
+    "orderIndex": 154,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሰማይ",
+    "romanization": "semay",
+    "english": "Sky",
+    "difficultyLevel": 1,
+    "category": "nature",
+    "orderIndex": 155,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጨረቃ",
+    "romanization": "ch'ereqa",
+    "english": "Moon",
+    "difficultyLevel": 2,
+    "category": "nature",
+    "orderIndex": 156,
+    "conjugations": null
+  },
+  {
+    "amharic": "ኮከብ",
+    "romanization": "kokeb",
+    "english": "Star",
+    "difficultyLevel": 2,
+    "category": "nature",
+    "orderIndex": 157,
+    "conjugations": null
+  },
+  {
+    "amharic": "ደስታ",
+    "romanization": "desta",
+    "english": "Happiness",
+    "difficultyLevel": 1,
+    "category": "feelings",
+    "orderIndex": 158,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሐዘን",
+    "romanization": "hazen",
+    "english": "Sadness",
+    "difficultyLevel": 2,
+    "category": "feelings",
+    "orderIndex": 159,
+    "conjugations": null
+  },
+  {
+    "amharic": "ፍቅር",
+    "romanization": "fiqir",
+    "english": "Love",
+    "difficultyLevel": 1,
+    "category": "feelings",
+    "orderIndex": 160,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቁጣ",
+    "romanization": "qut'a",
+    "english": "Anger",
+    "difficultyLevel": 2,
+    "category": "feelings",
+    "orderIndex": 161,
+    "conjugations": null
+  },
+  {
+    "amharic": "ፍርሃት",
+    "romanization": "firhat",
+    "english": "Fear",
+    "difficultyLevel": 2,
+    "category": "feelings",
+    "orderIndex": 162,
+    "conjugations": null
+  },
+  {
+    "amharic": "ትምህርት ቤት",
+    "romanization": "timihirt bet",
+    "english": "School",
+    "difficultyLevel": 1,
+    "category": "education",
+    "orderIndex": 163,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዩኒቨርሲቲ",
+    "romanization": "yuniversiti",
+    "english": "University",
+    "difficultyLevel": 1,
+    "category": "education",
+    "orderIndex": 164,
+    "conjugations": null
+  },
+  {
+    "amharic": "ደብተር",
+    "romanization": "debter",
+    "english": "Notebook",
+    "difficultyLevel": 1,
+    "category": "education",
+    "orderIndex": 165,
+    "conjugations": null
+  },
+  {
+    "amharic": "እርሳስ",
+    "romanization": "irsas",
+    "english": "Pencil",
+    "difficultyLevel": 1,
+    "category": "education",
+    "orderIndex": 166,
+    "conjugations": null
+  },
+  {
+    "amharic": "ብዕር",
+    "romanization": "bi'ir",
+    "english": "Pen",
+    "difficultyLevel": 2,
+    "category": "education",
+    "orderIndex": 167,
+    "conjugations": null
+  },
+  {
+    "amharic": "ፈተና",
+    "romanization": "fetena",
+    "english": "Exam / Test",
+    "difficultyLevel": 2,
+    "category": "education",
+    "orderIndex": 168,
+    "conjugations": null
+  },
+  {
+    "amharic": "ገንዘብ",
+    "romanization": "genzeb",
+    "english": "Money",
+    "difficultyLevel": 1,
+    "category": "shopping",
+    "orderIndex": 169,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሰላም",
+    "romanization": "selam",
+    "english": "Peace",
+    "difficultyLevel": 1,
+    "category": "essential",
+    "orderIndex": 170,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጤና",
+    "romanization": "t'ena",
+    "english": "Health",
+    "difficultyLevel": 1,
+    "category": "essential",
+    "orderIndex": 171,
+    "conjugations": null
+  },
+  {
+    "amharic": "ከተማ",
+    "romanization": "ketema",
+    "english": "City / Town",
+    "difficultyLevel": 1,
+    "category": "nature",
+    "orderIndex": 172,
+    "conjugations": null
+  },
+  {
+    "amharic": "ገጠር",
+    "romanization": "get'er",
+    "english": "Countryside",
+    "difficultyLevel": 2,
+    "category": "nature",
+    "orderIndex": 173,
+    "conjugations": null
+  },
+  {
+    "amharic": "አበባ",
+    "romanization": "abeba",
+    "english": "Flower",
+    "difficultyLevel": 1,
+    "category": "nature",
+    "orderIndex": 174,
+    "conjugations": null
+  },
+  {
+    "amharic": "አየር",
+    "romanization": "ayer",
+    "english": "Air",
+    "difficultyLevel": 1,
+    "category": "nature",
+    "orderIndex": 175,
+    "conjugations": null
+  },
+  {
+    "amharic": "እውነት",
+    "romanization": "iwnet",
+    "english": "Truth",
+    "difficultyLevel": 2,
+    "category": "abstract",
+    "orderIndex": 176,
+    "conjugations": null
+  },
+  {
+    "amharic": "ውሸት",
+    "romanization": "wishet",
+    "english": "Lie",
+    "difficultyLevel": 2,
+    "category": "abstract",
+    "orderIndex": 177,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጓደኛ",
+    "romanization": "gwadegna",
+    "english": "Friend",
+    "difficultyLevel": 1,
+    "category": "family",
+    "orderIndex": 178,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሰዓት",
+    "romanization": "se'at",
+    "english": "Time / Clock",
+    "difficultyLevel": 1,
+    "category": "time",
+    "orderIndex": 179,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሳምንት",
+    "romanization": "samint",
+    "english": "Week",
+    "difficultyLevel": 2,
+    "category": "time",
+    "orderIndex": 180,
+    "conjugations": null
+  },
+  {
+    "amharic": "ወር",
+    "romanization": "wer",
+    "english": "Month",
+    "difficultyLevel": 2,
+    "category": "time",
+    "orderIndex": 181,
+    "conjugations": null
+  },
+  {
+    "amharic": "አመት",
+    "romanization": "amet",
+    "english": "Year",
+    "difficultyLevel": 2,
+    "category": "time",
+    "orderIndex": 182,
+    "conjugations": null
+  },
+  {
+    "amharic": "አሁን",
+    "romanization": "ahun",
+    "english": "Now",
+    "difficultyLevel": 1,
+    "category": "time",
+    "orderIndex": 183,
+    "conjugations": null
+  },
+  {
+    "amharic": "በኋላ",
+    "romanization": "behwala",
+    "english": "Later",
+    "difficultyLevel": 1,
+    "category": "time",
+    "orderIndex": 184,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጥያቄ",
+    "romanization": "t'iyaqie",
+    "english": "Question",
+    "difficultyLevel": 2,
+    "category": "education",
+    "orderIndex": 185,
+    "conjugations": null
+  },
+  {
+    "amharic": "መልስ",
+    "romanization": "mels",
+    "english": "Answer",
+    "difficultyLevel": 2,
+    "category": "education",
+    "orderIndex": 186,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቋንቋ",
+    "romanization": "qwanqwa",
+    "english": "Language",
+    "difficultyLevel": 2,
+    "category": "education",
+    "orderIndex": 187,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቀላል",
+    "romanization": "qelal",
+    "english": "Easy",
+    "difficultyLevel": 1,
+    "category": "abstract",
+    "orderIndex": 188,
+    "conjugations": null
+  },
+  {
+    "amharic": "ከባድ",
+    "romanization": "kebad",
+    "english": "Difficult / Heavy",
+    "difficultyLevel": 1,
+    "category": "abstract",
+    "orderIndex": 189,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቆንጆ",
+    "romanization": "qonjo",
+    "english": "Beautiful",
+    "difficultyLevel": 1,
+    "category": "abstract",
+    "orderIndex": 190,
+    "conjugations": null
+  },
+  {
+    "amharic": "መጥፎ",
+    "romanization": "met'fo",
+    "english": "Bad",
+    "difficultyLevel": 1,
+    "category": "abstract",
+    "orderIndex": 191,
+    "conjugations": null
+  },
+  {
+    "amharic": "መልካም",
+    "romanization": "melkam",
+    "english": "Good / Kind",
+    "difficultyLevel": 1,
+    "category": "abstract",
+    "orderIndex": 192,
+    "conjugations": null
+  },
+  {
+    "amharic": "አዲስ",
+    "romanization": "addis",
+    "english": "New",
+    "difficultyLevel": 1,
+    "category": "abstract",
+    "orderIndex": 193,
+    "conjugations": null
+  },
+  {
+    "amharic": "አሮጌ",
+    "romanization": "arogie",
+    "english": "Old (for objects)",
+    "difficultyLevel": 2,
+    "category": "abstract",
+    "orderIndex": 194,
+    "conjugations": null
+  },
+  {
+    "amharic": "ትልቅ",
+    "romanization": "tilliq",
+    "english": "Big",
+    "difficultyLevel": 1,
+    "category": "abstract",
+    "orderIndex": 195,
+    "conjugations": null
+  },
+  {
+    "amharic": "ትንሽ",
+    "romanization": "tinnish",
+    "english": "Small / Little",
+    "difficultyLevel": 1,
+    "category": "abstract",
+    "orderIndex": 196,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሀብታም",
+    "romanization": "habtami",
+    "english": "Rich",
+    "difficultyLevel": 2,
+    "category": "abstract",
+    "orderIndex": 197,
+    "conjugations": null
+  },
+  {
+    "amharic": "ድሃ",
+    "romanization": "diha",
+    "english": "Poor",
+    "difficultyLevel": 2,
+    "category": "abstract",
+    "orderIndex": 198,
+    "conjugations": null
+  },
+  {
+    "amharic": "ፈጣን",
+    "romanization": "fet'an",
+    "english": "Fast",
+    "difficultyLevel": 2,
+    "category": "abstract",
+    "orderIndex": 199,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዝግተኛ",
+    "romanization": "zigitegna",
+    "english": "Slow",
+    "difficultyLevel": 2,
+    "category": "abstract",
+    "orderIndex": 200,
+    "conjugations": null
+  },
+  {
+    "amharic": "አማት",
+    "romanization": "amat",
+    "english": "Mother-in-law",
+    "difficultyLevel": 2,
+    "category": "family",
+    "orderIndex": 201,
+    "conjugations": null
+  },
+  {
+    "amharic": "አማች",
+    "romanization": "amach",
+    "english": "Father-in-law / In-law (General)",
+    "difficultyLevel": 2,
+    "category": "family",
+    "orderIndex": 202,
+    "conjugations": null
+  },
+  {
+    "amharic": "ምራት",
+    "romanization": "merat",
+    "english": "Daughter-in-law",
+    "difficultyLevel": 3,
+    "category": "family",
+    "orderIndex": 203,
+    "conjugations": null
+  },
+  {
+    "amharic": "ባል",
+    "romanization": "bal",
+    "english": "Husband",
+    "difficultyLevel": 1,
+    "category": "family",
+    "orderIndex": 204,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሚስት",
+    "romanization": "misht",
+    "english": "Wife",
+    "difficultyLevel": 1,
+    "category": "family",
+    "orderIndex": 205,
+    "conjugations": null
+  },
+  {
+    "amharic": "አክስት",
+    "romanization": "akist",
+    "english": "Aunt",
+    "difficultyLevel": 1,
+    "category": "family",
+    "orderIndex": 206,
+    "conjugations": null
+  },
+  {
+    "amharic": "አጎት",
+    "romanization": "agot",
+    "english": "Uncle",
+    "difficultyLevel": 1,
+    "category": "family",
+    "orderIndex": 207,
+    "conjugations": null
+  },
+  {
+    "amharic": "የልጅ ልጅ",
+    "romanization": "ye-lij lij",
+    "english": "Grandchild",
+    "difficultyLevel": 2,
+    "category": "family",
+    "orderIndex": 208,
+    "conjugations": null
+  },
+  {
+    "amharic": "ዘመድ",
+    "romanization": "zemed",
+    "english": "Relative",
+    "difficultyLevel": 2,
+    "category": "family",
+    "orderIndex": 209,
+    "conjugations": null
+  },
+  {
+    "amharic": "ክብር",
+    "romanization": "kibir",
+    "english": "Respect / Honor",
+    "difficultyLevel": 3,
+    "category": "abstract",
+    "orderIndex": 210,
+    "conjugations": null
+  },
+  {
+    "amharic": "በዓል",
+    "romanization": "be'al",
+    "english": "Holiday / Festival",
+    "difficultyLevel": 1,
+    "category": "celebrations",
+    "orderIndex": 211,
+    "conjugations": null
+  },
+  {
+    "amharic": "እንቁጣጣሽ",
+    "romanization": "enqutatash",
+    "english": "Ethiopian New Year",
+    "difficultyLevel": 2,
+    "category": "celebrations",
+    "orderIndex": 212,
+    "conjugations": null
+  },
+  {
+    "amharic": "መስቀል",
+    "romanization": "mesqel",
+    "english": "Meskel (Finding of the True Cross)",
+    "difficultyLevel": 2,
+    "category": "celebrations",
+    "orderIndex": 213,
+    "conjugations": null
+  },
+  {
+    "amharic": "ገና",
+    "romanization": "genna",
+    "english": "Ethiopian Christmas",
+    "difficultyLevel": 1,
+    "category": "celebrations",
+    "orderIndex": 214,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጥምቀት",
+    "romanization": "timqet",
+    "english": "Epiphany",
+    "difficultyLevel": 2,
+    "category": "celebrations",
+    "orderIndex": 215,
+    "conjugations": null
+  },
+  {
+    "amharic": "ፋሲካ",
+    "romanization": "fasika",
+    "english": "Easter",
+    "difficultyLevel": 1,
+    "category": "celebrations",
+    "orderIndex": 216,
+    "conjugations": null
+  },
+  {
+    "amharic": "አድዋ",
+    "romanization": "adwa",
+    "english": "Victory of Adwa",
+    "difficultyLevel": 2,
+    "category": "celebrations",
+    "orderIndex": 217,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጾም",
+    "romanization": "tsom",
+    "english": "Fasting",
+    "difficultyLevel": 2,
+    "category": "celebrations",
+    "orderIndex": 218,
+    "conjugations": null
+  },
+  {
+    "amharic": "ፍቺ",
+    "romanization": "fichi",
+    "english": "Breaking the fast",
+    "difficultyLevel": 3,
+    "category": "celebrations",
+    "orderIndex": 219,
+    "conjugations": null
+  },
+  {
+    "amharic": "ድግስ",
+    "romanization": "digis",
+    "english": "Feast / Party",
+    "difficultyLevel": 2,
+    "category": "celebrations",
+    "orderIndex": 220,
+    "conjugations": null
+  },
+  {
+    "amharic": "ስጦታ",
+    "romanization": "sit'ota",
+    "english": "Gift",
+    "difficultyLevel": 1,
+    "category": "celebrations",
+    "orderIndex": 221,
+    "conjugations": null
+  },
+  {
+    "amharic": "ችቦ",
+    "romanization": "chibo",
+    "english": "Torch (used in celebrations)",
+    "difficultyLevel": 3,
+    "category": "celebrations",
+    "orderIndex": 222,
+    "conjugations": null
+  },
+  {
+    "amharic": "ደመራ",
+    "romanization": "demera",
+    "english": "Bonfire (Meskel bonfire)",
+    "difficultyLevel": 3,
+    "category": "celebrations",
+    "orderIndex": 223,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቄስ",
+    "romanization": "qes",
+    "english": "Priest",
+    "difficultyLevel": 1,
+    "category": "celebrations",
+    "orderIndex": 224,
+    "conjugations": null
+  },
+  {
+    "amharic": "እርድ",
+    "romanization": "ird",
+    "english": "Slaughter (for holiday meat)",
+    "difficultyLevel": 3,
+    "category": "celebrations",
+    "orderIndex": 225,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሙዝ",
+    "romanization": "muz",
+    "english": "Banana",
+    "difficultyLevel": 1,
+    "category": "food",
+    "orderIndex": 223,
+    "conjugations": null
+  },
+  {
+    "amharic": "ብርቱካን",
+    "romanization": "birtukan",
+    "english": "Orange",
+    "difficultyLevel": 1,
+    "category": "food",
+    "orderIndex": 224,
+    "conjugations": null
+  },
+  {
+    "amharic": "ፖም",
+    "romanization": "pom",
+    "english": "Apple",
+    "difficultyLevel": 2,
+    "category": "food",
+    "orderIndex": 225,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቲማቲም",
+    "romanization": "timatim",
+    "english": "Tomato",
+    "difficultyLevel": 1,
+    "category": "food",
+    "orderIndex": 226,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቀይ ሽንኩርት",
+    "romanization": "qey shinkurt",
+    "english": "Onion",
+    "difficultyLevel": 2,
+    "category": "food",
+    "orderIndex": 227,
+    "conjugations": null
+  },
+  {
+    "amharic": "ነጭ ሽንኩርት",
+    "romanization": "nech shinkurt",
+    "english": "Garlic",
+    "difficultyLevel": 2,
+    "category": "food",
+    "orderIndex": 228,
+    "conjugations": null
+  },
+  {
+    "amharic": "ድንች",
+    "romanization": "dinich",
+    "english": "Potato",
+    "difficultyLevel": 1,
+    "category": "food",
+    "orderIndex": 229,
+    "conjugations": null
+  },
+  {
+    "amharic": "መኪና",
+    "romanization": "mekina",
+    "english": "Car",
+    "difficultyLevel": 1,
+    "category": "transport",
+    "orderIndex": 230,
+    "conjugations": null
+  },
+  {
+    "amharic": "አውቶቡስ",
+    "romanization": "awtobus",
+    "english": "Bus",
+    "difficultyLevel": 1,
+    "category": "transport",
+    "orderIndex": 231,
+    "conjugations": null
+  },
+  {
+    "amharic": "አውሮፕላን",
+    "romanization": "awroplan",
+    "english": "Airplane",
+    "difficultyLevel": 2,
+    "category": "transport",
+    "orderIndex": 232,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቢስክሌት",
+    "romanization": "bisiklet",
+    "english": "Bicycle",
+    "difficultyLevel": 2,
+    "category": "transport",
+    "orderIndex": 233,
+    "conjugations": null
+  },
+  {
+    "amharic": "ባቡር",
+    "romanization": "babur",
+    "english": "Train",
+    "difficultyLevel": 2,
+    "category": "transport",
+    "orderIndex": 234,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሰኞ",
+    "romanization": "segno",
+    "english": "Monday",
+    "difficultyLevel": 2,
+    "category": "time",
+    "orderIndex": 235,
+    "conjugations": null
+  },
+  {
+    "amharic": "ማክሰኞ",
+    "romanization": "maksegno",
+    "english": "Tuesday",
+    "difficultyLevel": 2,
+    "category": "time",
+    "orderIndex": 236,
+    "conjugations": null
+  },
+  {
+    "amharic": "ረቡዕ",
+    "romanization": "rebu'i",
+    "english": "Wednesday",
+    "difficultyLevel": 3,
+    "category": "time",
+    "orderIndex": 237,
+    "conjugations": null
+  },
+  {
+    "amharic": "ሐሙስ",
+    "romanization": "hamus",
+    "english": "Thursday",
+    "difficultyLevel": 2,
+    "category": "time",
+    "orderIndex": 238,
+    "conjugations": null
+  },
+  {
+    "amharic": "አርብ",
+    "romanization": "arb",
+    "english": "Friday",
+    "difficultyLevel": 1,
+    "category": "time",
+    "orderIndex": 239,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቅዳሜ",
+    "romanization": "qidame",
+    "english": "Saturday",
+    "difficultyLevel": 1,
+    "category": "time",
+    "orderIndex": 240,
+    "conjugations": null
+  },
+  {
+    "amharic": "እሁድ",
+    "romanization": "ihud",
+    "english": "Sunday",
+    "difficultyLevel": 1,
+    "category": "time",
+    "orderIndex": 241,
+    "conjugations": null
+  },
+  {
+    "amharic": "ፀጉር",
+    "romanization": "ts'igur",
+    "english": "Hair",
+    "difficultyLevel": 2,
+    "category": "body_parts",
+    "orderIndex": 242,
+    "conjugations": null
+  },
+  {
+    "amharic": "ቆዳ",
+    "romanization": "qoda",
+    "english": "Skin",
+    "difficultyLevel": 2,
+    "category": "body_parts",
+    "orderIndex": 243,
+    "conjugations": null
+  },
+  {
+    "amharic": "አጥንት",
+    "romanization": "at'int",
+    "english": "Bone",
+    "difficultyLevel": 3,
+    "category": "body_parts",
+    "orderIndex": 244,
+    "conjugations": null
+  },
+  {
+    "amharic": "ደም",
+    "romanization": "dem",
+    "english": "Blood",
+    "difficultyLevel": 2,
+    "category": "body_parts",
+    "orderIndex": 245,
+    "conjugations": null
+  },
+  {
+    "amharic": "ትከሻ",
+    "romanization": "tikesha",
+    "english": "Shoulder",
+    "difficultyLevel": 2,
+    "category": "body_parts",
+    "orderIndex": 246,
+    "conjugations": null
+  },
+  {
+    "amharic": "ጉልበት",
+    "romanization": "gulbet",
+    "english": "Knee",
+    "difficultyLevel": 2,
+    "category": "body_parts",
+    "orderIndex": 247,
+    "conjugations": null
+  },
+  {
+    "amharic": "እስክርቢቶ",
+    "romanization": "iskirbito",
+    "english": "Pen",
+    "difficultyLevel": 1,
+    "category": "objects",
+    "orderIndex": 248,
+    "conjugations": null
+  },
+  {
+    "amharic": "ወረቀት",
+    "romanization": "wereqet",
+    "english": "Paper",
+    "difficultyLevel": 1,
+    "category": "objects",
+    "orderIndex": 249,
+    "conjugations": null
+  },
+  {
+    "amharic": "ኮምፒውተር",
+    "romanization": "computer",
+    "english": "Computer",
+    "difficultyLevel": 1,
+    "category": "objects",
+    "orderIndex": 250,
+    "conjugations": null
+  },
+  {
+    "amharic": "ትምህርት ቤት",
+    "romanization": "timihirt bet",
+    "english": "School",
+    "difficultyLevel": 2,
+    "category": "places",
+    "orderIndex": 251,
+    "conjugations": null
+  },
+  {
+    "amharic": "ባንክ",
+    "romanization": "bank",
+    "english": "Bank",
+    "difficultyLevel": 1,
+    "category": "places",
+    "orderIndex": 252,
     "conjugations": null
   }
 ]
