@@ -2,13 +2,16 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 import '../models/progression_state_model.dart';
 import '../models/review_state_model.dart';
+import '../models/user_preferences_model.dart';
 
 class LocalDbSource {
   static const String _reviewBoxName = 'review_states';
   static const String _progressionBoxName = 'progression';
+  static const String _preferencesBoxName = 'preferences';
 
   Box<ReviewStateModel>? _reviewBox;
   Box<ProgressionStateModel>? _progressionBox;
+  Box<UserPreferencesModel>? _preferencesBox;
 
   // Initialize Hive
   Future<void> initialize() async {
@@ -21,11 +24,17 @@ class LocalDbSource {
     if (!Hive.isAdapterRegistered(1)) {
       Hive.registerAdapter(ProgressionStateModelAdapter());
     }
+    if (!Hive.isAdapterRegistered(2)) {
+      Hive.registerAdapter(UserPreferencesModelAdapter());
+    }
 
     // Open boxes
     _reviewBox = await Hive.openBox<ReviewStateModel>(_reviewBoxName);
     _progressionBox = await Hive.openBox<ProgressionStateModel>(
       _progressionBoxName,
+    );
+    _preferencesBox = await Hive.openBox<UserPreferencesModel>(
+      _preferencesBoxName,
     );
   }
 
@@ -74,10 +83,25 @@ class LocalDbSource {
     await _progressionBox?.clear();
   }
 
+  // === User Preferences Operations ===
+
+  Future<void> savePreferences(UserPreferencesModel preferences) async {
+    await _preferencesBox?.put('current', preferences);
+  }
+
+  UserPreferencesModel? getPreferences() {
+    return _preferencesBox?.get('current');
+  }
+
+  Future<void> clearPreferences() async {
+    await _preferencesBox?.clear();
+  }
+
   // === Utility ===
 
   Future<void> closeAll() async {
     await _reviewBox?.close();
     await _progressionBox?.close();
+    await _preferencesBox?.close();
   }
 }

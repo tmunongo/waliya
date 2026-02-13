@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../application/providers/providers.dart';
+import '../../domain/services/greeting_service.dart';
 import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
 import 'floor_view.dart';
+import 'settings_view.dart';
 
 class TowerView extends ConsumerStatefulWidget {
   const TowerView({super.key});
@@ -52,6 +54,10 @@ class _TowerViewState extends ConsumerState<TowerView>
   @override
   Widget build(BuildContext context) {
     final progression = ref.watch(progressionProvider);
+    final preferences = ref.watch(userPreferencesProvider);
+
+    // Update haptic service state
+    HapticService.setEnabled(preferences.hapticsEnabled);
 
     return Scaffold(
       body: SafeArea(
@@ -64,11 +70,72 @@ class _TowerViewState extends ConsumerState<TowerView>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Title
-                  Text(
-                    'AMHARIC\nTOWER',
-                    style: Theme.of(context).textTheme.displayLarge,
+                  // Header with settings button
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Personalized greeting
+                            Text(
+                              GreetingService.getPersonalizedGreeting(
+                                preferences.userName,
+                              ),
+                              style: Theme.of(context).textTheme.headlineMedium
+                                  ?.copyWith(color: AppTheme.secondary),
+                            ),
+                            const SizedBox(height: 8),
+                            // App title
+                            Text(
+                              'AMHARIC\nTOWER',
+                              style: Theme.of(context).textTheme.displayLarge,
+                            ),
+                          ],
+                        ),
+                      ),
+                      // Settings button
+                      IconButton(
+                        icon: const Icon(Icons.settings_outlined, size: 28),
+                        onPressed: () {
+                          HapticService.light();
+                          Navigator.of(context).push(
+                            PageRouteBuilder(
+                              pageBuilder:
+                                  (context, animation, secondaryAnimation) =>
+                                      const SettingsView(),
+                              transitionsBuilder:
+                                  (
+                                    context,
+                                    animation,
+                                    secondaryAnimation,
+                                    child,
+                                  ) {
+                                    const begin = Offset(1.0, 0.0);
+                                    const end = Offset.zero;
+                                    const curve = Curves.easeInOutCubic;
+
+                                    var tween = Tween(
+                                      begin: begin,
+                                      end: end,
+                                    ).chain(CurveTween(curve: curve));
+
+                                    return SlideTransition(
+                                      position: animation.drive(tween),
+                                      child: child,
+                                    );
+                                  },
+                              transitionDuration: const Duration(
+                                milliseconds: 400,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
                   ),
+
                   const SizedBox(height: 8),
                   Text(
                     'A language puzzle ascent',

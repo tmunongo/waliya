@@ -1,0 +1,238 @@
+// coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'user_preferences_model.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+T _$identity<T>(T value) => value;
+
+final _privateConstructorUsedError = UnsupportedError(
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+
+UserPreferencesModel _$UserPreferencesModelFromJson(Map<String, dynamic> json) {
+  return _UserPreferencesModel.fromJson(json);
+}
+
+/// @nodoc
+mixin _$UserPreferencesModel {
+  @HiveField(0)
+  String? get userName => throw _privateConstructorUsedError;
+  @HiveField(1)
+  bool get hapticsEnabled => throw _privateConstructorUsedError;
+  @HiveField(2)
+  bool get soundEnabled => throw _privateConstructorUsedError;
+  @HiveField(3)
+  bool get dailyReminders => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $UserPreferencesModelCopyWith<UserPreferencesModel> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $UserPreferencesModelCopyWith<$Res> {
+  factory $UserPreferencesModelCopyWith(UserPreferencesModel value,
+          $Res Function(UserPreferencesModel) then) =
+      _$UserPreferencesModelCopyWithImpl<$Res, UserPreferencesModel>;
+  @useResult
+  $Res call(
+      {@HiveField(0) String? userName,
+      @HiveField(1) bool hapticsEnabled,
+      @HiveField(2) bool soundEnabled,
+      @HiveField(3) bool dailyReminders});
+}
+
+/// @nodoc
+class _$UserPreferencesModelCopyWithImpl<$Res,
+        $Val extends UserPreferencesModel>
+    implements $UserPreferencesModelCopyWith<$Res> {
+  _$UserPreferencesModelCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? userName = freezed,
+    Object? hapticsEnabled = null,
+    Object? soundEnabled = null,
+    Object? dailyReminders = null,
+  }) {
+    return _then(_value.copyWith(
+      userName: freezed == userName
+          ? _value.userName
+          : userName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      hapticsEnabled: null == hapticsEnabled
+          ? _value.hapticsEnabled
+          : hapticsEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
+      soundEnabled: null == soundEnabled
+          ? _value.soundEnabled
+          : soundEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
+      dailyReminders: null == dailyReminders
+          ? _value.dailyReminders
+          : dailyReminders // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$UserPreferencesModelImplCopyWith<$Res>
+    implements $UserPreferencesModelCopyWith<$Res> {
+  factory _$$UserPreferencesModelImplCopyWith(_$UserPreferencesModelImpl value,
+          $Res Function(_$UserPreferencesModelImpl) then) =
+      __$$UserPreferencesModelImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@HiveField(0) String? userName,
+      @HiveField(1) bool hapticsEnabled,
+      @HiveField(2) bool soundEnabled,
+      @HiveField(3) bool dailyReminders});
+}
+
+/// @nodoc
+class __$$UserPreferencesModelImplCopyWithImpl<$Res>
+    extends _$UserPreferencesModelCopyWithImpl<$Res, _$UserPreferencesModelImpl>
+    implements _$$UserPreferencesModelImplCopyWith<$Res> {
+  __$$UserPreferencesModelImplCopyWithImpl(_$UserPreferencesModelImpl _value,
+      $Res Function(_$UserPreferencesModelImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? userName = freezed,
+    Object? hapticsEnabled = null,
+    Object? soundEnabled = null,
+    Object? dailyReminders = null,
+  }) {
+    return _then(_$UserPreferencesModelImpl(
+      userName: freezed == userName
+          ? _value.userName
+          : userName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      hapticsEnabled: null == hapticsEnabled
+          ? _value.hapticsEnabled
+          : hapticsEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
+      soundEnabled: null == soundEnabled
+          ? _value.soundEnabled
+          : soundEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
+      dailyReminders: null == dailyReminders
+          ? _value.dailyReminders
+          : dailyReminders // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$UserPreferencesModelImpl implements _UserPreferencesModel {
+  const _$UserPreferencesModelImpl(
+      {@HiveField(0) this.userName,
+      @HiveField(1) this.hapticsEnabled = true,
+      @HiveField(2) this.soundEnabled = true,
+      @HiveField(3) this.dailyReminders = false});
+
+  factory _$UserPreferencesModelImpl.fromJson(Map<String, dynamic> json) =>
+      _$$UserPreferencesModelImplFromJson(json);
+
+  @override
+  @HiveField(0)
+  final String? userName;
+  @override
+  @JsonKey()
+  @HiveField(1)
+  final bool hapticsEnabled;
+  @override
+  @JsonKey()
+  @HiveField(2)
+  final bool soundEnabled;
+  @override
+  @JsonKey()
+  @HiveField(3)
+  final bool dailyReminders;
+
+  @override
+  String toString() {
+    return 'UserPreferencesModel(userName: $userName, hapticsEnabled: $hapticsEnabled, soundEnabled: $soundEnabled, dailyReminders: $dailyReminders)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UserPreferencesModelImpl &&
+            (identical(other.userName, userName) ||
+                other.userName == userName) &&
+            (identical(other.hapticsEnabled, hapticsEnabled) ||
+                other.hapticsEnabled == hapticsEnabled) &&
+            (identical(other.soundEnabled, soundEnabled) ||
+                other.soundEnabled == soundEnabled) &&
+            (identical(other.dailyReminders, dailyReminders) ||
+                other.dailyReminders == dailyReminders));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType, userName, hapticsEnabled, soundEnabled, dailyReminders);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$UserPreferencesModelImplCopyWith<_$UserPreferencesModelImpl>
+      get copyWith =>
+          __$$UserPreferencesModelImplCopyWithImpl<_$UserPreferencesModelImpl>(
+              this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$UserPreferencesModelImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _UserPreferencesModel implements UserPreferencesModel {
+  const factory _UserPreferencesModel(
+      {@HiveField(0) final String? userName,
+      @HiveField(1) final bool hapticsEnabled,
+      @HiveField(2) final bool soundEnabled,
+      @HiveField(3) final bool dailyReminders}) = _$UserPreferencesModelImpl;
+
+  factory _UserPreferencesModel.fromJson(Map<String, dynamic> json) =
+      _$UserPreferencesModelImpl.fromJson;
+
+  @override
+  @HiveField(0)
+  String? get userName;
+  @override
+  @HiveField(1)
+  bool get hapticsEnabled;
+  @override
+  @HiveField(2)
+  bool get soundEnabled;
+  @override
+  @HiveField(3)
+  bool get dailyReminders;
+  @override
+  @JsonKey(ignore: true)
+  _$$UserPreferencesModelImplCopyWith<_$UserPreferencesModelImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
