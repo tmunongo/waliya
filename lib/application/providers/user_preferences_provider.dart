@@ -47,6 +47,13 @@ class UserPreferencesNotifier extends Notifier<UserPreferencesModel> {
     await _repository.save(newState);
   }
 
+  // Complete onboarding
+  Future<void> completeOnboarding() async {
+    final newState = state.copyWith(hasCompletedOnboarding: true);
+    state = newState;
+    await _repository.save(newState);
+  }
+
   // Clear all preferences
   Future<void> clear() async {
     await _repository.clear();

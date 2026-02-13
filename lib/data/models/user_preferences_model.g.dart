@@ -21,13 +21,14 @@ class UserPreferencesModelAdapter extends TypeAdapter<UserPreferencesModel> {
       hapticsEnabled: fields[1] as bool,
       soundEnabled: fields[2] as bool,
       dailyReminders: fields[3] as bool,
+      hasCompletedOnboarding: fields[4] == null ? false : fields[4] as bool,
     );
   }
 
   @override
   void write(BinaryWriter writer, UserPreferencesModel obj) {
     writer
-      ..writeByte(4)
+      ..writeByte(5)
       ..writeByte(0)
       ..write(obj.userName)
       ..writeByte(1)
@@ -35,7 +36,9 @@ class UserPreferencesModelAdapter extends TypeAdapter<UserPreferencesModel> {
       ..writeByte(2)
       ..write(obj.soundEnabled)
       ..writeByte(3)
-      ..write(obj.dailyReminders);
+      ..write(obj.dailyReminders)
+      ..writeByte(4)
+      ..write(obj.hasCompletedOnboarding);
   }
 
   @override
@@ -60,6 +63,7 @@ _$UserPreferencesModelImpl _$$UserPreferencesModelImplFromJson(
       hapticsEnabled: json['hapticsEnabled'] as bool? ?? true,
       soundEnabled: json['soundEnabled'] as bool? ?? true,
       dailyReminders: json['dailyReminders'] as bool? ?? false,
+      hasCompletedOnboarding: json['hasCompletedOnboarding'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$$UserPreferencesModelImplToJson(
@@ -69,4 +73,5 @@ Map<String, dynamic> _$$UserPreferencesModelImplToJson(
       'hapticsEnabled': instance.hapticsEnabled,
       'soundEnabled': instance.soundEnabled,
       'dailyReminders': instance.dailyReminders,
+      'hasCompletedOnboarding': instance.hasCompletedOnboarding,
     };

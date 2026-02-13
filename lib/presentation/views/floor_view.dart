@@ -51,8 +51,9 @@ class _FloorViewState extends ConsumerState<FloorView>
     }
 
     // Update progress animation
-    final targetProgress =
-        floorRun.currentChallengeIndex / floorRun.challenges.length;
+    final targetProgress = floorRun.challenges.isEmpty
+        ? 0.0
+        : floorRun.currentChallengeIndex / floorRun.challenges.length;
     _progressController.animateTo(targetProgress);
 
     // Check end conditions

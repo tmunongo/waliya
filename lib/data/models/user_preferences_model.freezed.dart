@@ -28,6 +28,8 @@ mixin _$UserPreferencesModel {
   bool get soundEnabled => throw _privateConstructorUsedError;
   @HiveField(3)
   bool get dailyReminders => throw _privateConstructorUsedError;
+  @HiveField(4, defaultValue: false)
+  bool get hasCompletedOnboarding => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -45,7 +47,8 @@ abstract class $UserPreferencesModelCopyWith<$Res> {
       {@HiveField(0) String? userName,
       @HiveField(1) bool hapticsEnabled,
       @HiveField(2) bool soundEnabled,
-      @HiveField(3) bool dailyReminders});
+      @HiveField(3) bool dailyReminders,
+      @HiveField(4, defaultValue: false) bool hasCompletedOnboarding});
 }
 
 /// @nodoc
@@ -66,6 +69,7 @@ class _$UserPreferencesModelCopyWithImpl<$Res,
     Object? hapticsEnabled = null,
     Object? soundEnabled = null,
     Object? dailyReminders = null,
+    Object? hasCompletedOnboarding = null,
   }) {
     return _then(_value.copyWith(
       userName: freezed == userName
@@ -84,6 +88,10 @@ class _$UserPreferencesModelCopyWithImpl<$Res,
           ? _value.dailyReminders
           : dailyReminders // ignore: cast_nullable_to_non_nullable
               as bool,
+      hasCompletedOnboarding: null == hasCompletedOnboarding
+          ? _value.hasCompletedOnboarding
+          : hasCompletedOnboarding // ignore: cast_nullable_to_non_nullable
+              as bool,
     ) as $Val);
   }
 }
@@ -100,7 +108,8 @@ abstract class _$$UserPreferencesModelImplCopyWith<$Res>
       {@HiveField(0) String? userName,
       @HiveField(1) bool hapticsEnabled,
       @HiveField(2) bool soundEnabled,
-      @HiveField(3) bool dailyReminders});
+      @HiveField(3) bool dailyReminders,
+      @HiveField(4, defaultValue: false) bool hasCompletedOnboarding});
 }
 
 /// @nodoc
@@ -118,6 +127,7 @@ class __$$UserPreferencesModelImplCopyWithImpl<$Res>
     Object? hapticsEnabled = null,
     Object? soundEnabled = null,
     Object? dailyReminders = null,
+    Object? hasCompletedOnboarding = null,
   }) {
     return _then(_$UserPreferencesModelImpl(
       userName: freezed == userName
@@ -136,6 +146,10 @@ class __$$UserPreferencesModelImplCopyWithImpl<$Res>
           ? _value.dailyReminders
           : dailyReminders // ignore: cast_nullable_to_non_nullable
               as bool,
+      hasCompletedOnboarding: null == hasCompletedOnboarding
+          ? _value.hasCompletedOnboarding
+          : hasCompletedOnboarding // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -147,7 +161,8 @@ class _$UserPreferencesModelImpl implements _UserPreferencesModel {
       {@HiveField(0) this.userName,
       @HiveField(1) this.hapticsEnabled = true,
       @HiveField(2) this.soundEnabled = true,
-      @HiveField(3) this.dailyReminders = false});
+      @HiveField(3) this.dailyReminders = false,
+      @HiveField(4, defaultValue: false) this.hasCompletedOnboarding = false});
 
   factory _$UserPreferencesModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$UserPreferencesModelImplFromJson(json);
@@ -167,10 +182,14 @@ class _$UserPreferencesModelImpl implements _UserPreferencesModel {
   @JsonKey()
   @HiveField(3)
   final bool dailyReminders;
+  @override
+  @JsonKey()
+  @HiveField(4, defaultValue: false)
+  final bool hasCompletedOnboarding;
 
   @override
   String toString() {
-    return 'UserPreferencesModel(userName: $userName, hapticsEnabled: $hapticsEnabled, soundEnabled: $soundEnabled, dailyReminders: $dailyReminders)';
+    return 'UserPreferencesModel(userName: $userName, hapticsEnabled: $hapticsEnabled, soundEnabled: $soundEnabled, dailyReminders: $dailyReminders, hasCompletedOnboarding: $hasCompletedOnboarding)';
   }
 
   @override
@@ -185,13 +204,15 @@ class _$UserPreferencesModelImpl implements _UserPreferencesModel {
             (identical(other.soundEnabled, soundEnabled) ||
                 other.soundEnabled == soundEnabled) &&
             (identical(other.dailyReminders, dailyReminders) ||
-                other.dailyReminders == dailyReminders));
+                other.dailyReminders == dailyReminders) &&
+            (identical(other.hasCompletedOnboarding, hasCompletedOnboarding) ||
+                other.hasCompletedOnboarding == hasCompletedOnboarding));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, userName, hapticsEnabled, soundEnabled, dailyReminders);
+  int get hashCode => Object.hash(runtimeType, userName, hapticsEnabled,
+      soundEnabled, dailyReminders, hasCompletedOnboarding);
 
   @JsonKey(ignore: true)
   @override
@@ -214,7 +235,9 @@ abstract class _UserPreferencesModel implements UserPreferencesModel {
       {@HiveField(0) final String? userName,
       @HiveField(1) final bool hapticsEnabled,
       @HiveField(2) final bool soundEnabled,
-      @HiveField(3) final bool dailyReminders}) = _$UserPreferencesModelImpl;
+      @HiveField(3) final bool dailyReminders,
+      @HiveField(4, defaultValue: false)
+      final bool hasCompletedOnboarding}) = _$UserPreferencesModelImpl;
 
   factory _UserPreferencesModel.fromJson(Map<String, dynamic> json) =
       _$UserPreferencesModelImpl.fromJson;
@@ -231,6 +254,9 @@ abstract class _UserPreferencesModel implements UserPreferencesModel {
   @override
   @HiveField(3)
   bool get dailyReminders;
+  @override
+  @HiveField(4, defaultValue: false)
+  bool get hasCompletedOnboarding;
   @override
   @JsonKey(ignore: true)
   _$$UserPreferencesModelImplCopyWith<_$UserPreferencesModelImpl>

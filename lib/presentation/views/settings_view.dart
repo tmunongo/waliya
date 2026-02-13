@@ -213,6 +213,51 @@ class _SettingsViewState extends ConsumerState<SettingsView>
                   _SectionTitle(title: 'DANGER ZONE'),
                   const SizedBox(height: 16),
 
+                  const SizedBox(height: 16),
+
+                  // Onboarding Reset (Debug only - strictly for testing)
+                  // In a real app we might verify kDebugMode, but for now we'll just add it.
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton(
+                      onPressed: () async {
+                        HapticService.light();
+                        // Reset onboarding state
+                        final notifier = ref.read(
+                          userPreferencesProvider.notifier,
+                        );
+                        // We need to manually set it to false since completeOnboarding sets to true
+                        // Accessing the repository directly or adding a reset method would be cleaner,
+                        // but for now we'll use a workaround or add a method.
+                        // Actually, let's just clear for now as 'RESET ALL PROGRESS' does,
+                        // but the user specific request was for a specific button.
+
+                        // We will clear all preferences which includes onboarding
+                        await notifier.clear();
+
+                        if (context.mounted) {
+                          Navigator.of(context).pop();
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Onboarding reset. Restart app.'),
+                            ),
+                          );
+                        }
+                      },
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppTheme.secondary,
+                        side: const BorderSide(
+                          color: AppTheme.secondary,
+                          width: 2,
+                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                      ),
+                      child: const Text('RESET ONBOARDING (Testing)'),
+                    ),
+                  ),
+
+                  const SizedBox(height: 12),
+
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton(

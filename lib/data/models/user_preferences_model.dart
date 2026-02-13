@@ -12,6 +12,9 @@ class UserPreferencesModel with _$UserPreferencesModel {
     @HiveField(1) @Default(true) bool hapticsEnabled,
     @HiveField(2) @Default(true) bool soundEnabled,
     @HiveField(3) @Default(false) bool dailyReminders,
+    @HiveField(4, defaultValue: false)
+    @Default(false)
+    bool hasCompletedOnboarding,
   }) = _UserPreferencesModel;
 
   factory UserPreferencesModel.fromJson(Map<String, dynamic> json) =>
