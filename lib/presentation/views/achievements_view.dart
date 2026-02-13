@@ -139,7 +139,7 @@ class _AchievementsViewState extends ConsumerState<AchievementsView>
                                   },
                                 ),
                               );
-                            }).toList(),
+                            }),
                           ],
                         ),
                       ),
@@ -167,7 +167,7 @@ class _AchievementsViewState extends ConsumerState<AchievementsView>
                               isUnlocked: true,
                             ),
                           );
-                        }).toList(),
+                        }),
                         const SizedBox(height: 24),
                       ],
 
@@ -186,7 +186,7 @@ class _AchievementsViewState extends ConsumerState<AchievementsView>
                               isUnlocked: false,
                             ),
                           );
-                        }).toList(),
+                        }),
                       ],
 
                       const SizedBox(height: 24),

@@ -84,7 +84,7 @@ class _AchievementUnlockDialogState extends State<AchievementUnlockDialog>
                     padding: const EdgeInsets.only(bottom: 16),
                     child: _AchievementCard(achievement: achievement),
                   );
-                }).toList(),
+                }),
 
                 const SizedBox(height: 8),
 

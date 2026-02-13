@@ -7,7 +7,6 @@ import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
 import 'achievements_view.dart'; // Added
 import 'floor_view.dart';
-import 'settings_view.dart';
 
 class TowerView extends ConsumerStatefulWidget {
   const TowerView({super.key});
@@ -74,7 +73,7 @@ class _TowerViewState extends ConsumerState<TowerView>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Header with settings button
+                  // Header
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -91,134 +90,90 @@ class _TowerViewState extends ConsumerState<TowerView>
                                   ?.copyWith(color: AppTheme.secondary),
                             ),
                             const SizedBox(height: 8),
-                            // App title
-                            Text(
-                              'AMHARIC\nTOWER',
-                              style: Theme.of(context).textTheme.displayLarge,
+                            // App title with gradient
+                            ShaderMask(
+                              shaderCallback: (bounds) => AppTheme
+                                  .ethiopiaGradient
+                                  .createShader(bounds),
+                              child: Text(
+                                'TERARA\nTOWER',
+                                style: Theme.of(context).textTheme.displayLarge
+                                    ?.copyWith(color: Colors.white),
+                              ),
                             ),
                           ],
                         ),
                       ),
-                      // Settings button
-                      // Settings and Achievements buttons
-                      Row(
-                        children: [
-                          // Achievements button
-                          IconButton(
-                            icon: Stack(
-                              children: [
-                                const Icon(
-                                  Icons.emoji_events_outlined,
-                                  size: 28,
-                                ),
-                                // Badge for unlock percentage
-                                Positioned(
-                                  right: 0,
-                                  top: 0,
-                                  child: Container(
-                                    padding: const EdgeInsets.all(2),
-                                    decoration: const BoxDecoration(
-                                      color: AppTheme.accent,
-                                      shape: BoxShape.circle,
-                                    ),
-                                    constraints: const BoxConstraints(
-                                      minWidth: 16,
-                                      minHeight: 16,
-                                    ),
-                                    child: Text(
-                                      '${(achievementNotifier.getUnlockPercentage() * 100).toInt()}',
-                                      style: const TextStyle(
-                                        fontSize: 9,
-                                        fontWeight: FontWeight.bold,
-                                        color: AppTheme.background,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ),
-                                ),
-                              ],
+                      // Achievements button only
+                      IconButton(
+                        icon: Stack(
+                          children: [
+                            const Icon(
+                              Icons.emoji_events_outlined,
+                              size: 28,
+                              color: AppTheme.ethiopianYellow,
                             ),
-                            onPressed: () {
-                              HapticService.light();
-                              Navigator.of(context).push(
-                                PageRouteBuilder(
-                                  pageBuilder:
-                                      (
-                                        context,
-                                        animation,
-                                        secondaryAnimation,
-                                      ) => const AchievementsView(),
-                                  transitionsBuilder:
-                                      (
-                                        context,
-                                        animation,
-                                        secondaryAnimation,
-                                        child,
-                                      ) {
-                                        const begin = Offset(1.0, 0.0);
-                                        const end = Offset.zero;
-                                        const curve = Curves.easeInOutCubic;
-
-                                        var tween = Tween(
-                                          begin: begin,
-                                          end: end,
-                                        ).chain(CurveTween(curve: curve));
-
-                                        return SlideTransition(
-                                          position: animation.drive(tween),
-                                          child: child,
-                                        );
-                                      },
-                                  transitionDuration: const Duration(
-                                    milliseconds: 400,
-                                  ),
+                            // Badge for unlock percentage
+                            Positioned(
+                              right: 0,
+                              top: 0,
+                              child: Container(
+                                padding: const EdgeInsets.all(2),
+                                decoration: const BoxDecoration(
+                                  color: AppTheme.ethiopianGreen,
+                                  shape: BoxShape.circle,
                                 ),
-                              );
-                            },
-                          ),
-                          const SizedBox(width: 8),
-                          // Settings button
-                          IconButton(
-                            icon: const Icon(Icons.settings_outlined, size: 28),
-                            onPressed: () {
-                              HapticService.light();
-                              Navigator.of(context).push(
-                                PageRouteBuilder(
-                                  pageBuilder:
-                                      (
-                                        context,
-                                        animation,
-                                        secondaryAnimation,
-                                      ) => const SettingsView(),
-                                  transitionsBuilder:
-                                      (
-                                        context,
-                                        animation,
-                                        secondaryAnimation,
-                                        child,
-                                      ) {
-                                        const begin = Offset(1.0, 0.0);
-                                        const end = Offset.zero;
-                                        const curve = Curves.easeInOutCubic;
-
-                                        var tween = Tween(
-                                          begin: begin,
-                                          end: end,
-                                        ).chain(CurveTween(curve: curve));
-
-                                        return SlideTransition(
-                                          position: animation.drive(tween),
-                                          child: child,
-                                        );
-                                      },
-                                  transitionDuration: const Duration(
-                                    milliseconds: 400,
-                                  ),
+                                constraints: const BoxConstraints(
+                                  minWidth: 16,
+                                  minHeight: 16,
                                 ),
-                              );
-                            },
-                          ),
-                        ],
+                                child: Text(
+                                  '${(achievementNotifier.getUnlockPercentage() * 100).toInt()}',
+                                  style: const TextStyle(
+                                    fontSize: 9,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        onPressed: () {
+                          HapticService.light();
+                          Navigator.of(context).push(
+                            PageRouteBuilder(
+                              pageBuilder:
+                                  (context, animation, secondaryAnimation) =>
+                                      const AchievementsView(),
+                              transitionsBuilder:
+                                  (
+                                    context,
+                                    animation,
+                                    secondaryAnimation,
+                                    child,
+                                  ) {
+                                    const begin = Offset(1.0, 0.0);
+                                    const end = Offset.zero;
+                                    const curve = Curves.easeInOutCubic;
+
+                                    var tween = Tween(
+                                      begin: begin,
+                                      end: end,
+                                    ).chain(CurveTween(curve: curve));
+
+                                    return SlideTransition(
+                                      position: animation.drive(tween),
+                                      child: child,
+                                    );
+                                  },
+                              transitionDuration: const Duration(
+                                milliseconds: 400,
+                              ),
+                            ),
+                          );
+                        },
                       ),
                     ],
                   ),

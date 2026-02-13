@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../domain/entities/challenge.dart';
 import '../../domain/entities/floor_run_state.dart';
 import '../../domain/services/achievement_service.dart';
 import '../../domain/services/challenge_generator_service.dart';

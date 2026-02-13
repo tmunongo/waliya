@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  // Colors
+  // Base Colors
   static const background = Color(0xFF0A0A0A);
   static const surface = Color(0xFF1A1A1A);
   static const primary = Color(0xFFFFFFFF);
@@ -9,6 +9,11 @@ class AppTheme {
   static const accent = Color(0xFF00FFB3);
   static const error = Color(0xFFFF4444);
   static const success = Color(0xFF00FF88);
+
+  // Ethiopia Flag Colors
+  static const ethiopianGreen = Color(0xFF009639);
+  static const ethiopianYellow = Color(0xFFFFDE00);
+  static const ethiopianRed = Color(0xFFDA121A);
 
   // Typography
   static const displayFont = 'SF Pro Display';
@@ -81,6 +86,13 @@ class AppTheme {
           ),
         ),
       ),
+      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+        backgroundColor: surface,
+        selectedItemColor: ethiopianGreen,
+        unselectedItemColor: secondary,
+        type: BottomNavigationBarType.fixed,
+        elevation: 0,
+      ),
     );
   }
 
@@ -90,4 +102,12 @@ class AppTheme {
   static const Duration slowTransition = Duration(milliseconds: 600);
 
   static const Curve defaultCurve = Curves.easeInOutCubic;
+
+  // Ethiopia gradient (for backgrounds/accents)
+  static const LinearGradient ethiopiaGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [ethiopianGreen, ethiopianYellow, ethiopianRed],
+    stops: [0.0, 0.5, 1.0],
+  );
 }

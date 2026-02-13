@@ -12,9 +12,9 @@ import 'package:waliya/main.dart';
 void main() {
   testWidgets('App smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const ProviderScope(child: AmharicTowerApp()));
+    await tester.pumpWidget(const ProviderScope(child: TeraraTowerApp()));
 
     // Just verify it builds without crashing
-    expect(find.byType(AmharicTowerApp), findsOneWidget);
+    expect(find.byType(TeraraTowerApp), findsOneWidget);
   });
 }

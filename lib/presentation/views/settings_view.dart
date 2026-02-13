@@ -231,7 +231,7 @@ class _SettingsViewState extends ConsumerState<SettingsView>
                   // Version info
                   Center(
                     child: Text(
-                      'Amharic Tower v1.0.0',
+                      'Terara Tower v1.0.0',
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: AppTheme.secondary.withValues(alpha: 0.5),
                       ),

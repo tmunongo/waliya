@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'application/providers/data_providers.dart';
 import 'data/data_sources/local_db_source.dart';
 import 'presentation/theme/app_theme.dart';
-import 'presentation/views/tower_view.dart';
+import 'presentation/views/main_shell.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,20 +19,20 @@ void main() async {
         // Provide the initialized database source
         localDbSourceProvider.overrideWithValue(dbSource),
       ],
-      child: const AmharicTowerApp(),
+      child: const TeraraTowerApp(),
     ),
   );
 }
 
-class AmharicTowerApp extends StatelessWidget {
-  const AmharicTowerApp({super.key});
+class TeraraTowerApp extends StatelessWidget {
+  const TeraraTowerApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Amharic Tower',
+      title: 'Terara Tower',
       theme: AppTheme.darkTheme,
-      home: const TowerView(),
+      home: const MainShell(),
       debugShowCheckedModeBanner: false,
     );
   }
