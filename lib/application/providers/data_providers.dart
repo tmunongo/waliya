@@ -5,6 +5,7 @@ import '../../data/models/fidel_set.dart';
 import '../../data/models/phrase_item.dart';
 import '../../data/models/vocab_item.dart';
 import '../../data/repositories/language_data_repository.dart';
+import '../../domain/services/challenge_generator.dart';
 
 // Data source provider (singleton)
 final jsonDataSourceProvider = Provider<JsonDataSource>((ref) {
@@ -41,4 +42,8 @@ final allLanguageItemsProvider = FutureProvider<List<dynamic>>((ref) async {
   final phrases = await ref.watch(phrasesDataProvider.future);
 
   return [...vocab, ...phrases];
+});
+
+final challengeGeneratorProvider = Provider<ChallengeGenerator>((ref) {
+  return ChallengeGenerator();
 });

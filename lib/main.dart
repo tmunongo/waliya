@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'application/providers/data_providers.dart';
+
+import 'application/providers/providers.dart';
 
 void main() {
-  runApp(
-    const ProviderScope(  // Riverpod root
-      child: AmharicTowerApp(),
-    ),
-  );
+  runApp(const ProviderScope(child: AmharicTowerApp()));
 }
 
 class AmharicTowerApp extends StatelessWidget {
@@ -19,46 +16,39 @@ class AmharicTowerApp extends StatelessWidget {
       title: 'Amharic Tower',
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: const Color(0xFF0A0A0A),
-        primaryColor: Colors.white,
       ),
-      home: const DataTestView(),
+      home: const ProviderTestView(),
     );
   }
 }
 
-// Temporary test view to verify data loading
-class DataTestView extends ConsumerWidget {
-  const DataTestView({super.key});
+class ProviderTestView extends ConsumerWidget {
+  const ProviderTestView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final vocabAsync = ref.watch(vocabDataProvider);
-    final fidelAsync = ref.watch(fidelDataProvider);
+    final progression = ref.watch(progressionProvider);
+    final floorRun = ref.watch(floorRunProvider);
 
     return Scaffold(
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Display vocab data status
-            vocabAsync.when(
-              data: (vocab) => Text(
-                'Loaded ${vocab.length} vocab items',
-                style: const TextStyle(fontSize: 20),
-              ),
-              loading: () => const CircularProgressIndicator(),
-              error: (err, stack) => Text('Error: $err'),
-            ),
+            Text('Current Floor: ${progression.currentFloor}'),
+            Text('Highest Floor: ${progression.highestFloorReached}'),
             const SizedBox(height: 20),
-            // Display fidel data status
-            fidelAsync.when(
-              data: (fidel) => Text(
-                'Loaded ${fidel.length} fidel sets',
-                style: const TextStyle(fontSize: 20),
+            if (floorRun == null)
+              ElevatedButton(
+                onPressed: () {
+                  ref.read(floorRunProvider.notifier).startFloor(1);
+                },
+                child: const Text('Start Floor 1'),
+              )
+            else
+              Text(
+                'Floor ${floorRun.floorNumber} - Challenge ${floorRun.currentChallengeIndex + 1}/${floorRun.challenges.length}',
               ),
-              loading: () => const CircularProgressIndicator(),
-              error: (err, stack) => Text('Error: $err'),
-            ),
           ],
         ),
       ),
