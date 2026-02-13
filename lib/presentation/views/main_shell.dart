@@ -4,6 +4,7 @@ import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
 import 'daily_practice_view.dart';
 import 'settings_view.dart';
+import 'statistics_view.dart';
 import 'tower_view.dart';
 
 class MainShell extends StatefulWidget {
@@ -19,6 +20,7 @@ class _MainShellState extends State<MainShell> {
   final List<Widget> _pages = const [
     TowerView(),
     DailyPracticeView(),
+    StatisticsView(),
     SettingsView(),
   ];
 
@@ -48,6 +50,11 @@ class _MainShellState extends State<MainShell> {
               icon: Icon(Icons.fitness_center_outlined),
               activeIcon: Icon(Icons.fitness_center),
               label: 'Practice',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.bar_chart_outlined),
+              activeIcon: Icon(Icons.bar_chart),
+              label: 'Stats',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.settings_outlined),

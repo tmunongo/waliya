@@ -105,7 +105,7 @@ class FloorRunNotifier extends Notifier<FloorRunState?> {
 
   void _handleFloorFailed() {
     // Logic for failed floor
-    print('Floor Failed!');
+    // print('Floor Failed!');
     // We could update progression with failure here if needed
   }
 

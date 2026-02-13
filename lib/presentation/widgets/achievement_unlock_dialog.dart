@@ -132,7 +132,10 @@ class _AchievementCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppTheme.background,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: _getRarityColor().withOpacity(0.5), width: 2),
+        border: Border.all(
+          color: _getRarityColor().withValues(alpha: 0.5),
+          width: 2,
+        ),
       ),
       child: Row(
         children: [
@@ -141,7 +144,7 @@ class _AchievementCard extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: _getRarityColor().withOpacity(0.2),
+              color: _getRarityColor().withValues(alpha: 0.2),
               shape: BoxShape.circle,
             ),
             child: Center(

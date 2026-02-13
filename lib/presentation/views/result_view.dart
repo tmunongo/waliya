@@ -138,7 +138,9 @@ class _ResultViewState extends ConsumerState<ResultView>
 
     final correctCount = floorRun.correctCount;
     final totalCount = floorRun.challenges.length;
-    final accuracy = (correctCount / totalCount * 100).toInt();
+    final accuracy = totalCount > 0
+        ? (correctCount / totalCount * 100).toInt()
+        : 0;
 
     return Scaffold(
       body: SafeArea(

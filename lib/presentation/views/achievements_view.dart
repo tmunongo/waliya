@@ -220,7 +220,7 @@ class _ProgressCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppTheme.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppTheme.secondary.withOpacity(0.3)),
+        border: Border.all(color: AppTheme.secondary.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -285,7 +285,7 @@ class _CategoryChip extends StatelessWidget {
           border: Border.all(
             color: isSelected
                 ? AppTheme.accent
-                : AppTheme.secondary.withOpacity(0.3),
+                : AppTheme.secondary.withValues(alpha: 0.3),
             width: 1.5,
           ),
         ),
@@ -330,8 +330,8 @@ class _AchievementTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isUnlocked
-                ? _getRarityColor().withOpacity(0.5)
-                : AppTheme.secondary.withOpacity(0.3),
+                ? _getRarityColor().withValues(alpha: 0.5)
+                : AppTheme.secondary.withValues(alpha: 0.3),
             width: isUnlocked ? 2 : 1,
           ),
         ),
@@ -343,11 +343,11 @@ class _AchievementTile extends StatelessWidget {
               height: 56,
               decoration: BoxDecoration(
                 color: isUnlocked
-                    ? _getRarityColor().withOpacity(0.2)
+                    ? _getRarityColor().withValues(alpha: 0.2)
                     : AppTheme.background,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: _getRarityColor().withOpacity(0.5),
+                  color: _getRarityColor().withValues(alpha: 0.5),
                   width: 2,
                 ),
               ),
@@ -380,7 +380,7 @@ class _AchievementTile extends StatelessWidget {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: _getRarityColor().withOpacity(0.2),
+                          color: _getRarityColor().withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(

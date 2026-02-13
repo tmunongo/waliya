@@ -48,7 +48,8 @@ class _OnboardingViewState extends ConsumerState<OnboardingView>
 
   @override
   Widget build(BuildContext context) {
-    final isLastPage = _currentPage == onboardingPages.length - 1;
+    final isLastPage =
+        _currentPage == OnboardingPageModel.onboardingPages.length - 1;
 
     return Scaffold(
       body: SafeArea(
@@ -85,9 +86,10 @@ class _OnboardingViewState extends ConsumerState<OnboardingView>
                     setState(() => _currentPage = index);
                     HapticService.light();
                   },
-                  itemCount: onboardingPages.length,
+                  itemCount: OnboardingPageModel.onboardingPages.length,
                   itemBuilder: (context, index) {
-                    return _OnboardingPage(page: onboardingPages[index]);
+                    final page = OnboardingPageModel.onboardingPages[index];
+                    return _OnboardingPage(page: page);
                   },
                 ),
               ),
@@ -98,7 +100,7 @@ class _OnboardingViewState extends ConsumerState<OnboardingView>
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: List.generate(
-                    onboardingPages.length,
+                    OnboardingPageModel.onboardingPages.length,
                     (index) => _PageIndicator(isActive: index == _currentPage),
                   ),
                 ),
@@ -131,7 +133,7 @@ class _OnboardingViewState extends ConsumerState<OnboardingView>
                     if (!isLastPage) ...[
                       const SizedBox(height: 12),
                       Text(
-                        '${_currentPage + 1} of ${onboardingPages.length}',
+                        '${_currentPage + 1} of ${OnboardingPageModel.onboardingPages.length}',
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
                     ],
@@ -251,9 +253,27 @@ class _OnboardingPageState extends State<_OnboardingPage>
           // Emoji icon
           ScaleTransition(
             scale: _scaleAnimation,
-            child: Text(
-              widget.page.emoji,
-              style: const TextStyle(fontSize: 120),
+            child: Container(
+              width: 120,
+              height: 120,
+              decoration: BoxDecoration(
+                color: AppTheme.surface,
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: AppTheme.primary.withValues(alpha: 0.1),
+                    blurRadius: 20,
+                    offset: const Offset(0, 10),
+                  ),
+                ],
+              ),
+              child: Center(
+                child: Icon(
+                  widget.page.icon,
+                  size: 64,
+                  color: AppTheme.primary,
+                ),
+              ),
             ),
           ),
 

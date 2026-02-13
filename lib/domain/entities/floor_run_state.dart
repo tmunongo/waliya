@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+
 import 'challenge.dart';
 
 part 'floor_run_state.freezed.dart';
@@ -20,7 +21,8 @@ class FloorRunState with _$FloorRunState {
   const FloorRunState._();
 
   // Computed properties
-  bool get isComplete => currentChallengeIndex >= challenges.length;
+  bool get isComplete =>
+      challenges.isNotEmpty && currentChallengeIndex >= challenges.length;
   bool get hasFailed => integrity <= 0;
   Challenge? get currentChallenge => currentChallengeIndex < challenges.length
       ? challenges[currentChallengeIndex]
