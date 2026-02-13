@@ -169,7 +169,6 @@ class __$$ReviewStateModelImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-@HiveType(typeId: 0)
 class _$ReviewStateModelImpl implements _ReviewStateModel {
   const _$ReviewStateModelImpl(
       {@HiveField(0) required this.itemId,

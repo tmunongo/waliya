@@ -6,17 +6,17 @@ part of 'review_state_model.dart';
 // TypeAdapterGenerator
 // **************************************************************************
 
-class ReviewStateModelImplAdapter extends TypeAdapter<_$ReviewStateModelImpl> {
+class ReviewStateModelAdapter extends TypeAdapter<ReviewStateModel> {
   @override
   final int typeId = 0;
 
   @override
-  _$ReviewStateModelImpl read(BinaryReader reader) {
+  ReviewStateModel read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return _$ReviewStateModelImpl(
+    return ReviewStateModel(
       itemId: fields[0] as String,
       interval: fields[1] as int,
       repetitions: fields[2] as int,
@@ -27,7 +27,7 @@ class ReviewStateModelImplAdapter extends TypeAdapter<_$ReviewStateModelImpl> {
   }
 
   @override
-  void write(BinaryWriter writer, _$ReviewStateModelImpl obj) {
+  void write(BinaryWriter writer, ReviewStateModel obj) {
     writer
       ..writeByte(6)
       ..writeByte(0)
@@ -50,7 +50,7 @@ class ReviewStateModelImplAdapter extends TypeAdapter<_$ReviewStateModelImpl> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is ReviewStateModelImplAdapter &&
+      other is ReviewStateModelAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }

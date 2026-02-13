@@ -4,9 +4,9 @@ import 'package:hive/hive.dart';
 part 'review_state_model.freezed.dart';
 part 'review_state_model.g.dart';
 
+@HiveType(typeId: 0)
 @freezed
 class ReviewStateModel with _$ReviewStateModel {
-  @HiveType(typeId: 0)
   const factory ReviewStateModel({
     @HiveField(0) required String itemId,
     @HiveField(1) @Default(1) int interval,
@@ -19,7 +19,6 @@ class ReviewStateModel with _$ReviewStateModel {
   factory ReviewStateModel.fromJson(Map<String, dynamic> json) =>
       _$ReviewStateModelFromJson(json);
 
-  // Initial state for new items
   factory ReviewStateModel.initial(String itemId) {
     return ReviewStateModel(
       itemId: itemId,

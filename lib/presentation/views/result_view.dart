@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../application/providers/providers.dart';
 import '../theme/app_theme.dart';
 import 'tower_view.dart';
@@ -58,6 +59,7 @@ class ResultView extends ConsumerWidget {
               const Spacer(),
 
               // Actions
+              // Actions
               if (success) ...[
                 SizedBox(
                   width: double.infinity,
@@ -74,26 +76,72 @@ class ResultView extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-              ],
-
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton(
-                  onPressed: () {
-                    ref.read(floorRunProvider.notifier).resetFloor();
-                    Navigator.of(context).pushAndRemoveUntil(
-                      MaterialPageRoute(builder: (_) => const TowerView()),
-                      (route) => false,
-                    );
-                  },
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppTheme.primary,
-                    side: const BorderSide(color: AppTheme.secondary, width: 2),
-                    padding: const EdgeInsets.symmetric(vertical: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    onPressed: () {
+                      ref.read(floorRunProvider.notifier).resetFloor();
+                      Navigator.of(context).pushAndRemoveUntil(
+                        MaterialPageRoute(builder: (_) => const TowerView()),
+                        (route) => false,
+                      );
+                    },
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppTheme.primary,
+                      side: const BorderSide(
+                        color: AppTheme.secondary,
+                        width: 2,
+                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                    ),
+                    child: const Text('RETURN TO TOWER'),
                   ),
-                  child: Text(success ? 'RETURN TO TOWER' : 'RETRY FLOOR'),
                 ),
-              ),
+              ] else ...[
+                // Failure Actions
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      // Retry the same floor
+                      ref.read(floorRunProvider.notifier).resetFloor();
+                      ref
+                          .read(floorRunProvider.notifier)
+                          .startFloor(floorRun.floorNumber);
+                      Navigator.of(context).pushReplacement(
+                        MaterialPageRoute(builder: (_) => const FloorView()),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppTheme.primary,
+                      foregroundColor: AppTheme.background,
+                    ),
+                    child: const Text('RETRY FLOOR'),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    onPressed: () {
+                      ref.read(floorRunProvider.notifier).resetFloor();
+                      Navigator.of(context).pushAndRemoveUntil(
+                        MaterialPageRoute(builder: (_) => const TowerView()),
+                        (route) => false,
+                      );
+                    },
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppTheme.primary,
+                      side: const BorderSide(
+                        color: AppTheme.secondary,
+                        width: 2,
+                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                    ),
+                    child: const Text('RETURN TO TOWER'),
+                  ),
+                ),
+              ],
             ],
           ),
         ),

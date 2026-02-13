@@ -6,6 +6,7 @@ import '../theme/app_theme.dart';
 import '../widgets/challenge_card.dart';
 import '../widgets/choice_button.dart';
 import '../widgets/integrity_display.dart';
+import 'result_view.dart';
 
 class FloorView extends ConsumerStatefulWidget {
   const FloorView({super.key});
@@ -138,15 +139,3 @@ class _FloorViewState extends ConsumerState<FloorView> {
 }
 
 // Import for ResultView (we'll create this next)
-class ResultView extends StatelessWidget {
-  final bool success;
-
-  const ResultView({super.key, required this.success});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(child: Text(success ? 'Floor Cleared!' : 'Floor Failed')),
-    );
-  }
-}

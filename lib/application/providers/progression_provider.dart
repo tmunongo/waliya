@@ -1,83 +1,92 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../data/repositories/progression_repository.dart';
 import '../../domain/entities/progression_state.dart';
+import 'data_providers.dart';
 
 class ProgressionNotifier extends Notifier<ProgressionState> {
+  late final ProgressionRepository _repository;
+
   @override
   ProgressionState build() {
+    _repository = ref.watch(progressionRepositoryProvider);
+    _loadFromDatabase();
     return const ProgressionState();
   }
-  
+
+  // Load progression from database
+  Future<void> _loadFromDatabase() async {
+    final loaded = await _repository.load();
+    state = loaded;
+  }
+
   // Update after completing a floor
-  void completeFloor({
+  Future<void> completeFloor({
     required int floorNumber,
     required int challengeCount,
     required int correctCount,
     required bool isPerfect,
     required Map<String, int> categoryPoints,
-  }) {
+  }) async {
     final now = DateTime.now();
     final lastPlayed = state.lastPlayedDate;
-    
+
     // Calculate streak
     int newStreak = state.dailyStreak;
     if (lastPlayed != null) {
       final daysSinceLastPlay = now.difference(lastPlayed).inDays;
       if (daysSinceLastPlay == 1) {
-        newStreak += 1; // Continued streak
+        newStreak += 1;
       } else if (daysSinceLastPlay > 1) {
-        newStreak = 1; // Streak broken, restart
+        newStreak = 1;
       }
-      // Same day = keep current streak
     } else {
-      newStreak = 1; // First play
+      newStreak = 1;
     }
-    
+
     // Update category mastery
     final updatedMastery = Map<String, int>.from(state.categoryMastery);
     categoryPoints.forEach((category, points) {
       updatedMastery[category] = (updatedMastery[category] ?? 0) + points;
     });
-    
+
     state = state.copyWith(
-      highestFloorReached: floorNumber > state.highestFloorReached 
-          ? floorNumber 
+      highestFloorReached: floorNumber > state.highestFloorReached
+          ? floorNumber
           : state.highestFloorReached,
       currentFloor: floorNumber + 1,
       totalChallengesCompleted: state.totalChallengesCompleted + challengeCount,
       totalCorrectAnswers: state.totalCorrectAnswers + correctCount,
-      perfectFloorsCount: isPerfect 
-          ? state.perfectFloorsCount + 1 
+      perfectFloorsCount: isPerfect
+          ? state.perfectFloorsCount + 1
           : state.perfectFloorsCount,
       dailyStreak: newStreak,
       lastPlayedDate: now,
       categoryMastery: updatedMastery,
     );
-    
-    _persistState();
+
+    await _repository.save(state);
   }
-  
-  // Fail a floor (no progression update, just reset streak if needed)
+
+  // Fail a floor
   void failFloor() {
-    // Could add failure tracking here if desired
+    // Could track failures here if desired
   }
-  
-  // Reset to a specific floor
-  void setCurrentFloor(int floorNumber) {
+
+  // Set current floor
+  Future<void> setCurrentFloor(int floorNumber) async {
     state = state.copyWith(currentFloor: floorNumber);
-    _persistState();
+    await _repository.save(state);
   }
-  
-  // Load saved progression
-  Future<void> loadProgression() async {
-    // TODO: Load from Hive/shared_preferences
-    // For now, use default
-  }
-  
-  // Persist state
-  void _persistState() {
-    // TODO: Save to Hive/shared_preferences
+
+  // Reset progression (for testing/new game)
+  Future<void> reset() async {
+    state = const ProgressionState();
+    await _repository.save(state);
   }
 }
 
-final progressionProvider = 
-    NotifierProvider<ProgressionNotifier, ProgressionState>(ProgressionNotifier.new);
+final progressionProvider =
+    NotifierProvider<ProgressionNotifier, ProgressionState>(
+      ProgressionNotifier.new,
+    );
