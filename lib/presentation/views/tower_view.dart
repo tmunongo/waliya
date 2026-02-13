@@ -6,6 +6,7 @@ import '../../domain/services/greeting_service.dart';
 import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
 import 'achievements_view.dart'; // Added
+// import 'daily_practice_view.dart'; // No longer needed here
 import 'floor_view.dart';
 
 class TowerView extends ConsumerStatefulWidget {
@@ -305,31 +306,7 @@ class _TowerViewState extends ConsumerState<TowerView>
                         ),
 
                         const SizedBox(height: 12),
-
-                        SizedBox(
-                          width: double.infinity,
-                          child: OutlinedButton(
-                            onPressed: () {
-                              HapticService.light();
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Daily practice coming soon'),
-                                  duration: Duration(seconds: 2),
-                                  behavior: SnackBarBehavior.floating,
-                                ),
-                              );
-                            },
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: AppTheme.primary,
-                              side: const BorderSide(
-                                color: AppTheme.secondary,
-                                width: 2,
-                              ),
-                              padding: const EdgeInsets.symmetric(vertical: 16),
-                            ),
-                            child: const Text('DAILY PRACTICE'),
-                          ),
-                        ),
+                        // Daily Practice Button removed as it is now in main navigation
                       ],
                     ),
                   ),

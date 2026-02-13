@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
+import 'daily_practice_view.dart';
 import 'settings_view.dart';
 import 'tower_view.dart';
 
@@ -60,41 +61,4 @@ class _MainShellState extends State<MainShell> {
   }
 }
 
-// Placeholder for Daily Practice View
-class DailyPracticeView extends StatelessWidget {
-  const DailyPracticeView({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(
-                Icons.fitness_center,
-                size: 80,
-                color: AppTheme.ethiopianYellow,
-              ),
-              const SizedBox(height: 24),
-              Text(
-                'Daily Practice',
-                style: Theme.of(context).textTheme.displayMedium,
-              ),
-              const SizedBox(height: 16),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 48),
-                child: Text(
-                  'Practice mode coming soon! Strengthen your Amharic skills with daily exercises.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: AppTheme.secondary),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
+// Placeholder for Daily Practice View removed
