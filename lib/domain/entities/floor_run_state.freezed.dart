@@ -24,6 +24,7 @@ mixin _$FloorRunState {
   List<ChallengeResult> get results => throw _privateConstructorUsedError;
   DateTime get floorStartTime => throw _privateConstructorUsedError;
   DateTime? get currentChallengeStartTime => throw _privateConstructorUsedError;
+  int get fastAnswerCount => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $FloorRunStateCopyWith<FloorRunState> get copyWith =>
@@ -44,7 +45,8 @@ abstract class $FloorRunStateCopyWith<$Res> {
       List<Challenge> challenges,
       List<ChallengeResult> results,
       DateTime floorStartTime,
-      DateTime? currentChallengeStartTime});
+      DateTime? currentChallengeStartTime,
+      int fastAnswerCount});
 }
 
 /// @nodoc
@@ -68,6 +70,7 @@ class _$FloorRunStateCopyWithImpl<$Res, $Val extends FloorRunState>
     Object? results = null,
     Object? floorStartTime = null,
     Object? currentChallengeStartTime = freezed,
+    Object? fastAnswerCount = null,
   }) {
     return _then(_value.copyWith(
       floorNumber: null == floorNumber
@@ -102,6 +105,10 @@ class _$FloorRunStateCopyWithImpl<$Res, $Val extends FloorRunState>
           ? _value.currentChallengeStartTime
           : currentChallengeStartTime // ignore: cast_nullable_to_non_nullable
               as DateTime?,
+      fastAnswerCount: null == fastAnswerCount
+          ? _value.fastAnswerCount
+          : fastAnswerCount // ignore: cast_nullable_to_non_nullable
+              as int,
     ) as $Val);
   }
 }
@@ -122,7 +129,8 @@ abstract class _$$FloorRunStateImplCopyWith<$Res>
       List<Challenge> challenges,
       List<ChallengeResult> results,
       DateTime floorStartTime,
-      DateTime? currentChallengeStartTime});
+      DateTime? currentChallengeStartTime,
+      int fastAnswerCount});
 }
 
 /// @nodoc
@@ -144,6 +152,7 @@ class __$$FloorRunStateImplCopyWithImpl<$Res>
     Object? results = null,
     Object? floorStartTime = null,
     Object? currentChallengeStartTime = freezed,
+    Object? fastAnswerCount = null,
   }) {
     return _then(_$FloorRunStateImpl(
       floorNumber: null == floorNumber
@@ -178,6 +187,10 @@ class __$$FloorRunStateImplCopyWithImpl<$Res>
           ? _value.currentChallengeStartTime
           : currentChallengeStartTime // ignore: cast_nullable_to_non_nullable
               as DateTime?,
+      fastAnswerCount: null == fastAnswerCount
+          ? _value.fastAnswerCount
+          : fastAnswerCount // ignore: cast_nullable_to_non_nullable
+              as int,
     ));
   }
 }
@@ -193,7 +206,8 @@ class _$FloorRunStateImpl extends _FloorRunState {
       required final List<Challenge> challenges,
       required final List<ChallengeResult> results,
       required this.floorStartTime,
-      this.currentChallengeStartTime})
+      this.currentChallengeStartTime,
+      this.fastAnswerCount = 0})
       : _challenges = challenges,
         _results = results,
         super._();
@@ -226,10 +240,13 @@ class _$FloorRunStateImpl extends _FloorRunState {
   final DateTime floorStartTime;
   @override
   final DateTime? currentChallengeStartTime;
+  @override
+  @JsonKey()
+  final int fastAnswerCount;
 
   @override
   String toString() {
-    return 'FloorRunState(floorNumber: $floorNumber, currentChallengeIndex: $currentChallengeIndex, integrity: $integrity, maxIntegrity: $maxIntegrity, challenges: $challenges, results: $results, floorStartTime: $floorStartTime, currentChallengeStartTime: $currentChallengeStartTime)';
+    return 'FloorRunState(floorNumber: $floorNumber, currentChallengeIndex: $currentChallengeIndex, integrity: $integrity, maxIntegrity: $maxIntegrity, challenges: $challenges, results: $results, floorStartTime: $floorStartTime, currentChallengeStartTime: $currentChallengeStartTime, fastAnswerCount: $fastAnswerCount)';
   }
 
   @override
@@ -252,7 +269,9 @@ class _$FloorRunStateImpl extends _FloorRunState {
                 other.floorStartTime == floorStartTime) &&
             (identical(other.currentChallengeStartTime,
                     currentChallengeStartTime) ||
-                other.currentChallengeStartTime == currentChallengeStartTime));
+                other.currentChallengeStartTime == currentChallengeStartTime) &&
+            (identical(other.fastAnswerCount, fastAnswerCount) ||
+                other.fastAnswerCount == fastAnswerCount));
   }
 
   @override
@@ -265,7 +284,8 @@ class _$FloorRunStateImpl extends _FloorRunState {
       const DeepCollectionEquality().hash(_challenges),
       const DeepCollectionEquality().hash(_results),
       floorStartTime,
-      currentChallengeStartTime);
+      currentChallengeStartTime,
+      fastAnswerCount);
 
   @JsonKey(ignore: true)
   @override
@@ -283,7 +303,8 @@ abstract class _FloorRunState extends FloorRunState {
       required final List<Challenge> challenges,
       required final List<ChallengeResult> results,
       required final DateTime floorStartTime,
-      final DateTime? currentChallengeStartTime}) = _$FloorRunStateImpl;
+      final DateTime? currentChallengeStartTime,
+      final int fastAnswerCount}) = _$FloorRunStateImpl;
   const _FloorRunState._() : super._();
 
   @override
@@ -302,6 +323,8 @@ abstract class _FloorRunState extends FloorRunState {
   DateTime get floorStartTime;
   @override
   DateTime? get currentChallengeStartTime;
+  @override
+  int get fastAnswerCount;
   @override
   @JsonKey(ignore: true)
   _$$FloorRunStateImplCopyWith<_$FloorRunStateImpl> get copyWith =>

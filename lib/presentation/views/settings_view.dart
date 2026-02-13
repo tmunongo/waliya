@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../application/providers/achievement_provider.dart'; // Added
 import '../../application/providers/progression_provider.dart';
 import '../../application/providers/review_state_provider.dart';
 import '../../application/providers/user_preferences_provider.dart';
@@ -280,6 +281,7 @@ class _SettingsViewState extends ConsumerState<SettingsView>
               // Reset everything
               await ref.read(progressionProvider.notifier).reset();
               await ref.read(reviewStateProvider.notifier).resetAll();
+              await ref.read(achievementProvider.notifier).resetAll(); // Added
               await ref.read(userPreferencesProvider.notifier).clear();
 
               if (context.mounted) {

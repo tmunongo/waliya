@@ -1,5 +1,6 @@
 import 'package:hive_flutter/hive_flutter.dart';
 
+import '../models/achievement_model.dart';
 import '../models/progression_state_model.dart';
 import '../models/review_state_model.dart';
 import '../models/user_preferences_model.dart';
@@ -8,10 +9,12 @@ class LocalDbSource {
   static const String _reviewBoxName = 'review_states';
   static const String _progressionBoxName = 'progression';
   static const String _preferencesBoxName = 'preferences';
+  static const String _achievementsBoxName = 'achievements';
 
   Box<ReviewStateModel>? _reviewBox;
   Box<ProgressionStateModel>? _progressionBox;
   Box<UserPreferencesModel>? _preferencesBox;
+  Box<AchievementModel>? _achievementsBox;
 
   // Initialize Hive
   Future<void> initialize() async {
@@ -27,6 +30,9 @@ class LocalDbSource {
     if (!Hive.isAdapterRegistered(2)) {
       Hive.registerAdapter(UserPreferencesModelAdapter());
     }
+    if (!Hive.isAdapterRegistered(3)) {
+      Hive.registerAdapter(AchievementModelAdapter());
+    }
 
     // Open boxes
     _reviewBox = await Hive.openBox<ReviewStateModel>(_reviewBoxName);
@@ -35,6 +41,9 @@ class LocalDbSource {
     );
     _preferencesBox = await Hive.openBox<UserPreferencesModel>(
       _preferencesBoxName,
+    );
+    _achievementsBox = await Hive.openBox<AchievementModel>(
+      _achievementsBoxName,
     );
   }
 
@@ -97,11 +106,41 @@ class LocalDbSource {
     await _preferencesBox?.clear();
   }
 
+  // === Achievement Operations ===
+
+  Future<void> saveAchievement(AchievementModel achievement) async {
+    await _achievementsBox?.put(achievement.id, achievement);
+  }
+
+  Future<void> saveAllAchievements(
+    Map<String, AchievementModel> achievements,
+  ) async {
+    await _achievementsBox?.putAll(achievements);
+  }
+
+  AchievementModel? getAchievement(String id) {
+    return _achievementsBox?.get(id);
+  }
+
+  Map<String, AchievementModel> getAllAchievements() {
+    final box = _achievementsBox;
+    if (box == null) return {};
+
+    return Map.fromEntries(
+      box.keys.map((key) => MapEntry(key as String, box.get(key)!)),
+    );
+  }
+
+  Future<void> clearAllAchievements() async {
+    await _achievementsBox?.clear();
+  }
+
   // === Utility ===
 
   Future<void> closeAll() async {
     await _reviewBox?.close();
     await _progressionBox?.close();
     await _preferencesBox?.close();
+    await _achievementsBox?.close();
   }
 }

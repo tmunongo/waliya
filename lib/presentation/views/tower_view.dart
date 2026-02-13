@@ -5,6 +5,7 @@ import '../../application/providers/providers.dart';
 import '../../domain/services/greeting_service.dart';
 import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
+import 'achievements_view.dart'; // Added
 import 'floor_view.dart';
 import 'settings_view.dart';
 
@@ -55,6 +56,9 @@ class _TowerViewState extends ConsumerState<TowerView>
   Widget build(BuildContext context) {
     final progression = ref.watch(progressionProvider);
     final preferences = ref.watch(userPreferencesProvider);
+    final achievementNotifier = ref.watch(
+      achievementProvider.notifier,
+    ); // Added
 
     // Update haptic service state
     HapticService.setEnabled(preferences.hapticsEnabled);
@@ -96,42 +100,125 @@ class _TowerViewState extends ConsumerState<TowerView>
                         ),
                       ),
                       // Settings button
-                      IconButton(
-                        icon: const Icon(Icons.settings_outlined, size: 28),
-                        onPressed: () {
-                          HapticService.light();
-                          Navigator.of(context).push(
-                            PageRouteBuilder(
-                              pageBuilder:
-                                  (context, animation, secondaryAnimation) =>
-                                      const SettingsView(),
-                              transitionsBuilder:
-                                  (
-                                    context,
-                                    animation,
-                                    secondaryAnimation,
-                                    child,
-                                  ) {
-                                    const begin = Offset(1.0, 0.0);
-                                    const end = Offset.zero;
-                                    const curve = Curves.easeInOutCubic;
-
-                                    var tween = Tween(
-                                      begin: begin,
-                                      end: end,
-                                    ).chain(CurveTween(curve: curve));
-
-                                    return SlideTransition(
-                                      position: animation.drive(tween),
-                                      child: child,
-                                    );
-                                  },
-                              transitionDuration: const Duration(
-                                milliseconds: 400,
-                              ),
+                      // Settings and Achievements buttons
+                      Row(
+                        children: [
+                          // Achievements button
+                          IconButton(
+                            icon: Stack(
+                              children: [
+                                const Icon(
+                                  Icons.emoji_events_outlined,
+                                  size: 28,
+                                ),
+                                // Badge for unlock percentage
+                                Positioned(
+                                  right: 0,
+                                  top: 0,
+                                  child: Container(
+                                    padding: const EdgeInsets.all(2),
+                                    decoration: const BoxDecoration(
+                                      color: AppTheme.accent,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    constraints: const BoxConstraints(
+                                      minWidth: 16,
+                                      minHeight: 16,
+                                    ),
+                                    child: Text(
+                                      '${(achievementNotifier.getUnlockPercentage() * 100).toInt()}',
+                                      style: const TextStyle(
+                                        fontSize: 9,
+                                        fontWeight: FontWeight.bold,
+                                        color: AppTheme.background,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          );
-                        },
+                            onPressed: () {
+                              HapticService.light();
+                              Navigator.of(context).push(
+                                PageRouteBuilder(
+                                  pageBuilder:
+                                      (
+                                        context,
+                                        animation,
+                                        secondaryAnimation,
+                                      ) => const AchievementsView(),
+                                  transitionsBuilder:
+                                      (
+                                        context,
+                                        animation,
+                                        secondaryAnimation,
+                                        child,
+                                      ) {
+                                        const begin = Offset(1.0, 0.0);
+                                        const end = Offset.zero;
+                                        const curve = Curves.easeInOutCubic;
+
+                                        var tween = Tween(
+                                          begin: begin,
+                                          end: end,
+                                        ).chain(CurveTween(curve: curve));
+
+                                        return SlideTransition(
+                                          position: animation.drive(tween),
+                                          child: child,
+                                        );
+                                      },
+                                  transitionDuration: const Duration(
+                                    milliseconds: 400,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                          const SizedBox(width: 8),
+                          // Settings button
+                          IconButton(
+                            icon: const Icon(Icons.settings_outlined, size: 28),
+                            onPressed: () {
+                              HapticService.light();
+                              Navigator.of(context).push(
+                                PageRouteBuilder(
+                                  pageBuilder:
+                                      (
+                                        context,
+                                        animation,
+                                        secondaryAnimation,
+                                      ) => const SettingsView(),
+                                  transitionsBuilder:
+                                      (
+                                        context,
+                                        animation,
+                                        secondaryAnimation,
+                                        child,
+                                      ) {
+                                        const begin = Offset(1.0, 0.0);
+                                        const end = Offset.zero;
+                                        const curve = Curves.easeInOutCubic;
+
+                                        var tween = Tween(
+                                          begin: begin,
+                                          end: end,
+                                        ).chain(CurveTween(curve: curve));
+
+                                        return SlideTransition(
+                                          position: animation.drive(tween),
+                                          child: child,
+                                        );
+                                      },
+                                  transitionDuration: const Duration(
+                                    milliseconds: 400,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ],
                       ),
                     ],
                   ),

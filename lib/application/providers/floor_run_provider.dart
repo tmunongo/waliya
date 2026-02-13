@@ -1,61 +1,52 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../domain/entities/challenge.dart';
 import '../../domain/entities/floor_run_state.dart';
+import '../../domain/services/achievement_service.dart';
+import '../../domain/services/challenge_generator_service.dart';
 import '../../domain/services/sm2_calculator.dart';
+import 'achievement_provider.dart';
 import 'data_providers.dart';
 import 'progression_provider.dart';
 import 'review_state_provider.dart';
 
 class FloorRunNotifier extends Notifier<FloorRunState?> {
+  late final ChallengeGeneratorService _generator;
+  late final ReviewStateNotifier _reviewStateNotifier;
+  late final ProgressionNotifier _progressionNotifier;
+
   @override
   FloorRunState? build() {
+    _generator = ref.watch(challengeGeneratorServiceProvider);
+    _reviewStateNotifier = ref.watch(reviewStateProvider.notifier);
+    _progressionNotifier = ref.watch(progressionProvider.notifier);
     return null;
   }
 
-  // Start a new floor
+  // Initialize a new floor run
   Future<void> startFloor(int floorNumber) async {
-    // Load language data
-    final vocab = await ref.read(vocabDataProvider.future);
-    final phrases = await ref.read(phrasesDataProvider.future);
-    final fidel = await ref.read(fidelDataProvider.future);
-
-    // Get items due for review
-    final reviewNotifier = ref.read(reviewStateProvider.notifier);
-    final dueItemIds = reviewNotifier.getItemsDueForReview();
-
-    // Configure floor difficulty
-    final config = _getFloorConfig(floorNumber);
-
-    // Generate challenges
-    final challengeGenerator = ref.read(challengeGeneratorProvider);
-    final challenges = challengeGenerator.generateFloorChallenges(
-      vocab: vocab,
-      phrases: phrases,
-      fidel: fidel,
-      challengeCount: config.challengeCount,
-      maxDifficulty: config.maxDifficulty,
-      priorityItemIds: dueItemIds,
+    // Generate challenges for this floor
+    // Floor size increases with level
+    final challengeCount = 5 + (floorNumber ~/ 5);
+    final challenges = await _generator.generateChallenges(
+      floorNumber,
+      challengeCount,
     );
 
-    // Initialize review states for new items
-    for (final challenge in challenges) {
-      reviewNotifier.initializeItem(challenge.itemId);
-    }
-
-    // Initialize floor state
     state = FloorRunState(
       floorNumber: floorNumber,
       currentChallengeIndex: 0,
-      integrity: config.startingIntegrity,
-      maxIntegrity: config.startingIntegrity,
+      integrity: 3, // Default 3 lives
+      maxIntegrity: 3,
       challenges: challenges,
       results: [],
       floorStartTime: DateTime.now(),
       currentChallengeStartTime: DateTime.now(),
+      fastAnswerCount: 0,
     );
   }
 
-  // Submit a choice for the current challenge
+  // Submit an answer
   void submitChoice(String choiceId) {
     if (state == null) return;
 
@@ -75,9 +66,13 @@ class FloorRunNotifier extends Notifier<FloorRunState?> {
     final quality = SM2Calculator.calculateQuality(isCorrect, responseTime);
 
     // Update review state
-    ref
-        .read(reviewStateProvider.notifier)
-        .updateAfterChallenge(challenge.itemId, quality);
+    _reviewStateNotifier.updateAfterChallenge(challenge.itemId, quality);
+
+    // Track fast answers (under 2 seconds and correct)
+    int newFastAnswerCount = current.fastAnswerCount;
+    if (isCorrect && responseTime.inSeconds <= 2) {
+      newFastAnswerCount++;
+    }
 
     // Create result
     final result = ChallengeResult(
@@ -98,6 +93,7 @@ class FloorRunNotifier extends Notifier<FloorRunState?> {
       integrity: newIntegrity,
       results: [...current.results, result],
       currentChallengeStartTime: DateTime.now(),
+      fastAnswerCount: newFastAnswerCount,
     );
 
     // Check end conditions
@@ -108,7 +104,12 @@ class FloorRunNotifier extends Notifier<FloorRunState?> {
     }
   }
 
-  // Handle floor cleared
+  void _handleFloorFailed() {
+    // Logic for failed floor
+    print('Floor Failed!');
+    // We could update progression with failure here if needed
+  }
+
   void _handleFloorCleared() {
     if (state == null) return;
 
@@ -125,70 +126,48 @@ class FloorRunNotifier extends Notifier<FloorRunState?> {
     }
 
     // Update progression
-    ref
-        .read(progressionProvider.notifier)
-        .completeFloor(
-          floorNumber: state!.floorNumber,
-          challengeCount: state!.challenges.length,
-          correctCount: state!.correctCount,
-          isPerfect: state!.isPerfect,
-          categoryPoints: categoryPoints,
-        );
+    _progressionNotifier.completeFloor(
+      floorNumber: state!.floorNumber,
+      challengeCount: state!.challenges.length,
+      correctCount: state!.correctCount,
+      isPerfect: state!.isPerfect,
+      categoryPoints: categoryPoints,
+    );
+
+    // Check for new achievements
+    _checkAchievements();
   }
 
-  // Handle floor failed
-  void _handleFloorFailed() {
-    ref.read(progressionProvider.notifier).failFloor();
+  void _checkAchievements() {
+    if (state == null) return;
+
+    final progression = ref.read(progressionProvider);
+    final currentAchievements = ref.read(achievementProvider);
+
+    final newAchievements = AchievementService.checkAchievements(
+      currentAchievements: currentAchievements,
+      highestFloor: progression.highestFloorReached,
+      dailyStreak: progression.dailyStreak,
+      perfectFloorsCount: progression.perfectFloorsCount,
+      totalChallenges: progression.totalChallengesCompleted,
+      accuracyRate: progression.accuracyRate,
+      fastAnswerCount: state!.fastAnswerCount,
+      isComeback: state!.isComeback,
+      completionTime: DateTime.now(),
+    );
+
+    if (newAchievements.isNotEmpty) {
+      ref
+          .read(achievementProvider.notifier)
+          .unlockAchievements(newAchievements);
+    }
   }
 
-  // Reset floor (for retry)
   void resetFloor() {
     state = null;
   }
-
-  // Get floor configuration based on floor number
-  _FloorConfig _getFloorConfig(int floorNumber) {
-    if (floorNumber <= 3) {
-      return _FloorConfig(
-        challengeCount: 5,
-        startingIntegrity: 3,
-        maxDifficulty: 1,
-      );
-    } else if (floorNumber <= 7) {
-      return _FloorConfig(
-        challengeCount: 7,
-        startingIntegrity: 3,
-        maxDifficulty: 2,
-      );
-    } else if (floorNumber <= 12) {
-      return _FloorConfig(
-        challengeCount: 8,
-        startingIntegrity: 2,
-        maxDifficulty: 2,
-      );
-    } else {
-      return _FloorConfig(
-        challengeCount: 10,
-        startingIntegrity: 2,
-        maxDifficulty: 3,
-      );
-    }
-  }
 }
 
-class _FloorConfig {
-  final int challengeCount;
-  final int startingIntegrity;
-  final int maxDifficulty;
-
-  _FloorConfig({
-    required this.challengeCount,
-    required this.startingIntegrity,
-    required this.maxDifficulty,
-  });
-}
-
-// Provider
 final floorRunProvider = NotifierProvider<FloorRunNotifier, FloorRunState?>(
   FloorRunNotifier.new,
 );

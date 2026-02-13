@@ -14,20 +14,20 @@ class FloorRunState with _$FloorRunState {
     required List<ChallengeResult> results,
     required DateTime floorStartTime,
     DateTime? currentChallengeStartTime,
+    @Default(0) int fastAnswerCount, // Answers under 2 seconds
   }) = _FloorRunState;
-  
+
   const FloorRunState._();
-  
+
   // Computed properties
   bool get isComplete => currentChallengeIndex >= challenges.length;
   bool get hasFailed => integrity <= 0;
-  Challenge? get currentChallenge => 
-      currentChallengeIndex < challenges.length 
-          ? challenges[currentChallengeIndex] 
-          : null;
+  Challenge? get currentChallenge => currentChallengeIndex < challenges.length
+      ? challenges[currentChallengeIndex]
+      : null;
   int get correctCount => results.where((r) => r.correct).length;
-  bool get isPerfect => results.isNotEmpty && 
-      results.every((r) => r.correct);
+  bool get isPerfect => results.isNotEmpty && results.every((r) => r.correct);
+  bool get isComeback => isPerfect && integrity == 1; // Won with 1 integrity
 }
 
 @freezed
@@ -37,7 +37,7 @@ class ChallengeResult with _$ChallengeResult {
     required String itemId,
     required bool correct,
     required Duration responseTime,
-    required int qualityScore,  // SM-2 quality (0-5)
+    required int qualityScore, // SM-2 quality (0-5)
     required DateTime timestamp,
   }) = _ChallengeResult;
 }

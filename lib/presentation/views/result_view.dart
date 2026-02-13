@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../application/providers/providers.dart';
+import '../../domain/services/achievement_service.dart';
 import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/achievement_unlock_dialog.dart';
 import 'floor_view.dart';
 import 'tower_view.dart';
 
@@ -30,6 +32,11 @@ class _ResultViewState extends ConsumerState<ResultView>
   @override
   void initState() {
     super.initState();
+
+    // Check for newly unlocked achievements
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkAndShowAchievements();
+    });
 
     // Title animation
     _titleController = AnimationController(
@@ -78,6 +85,39 @@ class _ResultViewState extends ConsumerState<ResultView>
         _buttonsController.forward();
       });
     });
+  }
+
+  void _checkAndShowAchievements() {
+    final floorRun = ref.read(floorRunProvider);
+    if (floorRun == null || !widget.success) return;
+
+    final progression = ref.read(progressionProvider);
+    final currentAchievements = ref.read(achievementProvider);
+
+    final newAchievements = AchievementService.checkAchievements(
+      currentAchievements: currentAchievements,
+      highestFloor: progression.highestFloorReached,
+      dailyStreak: progression.dailyStreak,
+      perfectFloorsCount: progression.perfectFloorsCount,
+      totalChallenges: progression.totalChallengesCompleted,
+      accuracyRate: progression.accuracyRate,
+      fastAnswerCount: floorRun.fastAnswerCount,
+      isComeback: floorRun.isComeback,
+      completionTime: DateTime.now(),
+    );
+
+    if (newAchievements.isNotEmpty && context.mounted) {
+      Future.delayed(const Duration(milliseconds: 1500), () {
+        if (mounted) {
+          showDialog(
+            context: context,
+            barrierDismissible: false,
+            builder: (_) =>
+                AchievementUnlockDialog(achievements: newAchievements),
+          );
+        }
+      });
+    }
   }
 
   @override
