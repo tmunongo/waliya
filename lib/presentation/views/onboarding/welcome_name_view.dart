@@ -57,11 +57,14 @@ class _WelcomeNameViewState extends ConsumerState<WelcomeNameView>
           opacity: _fadeAnimation,
           child: SlideTransition(
             position: _slideAnimation,
-            child: Padding(
+            child: SingleChildScrollView(
               padding: const EdgeInsets.all(32),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  const SizedBox(
+                    height: 60,
+                  ), // Add some top spacing when in scroll
                   // Emoji
                   const Text('👋', style: TextStyle(fontSize: 120)),
 

@@ -5,6 +5,7 @@ import '../../application/providers/providers.dart';
 import '../../domain/services/greeting_service.dart';
 import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/tower_widget.dart';
 import 'achievements_view.dart'; // Added
 // import 'daily_practice_view.dart'; // No longer needed here
 import 'floor_view.dart';
@@ -185,60 +186,81 @@ class _TowerViewState extends ConsumerState<TowerView>
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
 
-                  const SizedBox(height: 48),
+                  const SizedBox(height: 24),
 
-                  // Stats with staggered animation
-                  TweenAnimationBuilder<double>(
-                    duration: const Duration(milliseconds: 600),
-                    tween: Tween(begin: 0.0, end: 1.0),
-                    curve: Curves.easeOutCubic,
-                    builder: (context, value, child) {
-                      return Opacity(
-                        opacity: value,
-                        child: Transform.translate(
-                          offset: Offset(0, 20 * (1 - value)),
-                          child: child,
-                        ),
-                      );
-                    },
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: _StatCard(
-                            label: 'HIGHEST FLOOR',
-                            value: progression.highestFloorReached.toString(),
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: _StatCard(
-                            label: 'STREAK',
-                            value: '${progression.dailyStreak} DAYS',
-                          ),
-                        ),
-                      ],
+                  // Tower visualization
+                  Expanded(
+                    child: TowerWidget(
+                      progression: progression,
+                      onFloorTap: () async {
+                        HapticService.medium();
+                        await ref
+                            .read(floorRunProvider.notifier)
+                            .startFloor(progression.currentFloor);
+
+                        if (context.mounted) {
+                          Navigator.of(context).push(
+                            PageRouteBuilder(
+                              pageBuilder:
+                                  (context, animation, secondaryAnimation) =>
+                                      const FloorView(),
+                              transitionsBuilder:
+                                  (
+                                    context,
+                                    animation,
+                                    secondaryAnimation,
+                                    child,
+                                  ) {
+                                    const begin = Offset(1.0, 0.0);
+                                    const end = Offset.zero;
+                                    const curve = Curves.easeInOutCubic;
+
+                                    var tween = Tween(
+                                      begin: begin,
+                                      end: end,
+                                    ).chain(CurveTween(curve: curve));
+
+                                    return SlideTransition(
+                                      position: animation.drive(tween),
+                                      child: child,
+                                    );
+                                  },
+                              transitionDuration: const Duration(
+                                milliseconds: 500,
+                              ),
+                            ),
+                          );
+                        }
+                      },
                     ),
                   ),
 
                   const SizedBox(height: 16),
 
-                  TweenAnimationBuilder<double>(
-                    duration: const Duration(milliseconds: 700),
-                    tween: Tween(begin: 0.0, end: 1.0),
-                    curve: Curves.easeOutCubic,
-                    builder: (context, value, child) {
-                      return Opacity(
-                        opacity: value,
-                        child: Transform.translate(
-                          offset: Offset(0, 20 * (1 - value)),
-                          child: child,
+                  // Compact stats row
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _CompactStatCard(
+                          label: 'FLOOR',
+                          value: progression.highestFloorReached.toString(),
                         ),
-                      );
-                    },
-                    child: _StatCard(
-                      label: 'ACCURACY',
-                      value: '${(progression.accuracyRate * 100).toInt()}%',
-                    ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _CompactStatCard(
+                          label: 'STREAK',
+                          value: '${progression.dailyStreak}',
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _CompactStatCard(
+                          label: 'ACCURACY',
+                          value: '${(progression.accuracyRate * 100).toInt()}%',
+                        ),
+                      ),
+                    ],
                   ),
 
                   const Spacer(),
@@ -320,32 +342,36 @@ class _TowerViewState extends ConsumerState<TowerView>
   }
 }
 
-class _StatCard extends StatelessWidget {
+class _CompactStatCard extends StatelessWidget {
   final String label;
   final String value;
 
-  const _StatCard({required this.label, required this.value});
+  const _CompactStatCard({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
       decoration: BoxDecoration(
         color: AppTheme.surface,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: AppTheme.secondary.withValues(alpha: 0.3)),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             label,
             style: Theme.of(
               context,
-            ).textTheme.labelLarge?.copyWith(color: AppTheme.secondary),
+            ).textTheme.labelSmall?.copyWith(color: AppTheme.secondary),
           ),
-          const SizedBox(height: 8),
-          Text(value, style: Theme.of(context).textTheme.headlineMedium),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          ),
         ],
       ),
     );

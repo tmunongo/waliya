@@ -7,6 +7,7 @@ import '../../application/providers/review_state_provider.dart';
 import '../../application/providers/user_preferences_provider.dart';
 import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
+import 'onboarding/welcome_name_view.dart';
 
 class SettingsView extends ConsumerStatefulWidget {
   const SettingsView({super.key});
@@ -68,7 +69,7 @@ class _SettingsViewState extends ConsumerState<SettingsView>
           opacity: _fadeAnimation,
           child: SlideTransition(
             position: _slideAnimation,
-            child: Padding(
+            child: SingleChildScrollView(
               padding: const EdgeInsets.all(24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -207,7 +208,7 @@ class _SettingsViewState extends ConsumerState<SettingsView>
                     },
                   ),
 
-                  const Spacer(),
+                  const SizedBox(height: 48),
 
                   // Danger Zone
                   _SectionTitle(title: 'DANGER ZONE'),
@@ -226,21 +227,20 @@ class _SettingsViewState extends ConsumerState<SettingsView>
                         final notifier = ref.read(
                           userPreferencesProvider.notifier,
                         );
-                        // We need to manually set it to false since completeOnboarding sets to true
-                        // Accessing the repository directly or adding a reset method would be cleaner,
-                        // but for now we'll use a workaround or add a method.
-                        // Actually, let's just clear for now as 'RESET ALL PROGRESS' does,
-                        // but the user specific request was for a specific button.
 
-                        // We will clear all preferences which includes onboarding
+                        // Clear all preferences which includes onboarding
                         await notifier.clear();
 
                         if (context.mounted) {
+                          // Pop settings view
                           Navigator.of(context).pop();
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Onboarding reset. Restart app.'),
+
+                          // Navigate to the root and replace with onboarding
+                          Navigator.of(context).pushAndRemoveUntil(
+                            MaterialPageRoute(
+                              builder: (context) => const WelcomeNameView(),
                             ),
+                            (route) => false,
                           );
                         }
                       },

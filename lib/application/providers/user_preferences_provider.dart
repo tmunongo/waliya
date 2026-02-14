@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/models/user_preferences_model.dart';
 import '../../data/repositories/user_preferences_repository.dart';
+import '../../domain/services/notification_service.dart';
 import 'data_providers.dart';
 
 class UserPreferencesNotifier extends Notifier<UserPreferencesModel> {
@@ -45,6 +46,18 @@ class UserPreferencesNotifier extends Notifier<UserPreferencesModel> {
     final newState = state.copyWith(dailyReminders: enabled);
     state = newState;
     await _repository.save(newState);
+
+    // Schedule or cancel notifications based on the toggle
+    final notificationService = NotificationService();
+    if (enabled) {
+      // Request permissions first
+      final granted = await notificationService.requestPermissions();
+      if (granted) {
+        await notificationService.scheduleDailyReminder();
+      }
+    } else {
+      await notificationService.cancelAllReminders();
+    }
   }
 
   // Complete onboarding

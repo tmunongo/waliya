@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 import 'application/providers/data_providers.dart';
 import 'application/providers/user_preferences_provider.dart';
 import 'data/data_sources/local_db_source.dart';
+import 'domain/services/notification_service.dart';
 import 'presentation/theme/app_theme.dart';
 import 'presentation/views/main_shell.dart';
 import 'presentation/views/onboarding/welcome_name_view.dart';
@@ -11,7 +14,14 @@ import 'presentation/views/onboarding/welcome_name_view.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Initialize notifications
+  await NotificationService().init();
+
+  // Initialize timezone for notifications
+  await FlutterTimezone.getLocalTimezone();
+
   // Initialize Hive
+  await Hive.initFlutter();
   final dbSource = LocalDbSource();
   await dbSource.initialize();
 
