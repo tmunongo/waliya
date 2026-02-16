@@ -1,6 +1,7 @@
 import 'package:hive_flutter/hive_flutter.dart';
 
 import '../models/achievement_model.dart';
+import '../models/fidel_progress_model.dart';
 import '../models/progression_state_model.dart';
 import '../models/review_state_model.dart';
 import '../models/user_preferences_model.dart';
@@ -10,11 +11,13 @@ class LocalDbSource {
   static const String _progressionBoxName = 'progression';
   static const String _preferencesBoxName = 'preferences';
   static const String _achievementsBoxName = 'achievements';
+  static const String _fidelProgressBoxName = 'fidel_progress';
 
   Box<ReviewStateModel>? _reviewBox;
   Box<ProgressionStateModel>? _progressionBox;
   Box<UserPreferencesModel>? _preferencesBox;
   Box<AchievementModel>? _achievementsBox;
+  Box<FidelProgressModel>? _fidelProgressBox;
 
   // Initialize Hive
   Future<void> initialize() async {
@@ -33,6 +36,9 @@ class LocalDbSource {
     if (!Hive.isAdapterRegistered(3)) {
       Hive.registerAdapter(AchievementModelAdapter());
     }
+    if (!Hive.isAdapterRegistered(4)) {
+      Hive.registerAdapter(FidelProgressModelAdapter());
+    }
 
     // Open boxes
     _reviewBox = await Hive.openBox<ReviewStateModel>(_reviewBoxName);
@@ -44,6 +50,9 @@ class LocalDbSource {
     );
     _achievementsBox = await Hive.openBox<AchievementModel>(
       _achievementsBoxName,
+    );
+    _fidelProgressBox = await Hive.openBox<FidelProgressModel>(
+      _fidelProgressBoxName,
     );
   }
 
@@ -135,6 +144,29 @@ class LocalDbSource {
     await _achievementsBox?.clear();
   }
 
+  // === Fidel Progress Operations ===
+
+  Future<void> saveFidelProgress(FidelProgressModel progress) async {
+    await _fidelProgressBox?.put(progress.fidelBase, progress);
+  }
+
+  FidelProgressModel? getFidelProgress(String fidelBase) {
+    return _fidelProgressBox?.get(fidelBase);
+  }
+
+  Map<String, FidelProgressModel> getAllFidelProgress() {
+    final box = _fidelProgressBox;
+    if (box == null) return {};
+
+    return Map.fromEntries(
+      box.keys.map((key) => MapEntry(key as String, box.get(key)!)),
+    );
+  }
+
+  Future<void> clearAllFidelProgress() async {
+    await _fidelProgressBox?.clear();
+  }
+
   // === Utility ===
 
   Future<void> closeAll() async {
@@ -142,5 +174,6 @@ class LocalDbSource {
     await _progressionBox?.close();
     await _preferencesBox?.close();
     await _achievementsBox?.close();
+    await _fidelProgressBox?.close();
   }
 }

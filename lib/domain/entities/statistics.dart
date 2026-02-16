@@ -21,6 +21,9 @@ class AppStatistics with _$AppStatistics {
     required int itemsDueTomorrow,
     required int itemsDueThisWeek,
     required Map<String, int> rarityUnlocked, // Achievement rarity counts
+    @Default(0) int fidelMastered,
+    @Default(0) int fidelPracticed,
+    @Default(0) int totalFidel,
   }) = _AppStatistics;
 }
 

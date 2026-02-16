@@ -7,7 +7,7 @@ import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/tower_widget.dart';
 import 'achievements_view.dart'; // Added
-// import 'daily_practice_view.dart'; // No longer needed here
+import 'fidel_tower_view.dart';
 import 'floor_view.dart';
 
 class TowerView extends ConsumerStatefulWidget {
@@ -328,6 +328,60 @@ class _TowerViewState extends ConsumerState<TowerView>
                         ),
 
                         const SizedBox(height: 12),
+
+                        // Fidel Practice Button
+                        SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton(
+                            onPressed: () {
+                              HapticService.light();
+
+                              Navigator.of(context).push(
+                                PageRouteBuilder(
+                                  pageBuilder:
+                                      (
+                                        context,
+                                        animation,
+                                        secondaryAnimation,
+                                      ) => FidelTowerView(),
+                                  transitionsBuilder:
+                                      (
+                                        context,
+                                        animation,
+                                        secondaryAnimation,
+                                        child,
+                                      ) {
+                                        const begin = Offset(1.0, 0.0);
+                                        const end = Offset.zero;
+                                        const curve = Curves.easeInOutCubic;
+
+                                        var tween = Tween(
+                                          begin: begin,
+                                          end: end,
+                                        ).chain(CurveTween(curve: curve));
+
+                                        return SlideTransition(
+                                          position: animation.drive(tween),
+                                          child: child,
+                                        );
+                                      },
+                                  transitionDuration: const Duration(
+                                    milliseconds: 500,
+                                  ),
+                                ),
+                              );
+                            },
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppTheme.primary,
+                              side: const BorderSide(
+                                color: AppTheme.secondary,
+                                width: 2,
+                              ),
+                              padding: const EdgeInsets.symmetric(vertical: 16),
+                            ),
+                            child: const Text('FIDEL PRACTICE'),
+                          ),
+                        ),
                         // Daily Practice Button removed as it is now in main navigation
                       ],
                     ),
