@@ -27,16 +27,30 @@ class DailyPracticeNotifier extends Notifier<DailyPracticeState?> {
     // Get items due for review
     final dueItemIds = _reviewStateNotifier.getItemsDueForReview();
 
+    // If no items due and maxItems is specified, use random items
+    final List<String> itemsToReview;
     if (dueItemIds.isEmpty) {
-      // No items due, create practice from random items
-      state = null;
-      return;
-    }
+      if (maxItems == null) {
+        // No items due and no maxItems specified, don't start session
+        state = null;
+        return;
+      }
+      // Generate random challenges from all available items
+      final allItemIds = <String>[
+        ...vocab.map((v) => '${v.category}_${v.orderIndex}'),
+        ...phrases.map((p) => '${p.category}_${p.orderIndex}'),
+        ...fidel.expand((f) => f.variations.map((v) => '${f.base}_${v.sound}')),
+      ];
 
-    // Limit items if specified
-    final itemsToReview = maxItems != null && dueItemIds.length > maxItems
-        ? dueItemIds.take(maxItems).toList()
-        : dueItemIds;
+      // Shuffle and take maxItems
+      final shuffled = List<String>.from(allItemIds)..shuffle();
+      itemsToReview = shuffled.take(maxItems).toList();
+    } else {
+      // Limit items if specified
+      itemsToReview = maxItems != null && dueItemIds.length > maxItems
+          ? dueItemIds.take(maxItems).toList()
+          : dueItemIds;
+    }
 
     // Generate challenges from due items
     final challenges = _challengeGenerator.generateFloorChallenges(
@@ -121,7 +135,18 @@ final dailyPracticeProvider =
       DailyPracticeNotifier.new,
     );
 
-// Helper provider to get due items count
+// Helper provider to get due items count - watches async review state directly
 final dueItemsCountProvider = Provider<int>((ref) {
-  return ref.watch(dailyPracticeProvider.notifier).getDueItemsCount();
+  final reviewStatesAsync = ref.watch(reviewStateProvider);
+
+  return reviewStatesAsync.when(
+    data: (reviewStates) {
+      final dueReviews = SM2Calculator.getItemsDueForReview(
+        reviewStates.values.toList(),
+      );
+      return dueReviews.length;
+    },
+    loading: () => 0,
+    error: (error, stackTrace) => 0,
+  );
 });

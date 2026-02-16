@@ -5,7 +5,6 @@ import '../../application/providers/daily_practice_provider.dart';
 import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
 import 'daily_practice_view.dart';
-import 'tower_view.dart';
 
 class DailyPracticeResultView extends ConsumerStatefulWidget {
   const DailyPracticeResultView({super.key});
@@ -216,12 +215,7 @@ class _DailyPracticeResultViewState
                         onPressed: () {
                           HapticService.medium();
                           ref.read(dailyPracticeProvider.notifier).endSession();
-                          Navigator.of(context).pushAndRemoveUntil(
-                            MaterialPageRoute(
-                              builder: (_) => const TowerView(),
-                            ),
-                            (route) => false,
-                          );
+                          Navigator.of(context).pop();
                         },
                         child: const Text('RETURN TO TOWER'),
                       ),

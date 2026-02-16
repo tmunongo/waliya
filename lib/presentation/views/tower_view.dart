@@ -115,7 +115,7 @@ class _TowerViewState extends ConsumerState<TowerView>
                               size: 28,
                               color: AppTheme.ethiopianYellow,
                             ),
-                            // Badge for unlock percentage
+                            // Badge for unlocked achievements count
                             Positioned(
                               right: 0,
                               top: 0,
@@ -130,7 +130,7 @@ class _TowerViewState extends ConsumerState<TowerView>
                                   minHeight: 16,
                                 ),
                                 child: Text(
-                                  '${(achievementNotifier.getUnlockPercentage() * 100).toInt()}',
+                                  '${achievementNotifier.getUnlockedAchievements().length}',
                                   style: const TextStyle(
                                     fontSize: 9,
                                     fontWeight: FontWeight.bold,

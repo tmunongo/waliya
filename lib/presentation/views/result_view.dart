@@ -7,7 +7,6 @@ import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/achievement_unlock_dialog.dart';
 import 'floor_view.dart';
-import 'tower_view.dart';
 
 class ResultView extends ConsumerStatefulWidget {
   final bool success;
@@ -238,10 +237,7 @@ class _ResultViewState extends ConsumerState<ResultView>
                         onPressed: () {
                           HapticService.light();
                           ref.read(floorRunProvider.notifier).resetFloor();
-                          Navigator.of(context).pushAndRemoveUntil(
-                            _createRoute(const TowerView()),
-                            (route) => false,
-                          );
+                          Navigator.of(context).pop();
                         },
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppTheme.primary,
