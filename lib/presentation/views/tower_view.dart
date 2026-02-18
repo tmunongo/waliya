@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../application/providers/providers.dart';
 import '../../domain/services/greeting_service.dart';
 import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/tower_widget.dart';
-import 'achievements_view.dart'; // Added
-import 'fidel_tower_view.dart';
-import 'floor_view.dart';
 
 class TowerView extends ConsumerStatefulWidget {
   const TowerView({super.key});
@@ -144,37 +142,7 @@ class _TowerViewState extends ConsumerState<TowerView>
                         ),
                         onPressed: () {
                           HapticService.light();
-                          Navigator.of(context).push(
-                            PageRouteBuilder(
-                              pageBuilder:
-                                  (context, animation, secondaryAnimation) =>
-                                      const AchievementsView(),
-                              transitionsBuilder:
-                                  (
-                                    context,
-                                    animation,
-                                    secondaryAnimation,
-                                    child,
-                                  ) {
-                                    const begin = Offset(1.0, 0.0);
-                                    const end = Offset.zero;
-                                    const curve = Curves.easeInOutCubic;
-
-                                    var tween = Tween(
-                                      begin: begin,
-                                      end: end,
-                                    ).chain(CurveTween(curve: curve));
-
-                                    return SlideTransition(
-                                      position: animation.drive(tween),
-                                      child: child,
-                                    );
-                                  },
-                              transitionDuration: const Duration(
-                                milliseconds: 400,
-                              ),
-                            ),
-                          );
+                          context.go('/tower/achievements');
                         },
                       ),
                     ],
@@ -199,37 +167,7 @@ class _TowerViewState extends ConsumerState<TowerView>
                             .startFloor(progression.currentFloor);
 
                         if (context.mounted) {
-                          Navigator.of(context).push(
-                            PageRouteBuilder(
-                              pageBuilder:
-                                  (context, animation, secondaryAnimation) =>
-                                      const FloorView(),
-                              transitionsBuilder:
-                                  (
-                                    context,
-                                    animation,
-                                    secondaryAnimation,
-                                    child,
-                                  ) {
-                                    const begin = Offset(1.0, 0.0);
-                                    const end = Offset.zero;
-                                    const curve = Curves.easeInOutCubic;
-
-                                    var tween = Tween(
-                                      begin: begin,
-                                      end: end,
-                                    ).chain(CurveTween(curve: curve));
-
-                                    return SlideTransition(
-                                      position: animation.drive(tween),
-                                      child: child,
-                                    );
-                                  },
-                              transitionDuration: const Duration(
-                                milliseconds: 500,
-                              ),
-                            ),
-                          );
+                          context.push('/floor');
                         }
                       },
                     ),
@@ -285,40 +223,7 @@ class _TowerViewState extends ConsumerState<TowerView>
                                   .startFloor(progression.currentFloor);
 
                               if (context.mounted) {
-                                Navigator.of(context).push(
-                                  PageRouteBuilder(
-                                    pageBuilder:
-                                        (
-                                          context,
-                                          animation,
-                                          secondaryAnimation,
-                                        ) => const FloorView(),
-                                    transitionsBuilder:
-                                        (
-                                          context,
-                                          animation,
-                                          secondaryAnimation,
-                                          child,
-                                        ) {
-                                          const begin = Offset(1.0, 0.0);
-                                          const end = Offset.zero;
-                                          const curve = Curves.easeInOutCubic;
-
-                                          var tween = Tween(
-                                            begin: begin,
-                                            end: end,
-                                          ).chain(CurveTween(curve: curve));
-
-                                          return SlideTransition(
-                                            position: animation.drive(tween),
-                                            child: child,
-                                          );
-                                        },
-                                    transitionDuration: const Duration(
-                                      milliseconds: 500,
-                                    ),
-                                  ),
-                                );
+                                context.push('/floor');
                               }
                             },
                             child: Text(
@@ -335,41 +240,7 @@ class _TowerViewState extends ConsumerState<TowerView>
                           child: OutlinedButton(
                             onPressed: () {
                               HapticService.light();
-
-                              Navigator.of(context).push(
-                                PageRouteBuilder(
-                                  pageBuilder:
-                                      (
-                                        context,
-                                        animation,
-                                        secondaryAnimation,
-                                      ) => FidelTowerView(),
-                                  transitionsBuilder:
-                                      (
-                                        context,
-                                        animation,
-                                        secondaryAnimation,
-                                        child,
-                                      ) {
-                                        const begin = Offset(1.0, 0.0);
-                                        const end = Offset.zero;
-                                        const curve = Curves.easeInOutCubic;
-
-                                        var tween = Tween(
-                                          begin: begin,
-                                          end: end,
-                                        ).chain(CurveTween(curve: curve));
-
-                                        return SlideTransition(
-                                          position: animation.drive(tween),
-                                          child: child,
-                                        );
-                                      },
-                                  transitionDuration: const Duration(
-                                    milliseconds: 500,
-                                  ),
-                                ),
-                              );
+                              context.go('/tower/fidel');
                             },
                             style: OutlinedButton.styleFrom(
                               foregroundColor: AppTheme.primary,

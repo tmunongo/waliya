@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../application/providers/fidel_practice_provider.dart';
 import '../../domain/services/haptic_service.dart';
@@ -7,7 +8,6 @@ import '../theme/app_theme.dart';
 import '../widgets/challenge_card.dart';
 import '../widgets/choice_button.dart';
 import 'fidel_practice_result_view.dart';
-import 'fidel_tower_view.dart';
 
 class FidelPracticeView extends ConsumerStatefulWidget {
   const FidelPracticeView({super.key});
@@ -168,7 +168,7 @@ class _FidelPracticeViewState extends ConsumerState<FidelPracticeView>
                     ),
                   ),
                 );
-              }).toList(),
+              }),
 
               const SizedBox(height: 24),
             ],
@@ -257,9 +257,11 @@ class _FidelPracticeViewState extends ConsumerState<FidelPracticeView>
               HapticService.light();
               ref.read(fidelPracticeProvider.notifier).endSession();
               Navigator.of(context).pop(); // Close dialog
-              Navigator.of(context).pushReplacement(
-                MaterialPageRoute(builder: (_) => const FidelTowerView()),
-              );
+              if (context.canPop()) {
+                context.pop(); // Go back to shell
+              } else {
+                context.go('/tower/fidel'); // Fallback
+              }
             },
             child: Text(
               'EXIT',

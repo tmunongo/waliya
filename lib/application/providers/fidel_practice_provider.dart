@@ -122,6 +122,7 @@ class FidelPracticeNotifier extends Notifier<FidelPracticeState?> {
     );
 
     await dbSource.saveFidelProgress(progress);
+    ref.invalidate(allFidelProgressProvider);
   }
 
   // End session

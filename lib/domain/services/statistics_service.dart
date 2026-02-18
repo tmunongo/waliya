@@ -1,4 +1,5 @@
 import '../../data/models/achievement_model.dart';
+import '../../data/models/fidel_progress_model.dart';
 import '../../data/models/review_state_model.dart';
 import '../entities/progression_state.dart';
 import '../entities/statistics.dart';
@@ -9,6 +10,7 @@ class StatisticsService {
     required ProgressionState progression,
     required Map<String, AchievementModel> achievements,
     required Map<String, ReviewStateModel> reviewStates,
+    required Map<String, FidelProgressModel> fidelProgress,
   }) {
     // Calculate category stats
     final categoryStats = _calculateCategoryStats(progression);
@@ -35,6 +37,15 @@ class StatisticsService {
           2, // Estimate 2 min per challenge
     );
 
+    // Calculate fidel stats
+    int fidelMastered = 0;
+    int fidelPracticed = 0;
+
+    for (final progress in fidelProgress.values) {
+      if (progress.masteryLevel > 0.7) fidelMastered++;
+      if (progress.practiceCount > 0) fidelPracticed++;
+    }
+
     return AppStatistics(
       totalChallenges: progression.totalChallengesCompleted,
       totalCorrect: progression.totalCorrectAnswers,
@@ -54,6 +65,9 @@ class StatisticsService {
       itemsDueTomorrow: reviewSchedule['tomorrow'] ?? 0,
       itemsDueThisWeek: reviewSchedule['week'] ?? 0,
       rarityUnlocked: rarityUnlocked,
+      fidelMastered: fidelMastered,
+      fidelPracticed: fidelPracticed,
+      totalFidel: 34, // Base fidel count
     );
   }
 

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
 import '../../application/providers/fidel_practice_provider.dart';
 import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
-import 'fidel_tower_view.dart';
-import 'fidel_practice_view.dart';
 
 class FidelPracticeResultView extends ConsumerStatefulWidget {
   const FidelPracticeResultView({super.key});
@@ -222,11 +222,7 @@ class _FidelPracticeResultViewState
                               .startPractice(fidelBase);
 
                           if (context.mounted) {
-                            Navigator.of(context).pushReplacement(
-                              MaterialPageRoute(
-                                builder: (_) => const FidelPracticeView(),
-                              ),
-                            );
+                            context.pushReplacement('/fidel_practice');
                           }
                         },
                         child: Text(
@@ -241,12 +237,7 @@ class _FidelPracticeResultViewState
                         onPressed: () {
                           HapticService.light();
                           ref.read(fidelPracticeProvider.notifier).endSession();
-                          Navigator.of(context).pushAndRemoveUntil(
-                            MaterialPageRoute(
-                              builder: (_) => const FidelTowerView(),
-                            ),
-                            (route) => false,
-                          );
+                          context.go('/tower/fidel');
                         },
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppTheme.primary,

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../application/providers/user_preferences_provider.dart';
 import '../../../domain/services/haptic_service.dart';
 import '../../theme/app_theme.dart';
-import 'onboarding_view.dart';
 
 class WelcomeNameView extends ConsumerStatefulWidget {
   const WelcomeNameView({super.key});
@@ -181,27 +181,6 @@ class _WelcomeNameViewState extends ConsumerState<WelcomeNameView>
   }
 
   void _navigateToOnboarding() {
-    Navigator.of(context).pushReplacement(
-      PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) =>
-            const OnboardingView(),
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          const begin = Offset(1.0, 0.0);
-          const end = Offset.zero;
-          const curve = Curves.easeInOutCubic;
-
-          var tween = Tween(
-            begin: begin,
-            end: end,
-          ).chain(CurveTween(curve: curve));
-
-          return SlideTransition(
-            position: animation.drive(tween),
-            child: child,
-          );
-        },
-        transitionDuration: const Duration(milliseconds: 500),
-      ),
-    );
+    context.go('/onboarding');
   }
 }

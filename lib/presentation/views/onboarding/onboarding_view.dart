@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../application/providers/user_preferences_provider.dart';
 import '../../../domain/services/haptic_service.dart';
 import '../../theme/app_theme.dart';
-import '../main_shell.dart';
 import 'onboarding_page_model.dart';
 
 class OnboardingView extends ConsumerStatefulWidget {
@@ -153,36 +153,7 @@ class _OnboardingViewState extends ConsumerState<OnboardingView>
     await ref.read(userPreferencesProvider.notifier).completeOnboarding();
 
     if (mounted) {
-      Navigator.of(context).pushReplacement(
-        PageRouteBuilder(
-          pageBuilder: (context, animation, secondaryAnimation) =>
-              const MainShell(),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            const begin = Offset(1.0, 0.0);
-            const end = Offset.zero;
-            const curve = Curves.easeInOutCubic;
-
-            var tween = Tween(
-              begin: begin,
-              end: end,
-            ).chain(CurveTween(curve: curve));
-
-            var fadeAnimation = Tween<double>(
-              begin: 0.0,
-              end: 1.0,
-            ).animate(CurvedAnimation(parent: animation, curve: Curves.easeIn));
-
-            return FadeTransition(
-              opacity: fadeAnimation,
-              child: SlideTransition(
-                position: animation.drive(tween),
-                child: child,
-              ),
-            );
-          },
-          transitionDuration: const Duration(milliseconds: 600),
-        ),
-      );
+      context.go('/tower');
     }
   }
 }

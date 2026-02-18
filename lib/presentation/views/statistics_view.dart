@@ -160,6 +160,18 @@ class _StatisticsViewState extends ConsumerState<StatisticsView>
 
                       const SizedBox(height: 32),
 
+                      // Fidel Mastery
+                      _SectionTitle(title: 'FIDEL MASTERY'),
+                      const SizedBox(height: 16),
+
+                      _FidelProgressCard(
+                        mastered: stats.fidelMastered,
+                        practiced: stats.fidelPracticed,
+                        total: stats.totalFidel,
+                      ),
+
+                      const SizedBox(height: 32),
+
                       // Review schedule
                       _SectionTitle(title: 'REVIEW SCHEDULE'),
                       const SizedBox(height: 16),
@@ -689,6 +701,134 @@ class _RecordCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _FidelProgressCard extends StatelessWidget {
+  final int mastered;
+  final int practiced;
+  final int total;
+
+  const _FidelProgressCard({
+    required this.mastered,
+    required this.practiced,
+    required this.total,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final progress = total > 0 ? mastered / total : 0.0;
+    final percentage = (progress * 100).toInt();
+
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: AppTheme.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppTheme.secondary.withValues(alpha: 0.3)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  const Icon(
+                    Icons.grid_view,
+                    size: 20,
+                    color: AppTheme.primary,
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    'PROGRESS',
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                ],
+              ),
+              Text(
+                '$percentage%',
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: AppTheme.accent,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: progress,
+              backgroundColor: AppTheme.background,
+              valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.success),
+              minHeight: 12,
+            ),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              _StatBadge(
+                label: 'Mastered',
+                value: '$mastered / $total',
+                color: AppTheme.success,
+              ),
+              const SizedBox(width: 16),
+              _StatBadge(
+                label: 'Practiced',
+                value: '$practiced',
+                color: AppTheme.accent,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StatBadge extends StatelessWidget {
+  final String label;
+  final String value;
+  final Color color;
+
+  const _StatBadge({
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label.toUpperCase(),
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+            color: AppTheme.secondary,
+            fontSize: 10,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: 0.2),
+            borderRadius: BorderRadius.circular(4),
+            border: Border.all(color: color.withValues(alpha: 0.5), width: 0.5),
+          ),
+          child: Text(
+            value,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: color,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -1,45 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
-import 'daily_practice_view.dart';
-import 'settings_view.dart';
-import 'statistics_view.dart';
-import 'tower_view.dart';
 
-class MainShell extends StatefulWidget {
-  const MainShell({super.key});
+class MainShell extends StatelessWidget {
+  final StatefulNavigationShell navigationShell;
 
-  @override
-  State<MainShell> createState() => _MainShellState();
-}
-
-class _MainShellState extends State<MainShell> {
-  int _currentIndex = 0;
-
-  final List<Widget> _pages = const [
-    TowerView(),
-    DailyPracticeView(),
-    StatisticsView(),
-    SettingsView(),
-  ];
+  const MainShell({super.key, required this.navigationShell});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(index: _currentIndex, children: _pages),
+      body: navigationShell,
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
           border: Border(top: BorderSide(color: AppTheme.surface, width: 1)),
         ),
         child: BottomNavigationBar(
-          currentIndex: _currentIndex,
-          onTap: (index) {
-            HapticService.light();
-            setState(() {
-              _currentIndex = index;
-            });
-          },
+          currentIndex: navigationShell.currentIndex,
+          onTap: (index) => _onTap(context, index),
           items: const [
             BottomNavigationBarItem(
               icon: Icon(Icons.castle_outlined),
@@ -64,6 +44,18 @@ class _MainShellState extends State<MainShell> {
           ],
         ),
       ),
+    );
+  }
+
+  void _onTap(BuildContext context, int index) {
+    HapticService.light();
+    navigationShell.goBranch(
+      index,
+      // A common pattern when using bottom navigation bars is to support
+      // navigating to the initial location when tapping the item that is
+      // already active. This example demonstrates how to support this behavior,
+      // using the initialLocation parameter of goBranch.
+      initialLocation: index == navigationShell.currentIndex,
     );
   }
 }

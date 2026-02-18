@@ -33,7 +33,11 @@ mixin _$AppStatistics {
   int get itemsDueToday => throw _privateConstructorUsedError;
   int get itemsDueTomorrow => throw _privateConstructorUsedError;
   int get itemsDueThisWeek => throw _privateConstructorUsedError;
-  Map<String, int> get rarityUnlocked => throw _privateConstructorUsedError;
+  Map<String, int> get rarityUnlocked =>
+      throw _privateConstructorUsedError; // Achievement rarity counts
+  int get fidelMastered => throw _privateConstructorUsedError;
+  int get fidelPracticed => throw _privateConstructorUsedError;
+  int get totalFidel => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $AppStatisticsCopyWith<AppStatistics> get copyWith =>
@@ -62,7 +66,10 @@ abstract class $AppStatisticsCopyWith<$Res> {
       int itemsDueToday,
       int itemsDueTomorrow,
       int itemsDueThisWeek,
-      Map<String, int> rarityUnlocked});
+      Map<String, int> rarityUnlocked,
+      int fidelMastered,
+      int fidelPracticed,
+      int totalFidel});
 }
 
 /// @nodoc
@@ -94,6 +101,9 @@ class _$AppStatisticsCopyWithImpl<$Res, $Val extends AppStatistics>
     Object? itemsDueTomorrow = null,
     Object? itemsDueThisWeek = null,
     Object? rarityUnlocked = null,
+    Object? fidelMastered = null,
+    Object? fidelPracticed = null,
+    Object? totalFidel = null,
   }) {
     return _then(_value.copyWith(
       totalChallenges: null == totalChallenges
@@ -160,6 +170,18 @@ class _$AppStatisticsCopyWithImpl<$Res, $Val extends AppStatistics>
           ? _value.rarityUnlocked
           : rarityUnlocked // ignore: cast_nullable_to_non_nullable
               as Map<String, int>,
+      fidelMastered: null == fidelMastered
+          ? _value.fidelMastered
+          : fidelMastered // ignore: cast_nullable_to_non_nullable
+              as int,
+      fidelPracticed: null == fidelPracticed
+          ? _value.fidelPracticed
+          : fidelPracticed // ignore: cast_nullable_to_non_nullable
+              as int,
+      totalFidel: null == totalFidel
+          ? _value.totalFidel
+          : totalFidel // ignore: cast_nullable_to_non_nullable
+              as int,
     ) as $Val);
   }
 }
@@ -188,7 +210,10 @@ abstract class _$$AppStatisticsImplCopyWith<$Res>
       int itemsDueToday,
       int itemsDueTomorrow,
       int itemsDueThisWeek,
-      Map<String, int> rarityUnlocked});
+      Map<String, int> rarityUnlocked,
+      int fidelMastered,
+      int fidelPracticed,
+      int totalFidel});
 }
 
 /// @nodoc
@@ -218,6 +243,9 @@ class __$$AppStatisticsImplCopyWithImpl<$Res>
     Object? itemsDueTomorrow = null,
     Object? itemsDueThisWeek = null,
     Object? rarityUnlocked = null,
+    Object? fidelMastered = null,
+    Object? fidelPracticed = null,
+    Object? totalFidel = null,
   }) {
     return _then(_$AppStatisticsImpl(
       totalChallenges: null == totalChallenges
@@ -284,6 +312,18 @@ class __$$AppStatisticsImplCopyWithImpl<$Res>
           ? _value._rarityUnlocked
           : rarityUnlocked // ignore: cast_nullable_to_non_nullable
               as Map<String, int>,
+      fidelMastered: null == fidelMastered
+          ? _value.fidelMastered
+          : fidelMastered // ignore: cast_nullable_to_non_nullable
+              as int,
+      fidelPracticed: null == fidelPracticed
+          ? _value.fidelPracticed
+          : fidelPracticed // ignore: cast_nullable_to_non_nullable
+              as int,
+      totalFidel: null == totalFidel
+          ? _value.totalFidel
+          : totalFidel // ignore: cast_nullable_to_non_nullable
+              as int,
     ));
   }
 }
@@ -307,7 +347,10 @@ class _$AppStatisticsImpl implements _AppStatistics {
       required this.itemsDueToday,
       required this.itemsDueTomorrow,
       required this.itemsDueThisWeek,
-      required final Map<String, int> rarityUnlocked})
+      required final Map<String, int> rarityUnlocked,
+      this.fidelMastered = 0,
+      this.fidelPracticed = 0,
+      this.totalFidel = 0})
       : _categoryStats = categoryStats,
         _dailyActivity = dailyActivity,
         _accuracyTrend = accuracyTrend,
@@ -371,9 +414,20 @@ class _$AppStatisticsImpl implements _AppStatistics {
     return EqualUnmodifiableMapView(_rarityUnlocked);
   }
 
+// Achievement rarity counts
+  @override
+  @JsonKey()
+  final int fidelMastered;
+  @override
+  @JsonKey()
+  final int fidelPracticed;
+  @override
+  @JsonKey()
+  final int totalFidel;
+
   @override
   String toString() {
-    return 'AppStatistics(totalChallenges: $totalChallenges, totalCorrect: $totalCorrect, totalIncorrect: $totalIncorrect, overallAccuracy: $overallAccuracy, totalFloors: $totalFloors, perfectFloors: $perfectFloors, currentStreak: $currentStreak, longestStreak: $longestStreak, totalTimePlayed: $totalTimePlayed, categoryStats: $categoryStats, dailyActivity: $dailyActivity, accuracyTrend: $accuracyTrend, itemsDueToday: $itemsDueToday, itemsDueTomorrow: $itemsDueTomorrow, itemsDueThisWeek: $itemsDueThisWeek, rarityUnlocked: $rarityUnlocked)';
+    return 'AppStatistics(totalChallenges: $totalChallenges, totalCorrect: $totalCorrect, totalIncorrect: $totalIncorrect, overallAccuracy: $overallAccuracy, totalFloors: $totalFloors, perfectFloors: $perfectFloors, currentStreak: $currentStreak, longestStreak: $longestStreak, totalTimePlayed: $totalTimePlayed, categoryStats: $categoryStats, dailyActivity: $dailyActivity, accuracyTrend: $accuracyTrend, itemsDueToday: $itemsDueToday, itemsDueTomorrow: $itemsDueTomorrow, itemsDueThisWeek: $itemsDueThisWeek, rarityUnlocked: $rarityUnlocked, fidelMastered: $fidelMastered, fidelPracticed: $fidelPracticed, totalFidel: $totalFidel)';
   }
 
   @override
@@ -412,28 +466,38 @@ class _$AppStatisticsImpl implements _AppStatistics {
             (identical(other.itemsDueThisWeek, itemsDueThisWeek) ||
                 other.itemsDueThisWeek == itemsDueThisWeek) &&
             const DeepCollectionEquality()
-                .equals(other._rarityUnlocked, _rarityUnlocked));
+                .equals(other._rarityUnlocked, _rarityUnlocked) &&
+            (identical(other.fidelMastered, fidelMastered) ||
+                other.fidelMastered == fidelMastered) &&
+            (identical(other.fidelPracticed, fidelPracticed) ||
+                other.fidelPracticed == fidelPracticed) &&
+            (identical(other.totalFidel, totalFidel) ||
+                other.totalFidel == totalFidel));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      totalChallenges,
-      totalCorrect,
-      totalIncorrect,
-      overallAccuracy,
-      totalFloors,
-      perfectFloors,
-      currentStreak,
-      longestStreak,
-      totalTimePlayed,
-      const DeepCollectionEquality().hash(_categoryStats),
-      const DeepCollectionEquality().hash(_dailyActivity),
-      const DeepCollectionEquality().hash(_accuracyTrend),
-      itemsDueToday,
-      itemsDueTomorrow,
-      itemsDueThisWeek,
-      const DeepCollectionEquality().hash(_rarityUnlocked));
+  int get hashCode => Object.hashAll([
+        runtimeType,
+        totalChallenges,
+        totalCorrect,
+        totalIncorrect,
+        overallAccuracy,
+        totalFloors,
+        perfectFloors,
+        currentStreak,
+        longestStreak,
+        totalTimePlayed,
+        const DeepCollectionEquality().hash(_categoryStats),
+        const DeepCollectionEquality().hash(_dailyActivity),
+        const DeepCollectionEquality().hash(_accuracyTrend),
+        itemsDueToday,
+        itemsDueTomorrow,
+        itemsDueThisWeek,
+        const DeepCollectionEquality().hash(_rarityUnlocked),
+        fidelMastered,
+        fidelPracticed,
+        totalFidel
+      ]);
 
   @JsonKey(ignore: true)
   @override
@@ -459,7 +523,10 @@ abstract class _AppStatistics implements AppStatistics {
       required final int itemsDueToday,
       required final int itemsDueTomorrow,
       required final int itemsDueThisWeek,
-      required final Map<String, int> rarityUnlocked}) = _$AppStatisticsImpl;
+      required final Map<String, int> rarityUnlocked,
+      final int fidelMastered,
+      final int fidelPracticed,
+      final int totalFidel}) = _$AppStatisticsImpl;
 
   @override
   int get totalChallenges;
@@ -493,6 +560,12 @@ abstract class _AppStatistics implements AppStatistics {
   int get itemsDueThisWeek;
   @override
   Map<String, int> get rarityUnlocked;
+  @override // Achievement rarity counts
+  int get fidelMastered;
+  @override
+  int get fidelPracticed;
+  @override
+  int get totalFidel;
   @override
   @JsonKey(ignore: true)
   _$$AppStatisticsImplCopyWith<_$AppStatisticsImpl> get copyWith =>

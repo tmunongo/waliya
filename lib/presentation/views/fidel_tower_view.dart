@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../application/providers/data_providers.dart';
 import '../../application/providers/fidel_practice_provider.dart';
 import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
-import 'fidel_practice_view.dart';
 
 class FidelTowerView extends ConsumerStatefulWidget {
   const FidelTowerView({super.key});
@@ -73,7 +73,7 @@ class _FidelTowerViewState extends ConsumerState<FidelTowerView>
                             icon: const Icon(Icons.arrow_back),
                             onPressed: () {
                               HapticService.light();
-                              Navigator.of(context).pop();
+                              context.go('/tower');
                             },
                           ),
                           const SizedBox(width: 8),
@@ -146,28 +146,7 @@ class _FidelTowerViewState extends ConsumerState<FidelTowerView>
     await ref.read(fidelPracticeProvider.notifier).startPractice(fidelBase);
 
     if (mounted) {
-      Navigator.of(context).push(
-        PageRouteBuilder(
-          pageBuilder: (context, animation, secondaryAnimation) =>
-              const FidelPracticeView(),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            const begin = Offset(1.0, 0.0);
-            const end = Offset.zero;
-            const curve = Curves.easeInOutCubic;
-
-            var tween = Tween(
-              begin: begin,
-              end: end,
-            ).chain(CurveTween(curve: curve));
-
-            return SlideTransition(
-              position: animation.drive(tween),
-              child: child,
-            );
-          },
-          transitionDuration: const Duration(milliseconds: 500),
-        ),
-      );
+      context.push('/fidel_practice');
     }
   }
 }
