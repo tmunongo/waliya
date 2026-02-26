@@ -3,11 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../application/providers/fidel_practice_provider.dart';
+import '../../domain/entities/fidel_practice_state.dart';
 import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
 
 class FidelPracticeResultView extends ConsumerStatefulWidget {
-  const FidelPracticeResultView({super.key});
+  final FidelPracticeState resultState;
+
+  const FidelPracticeResultView({super.key, required this.resultState});
 
   @override
   ConsumerState<FidelPracticeResultView> createState() =>
@@ -89,11 +92,7 @@ class _FidelPracticeResultViewState
 
   @override
   Widget build(BuildContext context) {
-    final practiceState = ref.watch(fidelPracticeProvider);
-
-    if (practiceState == null) {
-      return const Scaffold(body: Center(child: Text('No data')));
-    }
+    final practiceState = widget.resultState;
 
     final correctCount = practiceState.correctCount;
     final totalCount = practiceState.challenges.length;
@@ -237,7 +236,11 @@ class _FidelPracticeResultViewState
                         onPressed: () {
                           HapticService.light();
                           ref.read(fidelPracticeProvider.notifier).endSession();
-                          context.go('/tower/fidel');
+                          if (context.canPop()) {
+                            context.pop();
+                          } else {
+                            context.go('/tower/fidel');
+                          }
                         },
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppTheme.primary,

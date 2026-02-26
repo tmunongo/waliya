@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../application/providers/achievement_provider.dart'; // Added
 import '../../application/providers/progression_provider.dart';
@@ -7,7 +8,6 @@ import '../../application/providers/review_state_provider.dart';
 import '../../application/providers/user_preferences_provider.dart';
 import '../../domain/services/haptic_service.dart';
 import '../theme/app_theme.dart';
-import 'onboarding/welcome_name_view.dart';
 
 class SettingsView extends ConsumerStatefulWidget {
   const SettingsView({super.key});
@@ -73,6 +73,7 @@ class _SettingsViewState extends ConsumerState<SettingsView>
               padding: const EdgeInsets.all(24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   // Header
                   Row(
@@ -81,7 +82,7 @@ class _SettingsViewState extends ConsumerState<SettingsView>
                         icon: const Icon(Icons.arrow_back),
                         onPressed: () {
                           HapticService.light();
-                          Navigator.of(context).pop();
+                          context.go('/tower');
                         },
                       ),
                       const SizedBox(width: 8),
@@ -232,16 +233,7 @@ class _SettingsViewState extends ConsumerState<SettingsView>
                         await notifier.clear();
 
                         if (context.mounted) {
-                          // Pop settings view
-                          Navigator.of(context).pop();
-
-                          // Navigate to the root and replace with onboarding
-                          Navigator.of(context).pushAndRemoveUntil(
-                            MaterialPageRoute(
-                              builder: (context) => const WelcomeNameView(),
-                            ),
-                            (route) => false,
-                          );
+                          context.go('/welcome');
                         }
                       },
                       style: OutlinedButton.styleFrom(
@@ -331,7 +323,7 @@ class _SettingsViewState extends ConsumerState<SettingsView>
 
               if (context.mounted) {
                 Navigator.of(context).pop(); // Close dialog
-                Navigator.of(context).pop(); // Return to tower
+                context.go('/tower');
 
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(

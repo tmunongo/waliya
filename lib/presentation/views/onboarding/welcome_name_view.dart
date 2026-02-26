@@ -60,7 +60,7 @@ class _WelcomeNameViewState extends ConsumerState<WelcomeNameView>
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(32),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   const SizedBox(
                     height: 60,
@@ -134,7 +134,7 @@ class _WelcomeNameViewState extends ConsumerState<WelcomeNameView>
                     textAlign: TextAlign.center,
                   ),
 
-                  const Spacer(),
+                  const SizedBox(height: 48),
 
                   // Continue button
                   SizedBox(

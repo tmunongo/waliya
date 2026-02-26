@@ -200,10 +200,13 @@ class _FidelPracticeViewState extends ConsumerState<FidelPracticeView>
   }
 
   void _navigateToResult() {
+    final state = ref.read(fidelPracticeProvider);
+    if (state == null) return;
+
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
         pageBuilder: (context, animation, secondaryAnimation) =>
-            const FidelPracticeResultView(),
+            FidelPracticeResultView(resultState: state),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           const begin = Offset(0.0, 1.0);
           const end = Offset.zero;

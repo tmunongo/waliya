@@ -30,6 +30,14 @@ class FidelChallengeGenerator {
     }
 
     challenges.shuffle(_random);
+
+    // DEBUG: Print first challenge to verify randomness
+    if (challenges.isNotEmpty) {
+      print(
+        'DEBUG: Generated ${challenges.length} challenges. First: ${challenges.first.displayText} (${challenges.first.type})',
+      );
+    }
+
     return challenges;
   }
 

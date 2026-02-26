@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/entities/floor_run_state.dart';
 import '../../domain/services/achievement_service.dart';
-import '../../domain/services/challenge_generator_service.dart';
+import '../../domain/services/challenge_generator.dart';
 import '../../domain/services/sm2_calculator.dart';
 import 'achievement_provider.dart';
 import 'data_providers.dart';
@@ -10,13 +10,13 @@ import 'progression_provider.dart';
 import 'review_state_provider.dart';
 
 class FloorRunNotifier extends Notifier<FloorRunState?> {
-  late final ChallengeGeneratorService _generator;
+  late final ChallengeGenerator _generator;
   late final ReviewStateNotifier _reviewStateNotifier;
   late final ProgressionNotifier _progressionNotifier;
 
   @override
   FloorRunState? build() {
-    _generator = ref.watch(challengeGeneratorServiceProvider);
+    _generator = ref.watch(challengeGeneratorProvider);
     _reviewStateNotifier = ref.watch(reviewStateProvider.notifier);
     _progressionNotifier = ref.watch(progressionProvider.notifier);
     return null;
@@ -24,13 +24,28 @@ class FloorRunNotifier extends Notifier<FloorRunState?> {
 
   // Initialize a new floor run
   Future<void> startFloor(int floorNumber) async {
+    // Load language data
+    final vocab = await ref.read(vocabDataProvider.future);
+    final phrases = await ref.read(phrasesDataProvider.future);
+    final fidel = await ref.read(fidelDataProvider.future);
+
     // Generate challenges for this floor
     // Floor size increases with level
     final challengeCount = 5 + (floorNumber ~/ 5);
-    final challenges = await _generator.generateChallenges(
-      floorNumber,
-      challengeCount,
+
+    final challenges = _generator.generateFloorChallenges(
+      vocab: vocab,
+      phrases: phrases,
+      fidel: fidel,
+      challengeCount: challengeCount,
+      maxDifficulty:
+          (floorNumber ~/ 3) + 1, // Increase difficulty every 3 floors
     );
+
+    // Initialize review states for new items
+    for (final challenge in challenges) {
+      _reviewStateNotifier.initializeItem(challenge.itemId);
+    }
 
     state = FloorRunState(
       floorNumber: floorNumber,

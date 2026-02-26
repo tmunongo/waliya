@@ -9,7 +9,6 @@ import '../../data/repositories/language_data_repository.dart';
 import '../../data/repositories/progression_repository.dart';
 import '../../data/repositories/review_state_repository.dart';
 import '../../domain/services/challenge_generator.dart';
-import '../../domain/services/challenge_generator_service.dart';
 
 // === Data Sources ===
 
@@ -66,10 +65,4 @@ final allLanguageItemsProvider = FutureProvider<List<dynamic>>((ref) async {
 
 final challengeGeneratorProvider = Provider<ChallengeGenerator>((ref) {
   return ChallengeGenerator();
-});
-
-final challengeGeneratorServiceProvider = Provider<ChallengeGeneratorService>((
-  ref,
-) {
-  return ChallengeGeneratorService();
 });

@@ -1,16 +1,33 @@
-import 'dart:ui' as ui;
 import 'dart:io';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('Generate Improved Icons and Splash', () async {
+  test('Generate Minimal Amharic Icons and Splash', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+
+    // Load physical fonts from Windows so we don't get the dummy test font squares (Ahem)
+    await _loadSystemFont('Ebrima', r'C:\Windows\Fonts\ebrimabd.ttf');
+    await _loadSystemFont('Segoe UI', r'C:\Windows\Fonts\segoeuib.ttf');
+
     // 1. Generate Main Icon
     await _generateIcon();
 
     // 2. Generate Splash Icon
     await _generateSplash();
   });
+}
+
+Future<void> _loadSystemFont(String family, String path) async {
+  final file = File(path);
+  if (!file.existsSync()) return;
+  final bytes = await file.readAsBytes();
+  final loader = FontLoader(family)
+    ..addFont(Future.value(bytes.buffer.asByteData()));
+  await loader.load();
 }
 
 Future<void> _generateIcon() async {
@@ -22,131 +39,44 @@ Future<void> _generateIcon() async {
   final bgPaint = Paint()..color = const Color(0xFF0A0A0A);
   canvas.drawRect(Rect.fromLTWH(0, 0, size, size), bgPaint);
 
-  // 2. Geometric Background Glow (Subtle radial)
+  // 2. Background Glow
   final center = Offset(size / 2, size / 2);
   final glowPaint = Paint()
     ..shader = ui.Gradient.radial(center, size * 0.6, [
-      const Color(0xFF00FFB3).withOpacity(0.15), // Mint glow
+      const Color(0xFF00FFB3).withValues(alpha: 0.15),
       Colors.transparent,
     ]);
   canvas.drawRect(Rect.fromLTWH(0, 0, size, size), glowPaint);
 
-  // Tower Definition
-  final accentStart = const Color(0xFF00FFB3); // Bright Mint
-  final accentEnd = const Color(0xFF00CFA0); // Slightly darker/richer Mint
+  // 3. Draw Elements (Fidel + English Word)
+  _drawIconContent(
+    canvas,
+    size,
+    const Color(0xFF00FFB3),
+    const Color(0xFFFFFFFF),
+  );
 
-  final centerX = size / 2;
-  // Shift slightly up to center visually with shadow
-  final baseY = size * 0.82;
-  final blockWidthBase = size * 0.55;
-  final blockHeight = size * 0.12;
-  final spacing = size * 0.025; // Slightly larger spacing
-
-  // Draw 5 blocks (bottom to top)
-  for (int i = 0; i < 5; i++) {
-    final y = baseY - (i * (blockHeight + spacing));
-    // Non-linear tapering for more elegance (parabolic)
-    final taperFactor = (i / 5.0);
-    final width = blockWidthBase * (1.0 - (taperFactor * 0.5));
-    final x = centerX - (width / 2);
-
-    final rect = Rect.fromLTWH(x, y, width, blockHeight);
-    final rrect = RRect.fromRectAndRadius(
-      rect,
-      const Radius.circular(16),
-    ); // Softer corners
-
-    // A. Drop Shadow
-    final shadowPaint = Paint()
-      ..color = Colors.black.withOpacity(0.5)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 15);
-    // Draw shadow slightly offset down
-    canvas.drawRRect(rrect.shift(const Offset(0, 8)), shadowPaint);
-
-    // B. Block Gradient Fill
-    final gradientPaint = Paint()
-      ..shader = ui.Gradient.linear(Offset(x, y), Offset(x, y + blockHeight), [
-        accentStart,
-        accentEnd,
-      ]);
-    canvas.drawRRect(rrect, gradientPaint);
-
-    // C. "Glassy" Highlight (Top half overlay)
-    final highlightPath = Path()..addRRect(rrect);
-    // Clip to top half roughly
-    canvas.save();
-    canvas.clipRect(Rect.fromLTWH(x, y, width, blockHeight * 0.4));
-    canvas.drawRRect(rrect, Paint()..color = Colors.white.withOpacity(0.15));
-    canvas.restore();
-
-    // D. Inner Stroke (Inset)
-    // We stroke nicely on top
-    final strokePaint = Paint()
-      ..color = Colors.white.withOpacity(0.9)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 6;
-    canvas.drawRRect(rrect.deflate(3), strokePaint);
-  }
-
-  // Save
+  // Save Main Icon
   await _saveImage(recorder, size, 'assets/icon/icon.png');
 
-  // Generate foreground (same drawing but no background)
-  await _generateForeground(size, accentStart, accentEnd);
+  // Generate foreground (same foreground content but transparent background)
+  await _generateForeground(
+    size,
+    const Color(0xFF00FFB3),
+    const Color(0xFFFFFFFF),
+  );
 }
 
 Future<void> _generateForeground(
   double size,
-  Color accentStart,
-  Color accentEnd,
+  Color accent,
+  Color textColor,
 ) async {
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);
 
-  // No Background or Glow for foreground layer usually, but let's transparent it
-
-  final centerX = size / 2;
-  final baseY = size * 0.82;
-  final blockWidthBase = size * 0.55;
-  final blockHeight = size * 0.12;
-  final spacing = size * 0.025;
-
-  for (int i = 0; i < 5; i++) {
-    final y = baseY - (i * (blockHeight + spacing));
-    final taperFactor = (i / 5.0);
-    final width = blockWidthBase * (1.0 - (taperFactor * 0.5));
-    final x = centerX - (width / 2);
-
-    final rect = Rect.fromLTWH(x, y, width, blockHeight);
-    final rrect = RRect.fromRectAndRadius(rect, const Radius.circular(16));
-
-    // Shadow
-    final shadowPaint = Paint()
-      ..color = Colors.black.withOpacity(0.5)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 15);
-    canvas.drawRRect(rrect.shift(const Offset(0, 8)), shadowPaint);
-
-    // Gradient
-    final gradientPaint = Paint()
-      ..shader = ui.Gradient.linear(Offset(x, y), Offset(x, y + blockHeight), [
-        accentStart,
-        accentEnd,
-      ]);
-    canvas.drawRRect(rrect, gradientPaint);
-
-    // Highlight
-    canvas.save();
-    canvas.clipRect(Rect.fromLTWH(x, y, width, blockHeight * 0.4));
-    canvas.drawRRect(rrect, Paint()..color = Colors.white.withOpacity(0.15));
-    canvas.restore();
-
-    // Stroke
-    final strokePaint = Paint()
-      ..color = Colors.white.withOpacity(0.9)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 6;
-    canvas.drawRRect(rrect.deflate(3), strokePaint);
-  }
+  // No background, just content
+  _drawIconContent(canvas, size, accent, textColor);
 
   await _saveImage(recorder, size, 'assets/icon/icon_foreground.png');
 }
@@ -156,62 +86,67 @@ Future<void> _generateSplash() async {
   final canvas = Canvas(recorder);
   final size = 1024.0;
 
-  // Splash is transparent (bg handled by native splash)
-  // Just draw 3 clean gradient blocks, centered.
-
-  final accentStart = const Color(0xFF00FFB3);
-  final accentEnd = const Color(0xFF00CFA0);
-
-  final centerX = size / 2;
-  // Center vertically
-  final centerY = size / 2;
-
-  final blockWidthBase = size * 0.45;
-  final blockHeight = size * 0.12;
-  final spacing = size * 0.03;
-
-  // Total height of 3 blocks + 2 spaces
-  // y_start = centerY - (total_height / 2)
-  final totalHeight = (3 * blockHeight) + (2 * spacing);
-  final startY = centerY + (totalHeight / 2) - blockHeight; // Bottom block y
-
-  for (int i = 0; i < 3; i++) {
-    // i=0 bottom, i=1 middle, i=2 top
-    final y = startY - (i * (blockHeight + spacing));
-
-    final taperFactor = (i / 2.0); // 0 to 1
-    final width =
-        blockWidthBase * (1.0 - (taperFactor * 0.3)); // less taper for splash
-    final x = centerX - (width / 2);
-
-    final rrect = RRect.fromRectAndRadius(
-      Rect.fromLTWH(x, y, width, blockHeight),
-      const Radius.circular(16),
-    );
-
-    // Gradient
-    final gradientPaint = Paint()
-      ..shader = ui.Gradient.linear(Offset(x, y), Offset(x, y + blockHeight), [
-        accentStart,
-        accentEnd,
-      ]);
-    canvas.drawRRect(rrect, gradientPaint);
-
-    // Highlight
-    canvas.save();
-    canvas.clipRect(Rect.fromLTWH(x, y, width, blockHeight * 0.4));
-    canvas.drawRRect(rrect, Paint()..color = Colors.white.withOpacity(0.15));
-    canvas.restore();
-
-    // Stroke
-    final strokePaint = Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 6;
-    canvas.drawRRect(rrect.deflate(3), strokePaint);
-  }
+  // Transparent background for splash, just the content
+  _drawIconContent(
+    canvas,
+    size,
+    const Color(0xFF00FFB3),
+    const Color(0xFFFFFFFF),
+  );
 
   await _saveImage(recorder, size, 'assets/icon/splash_icon.png');
+}
+
+void _drawIconContent(
+  Canvas canvas,
+  double size,
+  Color accentColor,
+  Color textColor,
+) {
+  // Amharic Fidel 'ተ'
+  final mainPainter = TextPainter(
+    text: TextSpan(
+      text: 'ተ',
+      style: TextStyle(
+        fontFamily: 'Ebrima',
+        color: accentColor,
+        fontSize: size * 0.55,
+        fontWeight: FontWeight.bold,
+      ),
+    ),
+    textDirection: TextDirection.ltr,
+  );
+  mainPainter.layout();
+  mainPainter.paint(
+    canvas,
+    Offset(
+      (size - mainPainter.width) / 2,
+      (size - mainPainter.height) / 2 - (size * 0.08),
+    ),
+  );
+
+  // English Word 'LEARN'
+  final wordPainter = TextPainter(
+    text: TextSpan(
+      text: 'LEARN',
+      style: TextStyle(
+        fontFamily: 'Segoe UI',
+        color: textColor,
+        fontSize: size * 0.12,
+        fontWeight: FontWeight.w900,
+        letterSpacing: size * 0.03,
+      ),
+    ),
+    textDirection: TextDirection.ltr,
+  );
+  wordPainter.layout();
+  wordPainter.paint(
+    canvas,
+    Offset(
+      (size - wordPainter.width) / 2,
+      (size - mainPainter.height) / 2 + mainPainter.height - (size * 0.02),
+    ),
+  );
 }
 
 Future<void> _saveImage(

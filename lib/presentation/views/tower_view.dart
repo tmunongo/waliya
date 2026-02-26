@@ -201,7 +201,7 @@ class _TowerViewState extends ConsumerState<TowerView>
                     ],
                   ),
 
-                  const Spacer(),
+                  const SizedBox(height: 16),
 
                   // Buttons with animation
                   TweenAnimationBuilder<double>(
