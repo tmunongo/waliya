@@ -20,6 +20,7 @@ class FidelPracticeResultView extends ConsumerStatefulWidget {
 class _FidelPracticeResultViewState
     extends ConsumerState<FidelPracticeResultView>
     with TickerProviderStateMixin {
+  bool _isRestarting = false;
   late AnimationController _titleController;
   late AnimationController _statsController;
   late AnimationController _buttonsController;
@@ -210,6 +211,8 @@ class _FidelPracticeResultViewState
                       width: double.infinity,
                       child: ElevatedButton(
                         onPressed: () async {
+                          if (_isRestarting) return;
+                          setState(() => _isRestarting = true);
                           HapticService.medium();
 
                           // Practice same fidel again
@@ -222,6 +225,10 @@ class _FidelPracticeResultViewState
 
                           if (context.mounted) {
                             context.pushReplacement('/fidel_practice');
+                          }
+
+                          if (mounted) {
+                            setState(() => _isRestarting = false);
                           }
                         },
                         child: Text(

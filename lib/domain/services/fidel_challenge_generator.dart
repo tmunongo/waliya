@@ -101,5 +101,7 @@ class FidelChallengeGenerator {
     );
   }
 
-  String _generateId() => DateTime.now().millisecondsSinceEpoch.toString();
+  int _idCounter = 0;
+  String _generateId() =>
+      '${DateTime.now().millisecondsSinceEpoch}_${_idCounter++}';
 }

@@ -20,6 +20,7 @@ class _FidelPracticeViewState extends ConsumerState<FidelPracticeView>
     with SingleTickerProviderStateMixin {
   String? _selectedChoiceId;
   bool _isRevealed = false;
+  bool _hasNavigatedToResult = false;
   late AnimationController _progressController;
   late Animation<double> _progressAnimation;
 
@@ -57,10 +58,15 @@ class _FidelPracticeViewState extends ConsumerState<FidelPracticeView>
 
     // Check if complete
     if (practiceState.isComplete) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        HapticService.success();
-        _navigateToResult();
-      });
+      if (!_hasNavigatedToResult) {
+        _hasNavigatedToResult = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) {
+            HapticService.success();
+            _navigateToResult();
+          }
+        });
+      }
     }
 
     final challenge = practiceState.currentChallenge;

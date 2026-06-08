@@ -76,7 +76,7 @@ class NotificationService {
             IOSFlutterLocalNotificationsPlugin
           >()
           ?.requestPermissions(alert: true, badge: true, sound: true);
-      return result ?? false;
+      return result ?? true;
     } else if (Platform.isAndroid) {
       final AndroidFlutterLocalNotificationsPlugin? androidImplementation =
           _flutterLocalNotificationsPlugin
@@ -86,7 +86,8 @@ class NotificationService {
 
       final bool? granted = await androidImplementation
           ?.requestNotificationsPermission();
-      return granted ?? false;
+      // On OS older than Android 13, this can return null which implies granted.
+      return granted ?? true;
     }
     return false;
   }
@@ -115,7 +116,7 @@ class NotificationService {
         ),
         iOS: DarwinNotificationDetails(),
       ),
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents:
           DateTimeComponents.time, // Repeat daily at this time
     );
